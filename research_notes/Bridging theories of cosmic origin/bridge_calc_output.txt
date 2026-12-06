@@ -1,0 +1,98 @@
+=== A. constants ===
+l_P = 1.616255e-35 m   (sqrt(hbar G/c^3))
+[T,Lambda] = i*8*pi*l_P^2 = i*6.5654e-69 m^2
+
+=== B. 4-volumes in Planck-2018 LCDM ===
+Omega_r=9.217e-05 Omega_L=0.68461  age t0 = 13.795 Gyr (Planck 2018 quotes 13.797+-0.023)
+tau0 = 3.178749 /H0 (quad) vs 3.178749 (grid)
+V4(causal past) = 0.12287 H0^-4     [c=1]
+V4 = 4.3705e+103 m^4 ;  sqrt(V4)/l_P^2 = sqrt(N4) = 2.5307e+121   (N4 = 6.405e+242)
+Lambda_obs = 1.0890e-52 m^-2 ; Lambda l_P^2 = 2.8448e-122
+l_P^2/sqrt(V4) = 3.9514e-122 m^-2 *(1/l_P^2) -> in Planck units 3.9514e-122/l_P^2... 
+Lambda_obs * sqrt(V4) = 0.7199   (=> Lambda_obs = 0.720 / sqrt(V4))
+DNY convention Lambda ~ N(0, 8 pi alpha/sqrt(V)):  observed value = 1 sigma if alpha = 0.0286
+  -> l_cs/l_P = 1/sqrt(2 alpha) = 4.178
+S_dS(Lambda_obs) = 3pi/(Lambda l_P^2) = 3.3130e+122
+S_apparent(H0)   = pi c^2/(H0^2 l_P^2) = 2.2681e+122
+S_event          = pi R_EH^2/l_P^2     = 2.9991e+122  (R_EH = 1.1499 c/H0)
+S_particle       = pi R_PH^2/l_P^2     = 2.2918e+123  (R_PH = 3.1787 c/H0)
+sqrt(N4)/S_dS = 0.0764 ; sqrt(N4)/S_AH = 0.1116 ; sqrt(N4)/S_EH = 0.0844
+alternatives: H0^-4: Lambda sqrt(V)= 2.054;  (4pi/3)H0^-3 x t0: 4.098
+H0^4 V4: LCDM = 0.1229;  Omega_m=1 (with radiation) = 0.0338 (analytic EdS: (4pi/3)*2^12/1980 /... see notes)
+   analytic EdS H0^4 V = (4pi/3)*2^4*B(9,4) = 0.03385
+
+=== C. de Sitter identities (sympy, hbar=c=1, l_P^2 = G) ===
+Vol(S^4) = 24*pi**2/Lambda**2  ;  S_dS = 3*pi/(G*Lambda)
+Lambda*Vol(S^4)/(8 pi G) - S_dS = 0
+Lambda^2 * Vol(S^4) = 24*pi**2   (=> Lambda = 2 sqrt(6) pi / sqrt(V), no G!)
+sqrt(N)/S_dS with N = Vol(S^4)/l_P^4 : 2*sqrt(6)/3 = 1.632993161855452
+V_xi (4-volume per unit static time) = 4*sqrt(3)*pi/Lambda**(3/2) = thermodynamic volume 4 pi l^3/3
+beta*V_xi - Vol(S^4) = 0
+first law: beta*V_xi/(8 pi G) + dS/dLambda = 0
+H_U = Lambda V_xi/(8piG) = sqrt(3)/(2*G*sqrt(Lambda))  ; T_GH*S_dS = sqrt(3)/(2*G*sqrt(Lambda))
+sigma_Lambda/Lambda (thermal clock) = G*Lambda/(3*pi)  ; 1/S_dS = G*Lambda/(3*pi)
+everpresent dLambda/Lambda on S^4 (l_cs=l_P) = sqrt(6)/3 = 0.816496580927726
+ratio (everpresent spread)/(thermal-clock spread) = sqrt(6)*pi/(G*Lambda)  (~ S_dS)
+
+=== D. DESI DR2 BAO (arXiv:2503.14738 Table IV) + (theta*,omega_b,omega_bc)_CMB prior (App. A) ===
+calibration factors (fitting-formula z*, z_d; massless nu): K* = 1.00258, Kdrag = 0.97465
+LCDM   best fit: h=0.6854 omega_bc=0.13946 omega_b=0.02243 Om=0.2969  chi2=17.08
+w0waCDM best fit: h=0.6371 w0=-0.442 wa=-1.627  chi2=8.52  dchi2=-8.56
+   (DESI DR2 paper, DESI+(theta*,wb,wbc)_CMB: w0=-0.43+-0.22, wa=-1.72+-0.64, dchi2_MAP=-8.0)
+LCDM BAO-only (free r_d): Om=0.2972 chi2=10.54  (DESI DR2 quotes Om=0.2975+-0.0086)
+alpha=0.0005: crash=0.000  <h>=0.377+-0.004  sd(OmL0)=0.023 sd(OmL(z*))=0.027  P(0.6<OmL0<0.8)=0.0000  chi2min=92841.7 (LCDM 17.1, w0wa 8.5)  P(chi2<LCDM+10)=0.0000 [2s]
+    best: {'chi2': 92841.6501, 'chi2_bao': 13281.8731, 'chi2_cmb': 79559.777, 'h': 0.3806, 'OmL0': 0.0189, 'OmL_star': -0.014}
+    best: {'chi2': 94637.8728, 'chi2_bao': 12480.8904, 'chi2_cmb': 82156.9823, 'h': 0.3803, 'OmL0': 0.0174, 'OmL_star': -0.0126}
+    best: {'chi2': 100203.472, 'chi2_bao': 12228.2622, 'chi2_cmb': 87975.2098, 'h': 0.3792, 'OmL0': 0.0114, 'OmL_star': -0.023}
+alpha=0.001: crash=0.000  <h>=0.377+-0.008  sd(OmL0)=0.045 sd(OmL(z*))=0.053  P(0.6<OmL0<0.8)=0.0000  chi2min=42318.4 (LCDM 17.1, w0wa 8.5)  P(chi2<LCDM+10)=0.0000 [2s]
+    best: {'chi2': 42318.4367, 'chi2_bao': 8686.1112, 'chi2_cmb': 33632.3255, 'h': 0.3861, 'OmL0': 0.0465, 'OmL_star': -0.0069}
+    best: {'chi2': 48755.5032, 'chi2_bao': 9765.5105, 'chi2_cmb': 38989.9927, 'h': 0.3957, 'OmL0': 0.0924, 'OmL_star': -0.1307}
+    best: {'chi2': 53153.2683, 'chi2_bao': 10553.1268, 'chi2_cmb': 42600.1415, 'h': 0.3994, 'OmL0': 0.1091, 'OmL_star': -0.0059}
+alpha=0.002: crash=0.000  <h>=0.378+-0.017  sd(OmL0)=0.093 sd(OmL(z*))=0.107  P(0.6<OmL0<0.8)=0.0000  chi2min=5513.0 (LCDM 17.1, w0wa 8.5)  P(chi2<LCDM+10)=0.0000 [2s]
+    best: {'chi2': 5513.0389, 'chi2_bao': 5503.3539, 'chi2_cmb': 9.685, 'h': 0.404, 'OmL0': 0.1295, 'OmL_star': -0.2409}
+    best: {'chi2': 5736.0461, 'chi2_bao': 5734.6363, 'chi2_cmb': 1.4098, 'h': 0.4292, 'OmL0': 0.2285, 'OmL_star': -0.1815}
+    best: {'chi2': 7267.0848, 'chi2_bao': 4370.6515, 'chi2_cmb': 2896.4333, 'h': 0.4163, 'OmL0': 0.1799, 'OmL_star': -0.3566}
+alpha=0.005: crash=0.035  <h>=0.383+-0.044  sd(OmL0)=0.245 sd(OmL(z*))=0.291  P(0.6<OmL0<0.8)=0.0000  chi2min=831.1 (LCDM 17.1, w0wa 8.5)  P(chi2<LCDM+10)=0.0000 [2s]
+    best: {'chi2': 831.0656, 'chi2_bao': 812.928, 'chi2_cmb': 18.1376, 'h': 0.4708, 'OmL0': 0.3588, 'OmL_star': -0.0015}
+    best: {'chi2': 1015.7561, 'chi2_bao': 1009.2631, 'chi2_cmb': 6.493, 'h': 0.4828, 'OmL0': 0.3903, 'OmL_star': 0.0048}
+    best: {'chi2': 1227.8146, 'chi2_bao': 967.5301, 'chi2_cmb': 260.2845, 'h': 0.5617, 'OmL0': 0.5496, 'OmL_star': -0.0689}
+alpha=0.01: crash=0.998  <h>=0.388+-0.077  sd(OmL0)=0.499 sd(OmL(z*))=1.127  P(0.6<OmL0<0.8)=0.0000  chi2min=21152.5 (LCDM 17.1, w0wa 8.5)  P(chi2<LCDM+10)=0.0000 [2s]
+    best: {'chi2': 21152.5452, 'chi2_bao': 8149.2202, 'chi2_cmb': 13003.3249, 'h': 0.4768, 'OmL0': 0.3749, 'OmL_star': -0.0041}
+    best: {'chi2': 23667.5437, 'chi2_bao': 2655.3952, 'chi2_cmb': 21012.1485, 'h': 0.4311, 'OmL0': 0.2354, 'OmL_star': 0.1196}
+    best: {'chi2': 26897.6417, 'chi2_bao': 20344.6433, 'chi2_cmb': 6552.9985, 'h': 0.2954, 'OmL0': -0.6291, 'OmL_star': 0.2579}
+
+Conditional scan: P(survive & 0.64<h<0.72 & 0.62<Omega_L0<0.76), then DESI+CMB-prior chi2 of those:
+  a_start=1e-08 alpha=0.005: alive=0.967  P(sel)=0.00e+00 (n=0)  chi2 min/med = None/None  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = None/None (LCDM 10.5); P(BAO-only<LCDM+6)=None; P(Lambda changes sign at z<2.5)=None
+  a_start=1e-08 alpha=0.0075: alive=0.266  P(sel)=4.00e-04 (n=16)  chi2 min/med = 1402.8695276712617/369467.47598243284  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = 119.47281785735282/428.52512596749193 (LCDM 10.5); P(BAO-only<LCDM+6)=0.0; P(Lambda changes sign at z<2.5)=0.375
+  a_start=1e-08 alpha=0.01: alive=0.002  P(sel)=2.50e-05 (n=1)  chi2 min/med = 236959.98550985908/236959.98550985908  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = 220.81326074902017/220.81326074902017 (LCDM 10.5); P(BAO-only<LCDM+6)=0.0; P(Lambda changes sign at z<2.5)=1.0
+  a_start=1e-08 alpha=0.0125: alive=0.000  P(sel)=0.00e+00 (n=0)  chi2 min/med = None/None  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = None/None (LCDM 10.5); P(BAO-only<LCDM+6)=None; P(Lambda changes sign at z<2.5)=None
+  a_start=1e-08 alpha=0.015: alive=0.000  P(sel)=0.00e+00 (n=0)  chi2 min/med = None/None  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = None/None (LCDM 10.5); P(BAO-only<LCDM+6)=None; P(Lambda changes sign at z<2.5)=None
+  a_start=1e-08 alpha=0.02: alive=0.000  P(sel)=0.00e+00 (n=0)  chi2 min/med = None/None  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = None/None (LCDM 10.5); P(BAO-only<LCDM+6)=None; P(Lambda changes sign at z<2.5)=None
+  a_start=0.0001 alpha=0.005: alive=1.000  P(sel)=0.00e+00 (n=0)  chi2 min/med = None/None  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = None/None (LCDM 10.5); P(BAO-only<LCDM+6)=None; P(Lambda changes sign at z<2.5)=None
+  a_start=0.0001 alpha=0.0075: alive=0.918  P(sel)=8.25e-04 (n=33)  chi2 min/med = 2938.2567800229867/161422.37029520338  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = 97.120094937633/406.29502512048043 (LCDM 10.5); P(BAO-only<LCDM+6)=0.0; P(Lambda changes sign at z<2.5)=0.45454545454545453
+  a_start=0.0001 alpha=0.01: alive=0.433  P(sel)=5.20e-03 (n=208)  chi2 min/med = 770.523529023134/247308.7225480039  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = 98.16940179880123/826.4245066438982 (LCDM 10.5); P(BAO-only<LCDM+6)=0.0; P(Lambda changes sign at z<2.5)=0.6634615384615384
+  a_start=0.0001 alpha=0.0125: alive=0.067  P(sel)=1.55e-03 (n=62)  chi2 min/med = 2028.2902125299177/319919.55222940445  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = 107.06533258793975/756.0466445689315 (LCDM 10.5); P(BAO-only<LCDM+6)=0.0; P(Lambda changes sign at z<2.5)=0.8387096774193549
+  a_start=0.0001 alpha=0.015: alive=0.003  P(sel)=1.75e-04 (n=7)  chi2 min/med = 86443.08055487137/712437.940908041  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = 300.4247494052032/635.9131054050252 (LCDM 10.5); P(BAO-only<LCDM+6)=0.0; P(Lambda changes sign at z<2.5)=0.7142857142857143
+  a_start=0.0001 alpha=0.02: alive=0.000  P(sel)=0.00e+00 (n=0)  chi2 min/med = None/None  (LCDM 17.1; w0wa 8.5); BAO-only free-r_d min/med = None/None (LCDM 10.5); P(BAO-only<LCDM+6)=None; P(Lambda changes sign at z<2.5)=None
+
+Refining best seeds (free omega_bc, omega_b within prior; alpha fixed):
+  alpha=0.001 seed-index 2627: chi2 42318.44 -> 5887.58 at omega_bc=0.16431, omega_b=0.02000  (LCDM 17.08)
+  alpha=0.001 seed-index 3246: chi2 48755.50 -> 6499.39 at omega_bc=0.16678, omega_b=0.02000  (LCDM 17.08)
+  alpha=0.002 seed-index 400: chi2 5513.04 -> 5452.42 at omega_bc=0.14079, omega_b=0.02144  (LCDM 17.08)
+  alpha=0.002 seed-index 3008: chi2 5736.05 -> 5642.70 at omega_bc=0.14073, omega_b=0.02131  (LCDM 17.08)
+
+Effective CPL parameters of Model-1 realizations (fit w0waCDM to each realization's own BAO+theta*):
+  (1e-08, 0.0075): n=16 median w0=-0.29 [-0.65,0.56] median wa=-0.03 [-1.90,0.54]  P(w0>-1&wa<0)=0.50  P(quadrant & w0+wa<-1)=0.19  P(CPL describes it, resid<4)=0.00
+  (0.0001, 0.0075): n=33 median w0=-0.26 [-0.91,0.55] median wa=-0.86 [-5.00,0.59]  P(w0>-1&wa<0)=0.55  P(quadrant & w0+wa<-1)=0.39  P(CPL describes it, resid<4)=0.00
+  (0.0001, 0.01): n=120 median w0=-0.18 [-0.69,0.76] median wa=-0.82 [-5.00,0.47]  P(w0>-1&wa<0)=0.63  P(quadrant & w0+wa<-1)=0.30  P(CPL describes it, resid<4)=0.00
+  (0.0001, 0.0125): n=62 median w0=0.03 [-0.75,0.89] median wa=-0.86 [-3.62,0.46]  P(w0>-1&wa<0)=0.65  P(quadrant & w0+wa<-1)=0.27  P(CPL describes it, resid<4)=0.00
+  (0.0001, 0.015): n=7 median w0=0.04 [-0.74,0.24] median wa=-0.29 [-2.19,0.30]  P(w0>-1&wa<0)=0.57  P(quadrant & w0+wa<-1)=0.14  P(CPL describes it, resid<4)=0.00
+
+=== E. central/frozen Lambda (HT: Lambda conserved; spread set by present V4) ===
+alpha=0.0020: sigma(Omega_L0)=0.048;  P(|Omega_L0| >= 0.685) = 1.582e-46
+alpha=0.0050: sigma(Omega_L0)=0.119;  P(|Omega_L0| >= 0.685) = 1.010e-08
+alpha=0.0100: sigma(Omega_L0)=0.239;  P(|Omega_L0| >= 0.685) = 4.177e-03
+alpha=0.0286: sigma(Omega_L0)=0.685;  P(|Omega_L0| >= 0.685) = 3.173e-01
+
+saved /home/user/research_notes/Bridging theories of cosmic origin/bridge_calc_results.json
+done
