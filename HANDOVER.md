@@ -17,7 +17,7 @@ Find answers about the origin of time, space and the universe that can be **prov
 
 | Track | File | Goal | State |
 |---|---|---|---|
-| **E. Full CMB perturbations** | `E_cmb_perturbation_likelihood.md` (+ `trackE_verify.py`) | Derive curl-free unimodular diffusion perturbations; fit modified `CLASS`/`CAMB` to real Planck 2018 TT+TE+EE + Planck PR4 Lensing + DESI DR2 BAO + DES-Dovekie SNe | **done — audited**. Current-objective fit values reproduce; likelihood significance and interacting matter sources need new work (E-43–E-49, E-67–E-68). |
+| **E. Full CMB perturbations** | `E_cmb_perturbation_likelihood.md` (+ `trackE_verify.py`) | Derive curl-free unimodular diffusion perturbations; fit modified `CLASS`/`CAMB` to real Planck 2018 TT+TE+EE + Planck PR4 Lensing + DESI DR2 BAO + DES-Dovekie SNe | **partial — P4-E1 pipeline validated**. Released SimAll EE and DESI DR2 BAO, shared-calibration PR4 lensing, and corrected CLASS gauge conversions are in place. Diffusion profiles, significance and nonlinear modelling are open (E-43–E-49, E-67–E-68). |
 | **F. Scrambling & heavy clock** | `F_scrambling_heavy_clock.md` (+ `trackF_verify.py`) | Test UOC against Cui–Kolchmeyer (`2607.13665`) shockwave scrambling & Han–Hu (`2610.14175`) heavy-clock correlators / time-reversal doubling | **done — audited**. Linear phase, projected inverse and finite-band kernel survive; 4D trace, moments and tetrad algebra need new work (E-50–E-54, E-64–E-65). |
 | **G. Bi-unimodular sequestering** | `G_biunimodular_sequestering.md` (+ `trackG_verify.py`) | Quantize both 3-forms of local sequestering (`1505.01492`) on static patch; test Type $\mathrm{II}_1$ finiteness & radiative cancellation | **done — audited**. Classical map and fixed-density Wald differential survive; physical algebra, sector measure and projected radiative stability are open (E-55–E-59). |
 | **H. Causal-set GB audit** | `H_causal_set_gb_audit.md` (+ `trackH_verify.py`) | Audit Tsilioukas (`2611.06102`) causal-set Gauss–Bonnet sign mechanism against Theorem A.2 | **done — audited**. Conditional topological and Poisson arithmetic survives; full saddle, effective sign and laboratory reach remain open (E-60–E-63). |
@@ -26,8 +26,8 @@ Find answers about the origin of time, space and the universe that can be **prov
 ## Needs-new-work items from the audit
 Provisional list. The manager will set the Phase 4 order.
 
-- **Track E likelihood provenance:** Replace the reused τ posterior with a justified lowE treatment and use the released DESI covariance and vector. Pin inputs and fit JSON, and validate PR4 sharing and nonlinear modeling (E-45–E-49, E-67–E-68).
-- **CLASS matter-source gauge conversions:** Guard gauge and species choices and validate transformed outputs and matter sources at nonzero coupling (E-43–E-44).
+- **Track E profiles:** Use the P4-E1 inputs and the opt-in `run_trackE_clean.py --profiles` command. Assess the nonlinear approximation for diffusion before interpreting Δχ². The Planck-primary and reconstruction covariance remains approximate (E-46, E-48–E-49, E-68).
+- **CLASS physics:** The tested Closure 2 output conversions and matter source use the interacting continuity equation. Independent nonzero evolution in a second gauge, early-time precision, and BBN yields remain open (E-43–E-44).
 - **Tracks F and G operator algebras:** Derive constraints, physical dressing, allowable observables and the measure. Compute the 4D trace properties and determine whether orientation or flux labels admit physical matrix units (E-50, E-54–E-58, E-65).
 - **Divergent moments:** Use controlled UV support for the Track A trace moments and a smooth wall-vanishing Track F state. Recompute moments and kernel error (E-23, E-52–E-53, E-59).
 - **Stokes sign and 4D clock attribution:** Verify oriented fluxes and derive an action on patched or excised geometry. The Etkin–Rassouli clock depends on its 2D boundary variational principle (E-9, E-25–E-26, E-38).

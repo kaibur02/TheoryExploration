@@ -23,3 +23,11 @@ Three phases in one day of agent time means much of this has not been independen
 - The audit reproduced the classical geometry and canonical maps, the linear first-law coefficient, the sampled everpresent-Λ penalties and the fit values or evaluations of the current code.
 - The universal everpresent-Λ bound and finite nonlinear widths for the audited unbounded supports fell. The quantum-algebra identifications remain conjectural. Track D forecast and Track E likelihood interpretations are conditional.
 - The audits recorded nine verifier passes. R1 used text-only checks because the suite reruns fits.
+
+## 2026-12-07 — P4-E1 Track E likelihood and solver validation
+
+- Base commit `bfbcf1f`. Replaced the inherited joint-posterior τ penalty with released Planck 2018 SimAll EE and loaded the pinned DESI DR2 BAO vector and covariance in release order. Selected CMB-conditioned PR4 lensing with shared Planck calibration.
+- Rebuilt patched and pristine CLASS in separate directories under `/tmp/cosmo_tools`. **[DERIVED HERE]** The first exact comparison exposed arithmetic drift in the inherited γ=0 background expression. After restoring the upstream γ=0 expression, all 135 checked output arrays agreed exactly across matched synchronous and Newtonian runs. Closure 2 γ=0.001 passed the finite matter-era growth, direct-potential and gauge-conversion checks.
+- **[DERIVED HERE]** Two 145-evaluation starts and a 110-evaluation refinement reached their caps in about 11 minutes total. The final refinement on the corrected build lowered the objective by 0.00083. The best point has H₀ = 68.3641, Ωₘ = 0.301541, σ₈ = 0.806933 and BAO χ² = 12.1431. All three parameters are within 0.73 published posterior widths of both the Table 5 baseline and the full-Plik VAC alternative. The independent Cobaya BAO calculation agrees to better than 10⁻¹⁰. The Closure 1 and 2 profiles are deferred. [Reproduction commands](tools/README.md#reproduction), [DESI DR2 Table 5](https://arxiv.org/html/2503.14738v3#S6.T5).
+- The P4-E1 setup, physics checks, DESI comparison and all nine checks in `bash tools/run_all_verify.sh` passed.
+- Updated `tools/cosmo_boltzmann/`, `tools/README.md`, `HANDOVER.md`, `ERRATA.md`, and this journal. The historical fit archive was preserved.

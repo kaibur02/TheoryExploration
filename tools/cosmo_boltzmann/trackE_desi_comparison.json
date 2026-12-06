@@ -1,0 +1,83 @@
+{
+  "table_5": "https://arxiv.org/html/2503.14738v3#S6.T5",
+  "bao_only_paper_chi2": 10.2,
+  "track_e_best_fit": {
+    "H0": 68.3640923586589,
+    "Omega_m": 0.30154130493310116,
+    "sigma8": 0.8069330617163216,
+    "chi2_bao": 12.143110320018858
+  },
+  "cobaya_bao_chi2_at_track_e_best_fit": 12.143110320018861,
+  "desi_dr2": {
+    "cam": {
+      "posterior": {
+        "H0": {
+          "mean": 68.17,
+          "plus": 0.28,
+          "minus": 0.28
+        },
+        "Omega_m": {
+          "mean": 0.3027,
+          "plus": 0.0036,
+          "minus": 0.0036
+        },
+        "sigma8": {
+          "mean": 0.8091,
+          "plus": 0.0051,
+          "minus": 0.0057
+        }
+      },
+      "map": {
+        "H0": 68.18328506,
+        "Omega_m": 0.3024376429,
+        "sigma8": 0.8108073722,
+        "chi2_bao": 12.50123646
+      },
+      "posterior_url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "map_url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/iminuit/base/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/bestfit.minimum",
+      "posterior_sha256": "7867c93c487b668d9474630d8822640b8d26fa8ce6efeeb3fde0c9950cbe57fa",
+      "map_sha256": "ff31a9a51f401a5897e10fd5ee375ec6d2c93fdfe62c4ef4ffbd45bc6d3923ce",
+      "offsets_in_posterior_68pct_widths": {
+        "H0": 0.6931869952103296,
+        "Omega_m": -0.32185974080523966,
+        "sigma8": -0.38016461117165284
+      },
+      "bao_chi2_offset_from_map": -0.35812613998114173
+    },
+    "plik": {
+      "posterior": {
+        "H0": {
+          "mean": 68.4,
+          "plus": 0.3,
+          "minus": 0.3
+        },
+        "Omega_m": {
+          "mean": 0.3012,
+          "plus": 0.0038,
+          "minus": 0.0038
+        },
+        "sigma8": {
+          "mean": 0.8109,
+          "plus": 0.0055,
+          "minus": 0.0055
+        }
+      },
+      "map": {
+        "H0": 68.43248452,
+        "Omega_m": 0.3008031933,
+        "sigma8": 0.8146672151,
+        "chi2_bao": 11.79150911
+      },
+      "posterior_url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "map_url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/iminuit/base/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/bestfit.minimum",
+      "posterior_sha256": "0335a05497fd48f34bb86e49c2e24701058252cc31bee1055ed4771391fed879",
+      "map_sha256": "d9d1a556b275b99121d423da2ad1e23994bcc9ef838fbcae1cc0ff56bfa09eed",
+      "offsets_in_posterior_68pct_widths": {
+        "H0": -0.11969213780370562,
+        "Omega_m": 0.08981708765819438,
+        "sigma8": -0.7212615061233335
+      },
+      "bao_chi2_offset_from_map": 0.3516012100188579
+    }
+  }
+}

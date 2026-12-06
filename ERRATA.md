@@ -307,41 +307,47 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: patch 73–79, 109–119, 135–160, installed CLASS `source/perturbations.c` 7730–7747, 8976–8984, 9034–9039, 9845–9847.
 - Audit: [A2 row E4](audit/A2_phase3.md#L21). The pipeline explicitly selects Newtonian for C1 and synchronous for C2. CLASS accepts the swapped combinations and evolves the wrong equations. Its C2 sync-to-Newtonian initial-condition branch and diagnostic conversion still use `−3ℋα`, where `−3(1+γ)ℋα` is required. The synchronous `h=-2δc` output uses the conserved-CDM relation. Matter power sources still apply the stable-dust `3ℋθm/k²` correction to interacting matter. The size of the resulting matter-power/Halofit error is **[CONJECTURE]** pending a gauge-consistent calculation.
 - Correction: Guard gauge and species combinations. Fix output and matter-source conversions before treating σ₈ as validated. Independently compare the nonzero-γ calculation in two gauges.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): **[DERIVED HERE]** P4-E1 corrected CDM sync-to-Newtonian density output and the comoving matter and CDM-plus-baryon conversions using the interacting continuity equation. Incompatible gauges, other dark sectors, nonadiabatic scalar ICs, N-body gauge transfers and the unsupported Closure 2 metric transfer fail explicitly. Closure 2 nonzero-gamma transformed outputs were checked. Independent nonzero evolution in a second gauge and the nonlinear response remain open.
+- Status: **partial**. Date: 2026-12-07.
 
 ### E-44 — Exact growth, initial conditions and standard BBN in the fitted universe
 
 - Original location: E 17, 31, 47–51, 65–67, verifier 72–94, 101–189, 227–280.
 - Audit: [A2 row E5](audit/A2_phase3.md#L22). The polynomial and radiation-era leading ansatz genuinely yield `p+=1+3γ`, `p−=−3(1−γ)/2` and the quoted radiation coefficient in their limiting problems. The live growth check measures a **difference** of exponents over z=20→5 in an artificial nearly pure-CDM universe. The one-point Poisson check is subhorizon and compares a matter-source approximation. CAMB compares only lensed TT at γ=0. The setup diagnostic in `check_physics.py` 15–67 infers its potential ratio from the same growth data, tests gauge agreement only at γ=0 and uses no failure assertions. Conserved baryons preserve their standard dilution, while a modified H(a) still enters BBN. The background optimizer genuinely runs, using a compressed CMB prior and calibrated analytic distance approximations.
 - Correction: **[DERIVED HERE]** Limiting growing-mode scaling and one-point numerical checks. Treat actual ISW/lensing, BBN yields and the background significance separately.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): **[DERIVED HERE]** P4-E1 asserts the limiting growth-exponent shift and measures the Newtonian potential directly in the approximate matter-era setup. The diagnostic does not establish exact growth in the fitted cosmology or validate its early-time IC accuracy and BBN yields.
+- Status: **partial**. Date: 2026-12-07.
 
 ### E-45 — Planck-lite, calibration and τ are independent inputs
 
 - Original location: fit 36–38, 128–146, R 14–16.
 - Audit: [A2 row E7](audit/A2_phase3.md#L24). There is no low-ℓ EE likelihood. The Gaussian τ=0.0544±0.0073 is Planck’s joint base-ΛCDM TT,TE,EE+lowE+lensing posterior and reuses information.
 - Correction: Use the actual lowE or a validated standalone low-ℓ polarization likelihood. Profile a single shared calibration where applicable.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): **[ESTABLISHED]** P4-E1 uses native Planck 2018 SimAll EE at ℓ=2–29 and plik-lite TT/TE/EE at ℓ≥30 with one shared calibration, replacing the historical τ Gaussian. [Planck likelihood paper](https://arxiv.org/abs/1907.12875).
+- Status: **done**. Date: 2026-12-07.
 
 ### E-46 — PR4 is correctly normalized and the Planck-primary–PR4 product is exact
 
 - Original location: fit 38, 145–146, installed PR4 YAML and dataset.
 - Audit: [A2 row E8](audit/A2_phase3.md#L25). The lensing code uses the nine released PP bands and their covariance with the expected `[L(L+1)]²Cφφ/(2π)` convention. The official `Marged` variant is PP-only and has no calibration input. It uses PR3 plik-lite bandpowers and covariance to integrate the CMB response into its lensing-only data vector/covariance (paper §II.F). Primary two-point power and lens reconstruction are different observables. The code supplies no joint covariance or check of the independence approximation. The alternative PR4 likelihood conditions on theory TT/TE/EE and shares `A_planck`. [Carron et al., §II.F](https://arxiv.org/abs/2206.07773), [PR4 likelihood and configurations](https://github.com/carronj/planck_PR4_lensing/tree/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing)
 - Correction: Identify the lens-only approximation. Compare to the CMB-dependent implementation with shared calibration for the joint result.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): **[DERIVED HERE]** P4-E1 defaults to the released CMB-conditioned PR4 likelihood with shared Planck calibration. The validation records the CMB-marginalized variant at the same cosmology. Residual primary–reconstruction covariance remains an approximation.
+- Status: **partial**. Date: 2026-12-07.
 
 ### E-47 — DESI DR2 vector and covariance are the released likelihood inputs
 
 - Original location: fit 40–57, 148–157, verifier 112–127.
 - Audit: [A2 row E9](audit/A2_phase3.md#L26). The hand-entered published-table values differ from the released likelihood vector and covariance. At z=0.934 the correlation is −0.416 in code versus −0.347233 in the release.
 - Correction: Load the released vector and covariance in file order. Refit after correcting τ and BAO.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): **[DERIVED HERE]** P4-E1 loads the pinned release vector and full covariance in file order. A fixed-γ ΛCDM refit checks its BAO term against Cobaya using the same CLASS distances. The interacting profiles are deferred.
+- Status: **done**. Date: 2026-12-07.
 
 ### E-48 — C2 preference is exactly +2.13σ (+1.76σ with SNe)
 
 - Original location: E 22–25, 82–97, fit 271–282, 335–349.
 - Audit: [A2 row E11](audit/A2_phase3.md#L28). **[DERIVED HERE]** The saved objectives give improvements **4.549443 / 3.111926**. C2 adds one signed parameter and ΛCDM is interior, so under regular local Wilks assumptions `χ²₁` gives **p=0.03293 / 0.07772** and two-sided Gaussian equivalents **2.133 / 1.764**. The sign indicates the fitted direction. ΔAIC is **−2.55 / −1.11** and nominal bin-count ΔBIC **+1.91 / +4.70**. The saved CMB+BAO and full-joint optima are **0.00068 / 0.00065**. The reported **0.00077 / 0.00062** are separate quadratic vertices. The statistic uses the reused τ posterior, non-release BAO covariance and an unvalidated nonlinear prescription for C2. A plug-in BIC with heterogeneous correlated bins and two penalties counted as data is a convention. [Likelihood-ratio asymptotics](https://arxiv.org/abs/1007.1727)
 - Correction: Quote a local, conditional likelihood improvement and distinguish profile curvature from the evaluated best fit. The fit cannot alone establish the proposed SNe thawing explanation or forecast a clean survey discrimination.
+- P4-E1 (2026-12-07): P4-E1 replaced the likelihood inputs used by future profiles. The historical values remain conditional on the audited objective. No replacement Δχ² or significance was computed.
 - Status: **needs-new-work**. Date: 2026-12-07.
 
 ### E-49 — C1 at γ=0.00107 is ruled out at >41σ; 95% bound is exact
@@ -349,6 +355,7 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: E 19–21, 86–88, fit 284–291, 352–365.
 - Audit: [A2 row E12](audit/A2_phase3.md#L29). The saved profile increases **1684.917 / 1687.849** relative to the **linear** γ=0 baseline. The roots **41.048 / 41.083** are arithmetic. For exclusion of a fixed γ=0.00107, use its likelihood ratio to the free C1 optimum, with a calibrated distribution under that fixed hypothesis. The saved grid minimum sits at zero. Fixing γ gives the same nuisance-parameter count as the linear ΛCDM reference, while profiling against free C1 introduces one additional parameter. Ordinary interior Wilks for a discovery test at γ=0 is inapplicable to the γ≥0 boundary. A one-sided threshold of 2.706 is a conventional asymptotic construction and the upper endpoints **4.88×10⁻⁷ / 2.90×10⁻⁷** are grid interpolations. The far-tail significance was not calibrated. Likelihood-input issues and the use of linear-only lensing also carry through. The live verifier merely reads these C1 profile results. [Boundary behavior and upper-limit statistics](https://arxiv.org/abs/1007.1727)
 - Correction: Keep the large conditional Δχ² and approximate profile crossing. Remove the calibrated-sigma wording and distinguish the linear reference from the C2 Halofit reference.
+- P4-E1 (2026-12-07): P4-E1 provides a matched linear ΛCDM baseline for the future Closure 1 profiles. Reprofiling and the fixed-hypothesis calibration remain open.
 - Status: **needs-new-work**. Date: 2026-12-07.
 
 ### E-50 — The phase proves pure-dS UOC nonperturbative trace breakdown and exact survival in other orderings
@@ -475,14 +482,16 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: `bridge_calc.py:49–56,70`; `trackE_verify.py:227–239`; `run_trackE_clean.py:29,36–38,133–146`; `E_cmb_perturbation_likelihood.md:10`; `HANDOVER.md:20`.
 - Audit: [A3 row 14](audit/A3_citations_data.md#L29). [Planck VI Table 2](https://arxiv.org/html/1807.06209) verifies `H₀=67.36`, `Ωm=0.3153`, age `13.797±0.023 Gyr` and the fiducial baryon/CDM density, tilt and τ used in the solver check. The quoted `T_CMB=2.7255 K` is adopted from Fixsen in §2.3. The background uses a massless-neutrino approximation. Track E reads [Planck Lite Py](https://github.com/heatherprince/planck-lite-py/tree/2c0d0f67e59ce781654cf62dd7fb10757b0e60be) with 217/199/199 TT/TE/EE bins, including two low-ℓ TT bins. It adds a Gaussian `τ=0.0544±0.0073` from the VI **joint base-ΛCDM posterior** in place of lowE. The `1±0.0025` calibration agrees numerically with the [upstream Planck nuisance prior](https://github.com/carronj/planck_PR4_lensing/blob/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/PlanckPR4Lensing.yaml). [Carron et al. PR4](https://arxiv.org/abs/2206.07773) is a separate lensing likelihood loaded from the pinned package.
 - Correction: State the exact combinations. The τ Gaussian is an approximation with a model and data-overlap dependency. The source of the τ value is verified, the independence approximation and impact on Δχ² are unchecked.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): P4-E1 documents the distinction between the joint Planck posterior used as a historical background reference and the released CMB likelihood inputs used by the new pipeline. The Planck-only validation uses high-ℓ plik-lite primary spectra, SimAll low-EE and PR4 lensing.
+- Status: **done**. Date: 2026-12-07.
 
 ### E-68 — The Track E headline likelihood numbers are directly reproducible by its verification script.
 
 - Original location: `trackE_verify.py:212–224,283–293,338–366`; `tools/cosmo_boltzmann/setup_cosmo_tools.sh:21–25,42–47`.
 - Audit: [A3 row 19](audit/A3_citations_data.md#L34). The suite passed on the existing machine. Track E loads `/tmp/cosmo_tools/trackE_full_fits.json` and spot-checks a live joint point, then computes summaries from the stored fit/profile records. The repository stores `tools/cosmo_boltzmann/trackE_clean_fits.json`; its setup does not create the verifier's named file. The optimizer is a separate entry point.
 - Correction: Cite the results file, fit command and data versions for each reported fit. A clean independent rerun is still needed for headline significance validation.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- P4-E1 (2026-12-07): **[DERIVED HERE]** The fixed-γ ΛCDM acceptance fit has a standalone command and saved JSON, and the profile entry point writes a separate results file. The historical science significance remains an archive summary with a spot check. Its independent rerun using corrected inputs is deferred.
+- Status: **partial**. Date: 2026-12-07.
 
 ### E-69 — Landau, Benetti and Perez changed only background densities in CAMB.
 

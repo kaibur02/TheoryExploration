@@ -1,0 +1,66 @@
+{
+  "pipeline": "P4-E1",
+  "likelihood": [
+    "Planck 2018 plik-lite TTTEEE (ell >= 30)",
+    "Planck 2018 SimAll EE (2 <= ell <= 29)",
+    "Planck PR4 lensing (CMB-conditioned)",
+    "DESI DR2 BAO (released 13-element vector)"
+  ],
+  "nonlinear": "halofit",
+  "fit_coordinates": [
+    "100*theta_s",
+    "omega_b",
+    "omega_cdm",
+    "ln(10^10 A_s)",
+    "n_s",
+    "z_reio"
+  ],
+  "maxfun_per_start": 110,
+  "rho_beg": 0.08,
+  "best_start": "start_1",
+  "fit": {
+    "chi2_pl": 585.917612634371,
+    "chi2_cal": 0.15031171403243815,
+    "calPlanck": 1.00096925136714,
+    "chi2_low_ee": 397.21163678821415,
+    "chi2_lens": 8.65745633119587,
+    "chi2_lens_marged": 9.580137288047453,
+    "chi2_bao": 12.143110320018858,
+    "chi2_sn": 0.0,
+    "rd": 147.52204117404125,
+    "h": 0.6836409235865889,
+    "Om_m": 0.30154130493310116,
+    "sigma8": 0.8069330617163216,
+    "S8": 0.8090032892608107,
+    "theta100": 1.0420546260157273,
+    "wb": 0.02252341017074042,
+    "wc": 0.1177622794920568,
+    "ln10As": 3.051134279374957,
+    "ns": 0.9693578994801986,
+    "z_reio": 8.163371268220109,
+    "tau": 0.05985998363841049,
+    "gamma_d": 0.0,
+    "chi2_tot": 1004.0801277878323,
+    "optimizer_status": "Warning (max evals): Objective has been called MAXFUN times",
+    "optimizer_flag": 1,
+    "nfev": 110,
+    "elapsed_s": 269.6
+  },
+  "optimizer_runs": {
+    "start_1": {
+      "start": [
+        1.0420534356641749,
+        0.02252250553862486,
+        0.11776249848062732,
+        3.0510652460913095,
+        0.9693689468892521,
+        8.163401115136045
+      ],
+      "chi2_tot": 1004.0801277878323,
+      "nfev": 110,
+      "status": "Warning (max evals): Objective has been called MAXFUN times",
+      "flag": 1
+    }
+  },
+  "elapsed_s": 269.6
+}

@@ -1,0 +1,36 @@
+{
+  "gamma_udiff": 0.001,
+  "growth_z_from_to": [
+    20,
+    5
+  ],
+  "uncoupled": {
+    "k_h_Mpc": 0.052222194671141996,
+    "p": 0.9994839473480014,
+    "phi_ratio": 0.9994146363430794
+  },
+  "closure_2": {
+    "k_h_Mpc": 0.052370227890317596,
+    "p": 1.002481121010208,
+    "phi_ratio": 0.9994169363150095
+  },
+  "growth_exponent_shift": 0.0029971736622066425,
+  "limiting_growth_exponent_shift": 0.003,
+  "conversions": {
+    "k_1_Mpc": 0.002,
+    "delta_cdm_max_abs_error": 1.5987211554602254e-14,
+    "matter_source_z": 5.0,
+    "matter_source_modes": 14,
+    "cb_power_ratio_max_abs_error": 6.923157247484824e-08,
+    "matter_shift_max_abs_error": 4.087657858487144e-08
+  },
+  "unsupported_inputs_rejected": 7,
+  "gamma_zero_vs_upstream": {
+    "compared_arrays": 135,
+    "gauges": [
+      "synchronous",
+      "newtonian"
+    ],
+    "exact_equality": true
+  }
+}

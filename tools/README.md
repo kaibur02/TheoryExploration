@@ -17,51 +17,110 @@ Every analytical derivation and data test in the repository is paired with a sel
 | Phase 2 Track B | [`trackB_verify.py`](../research_notes/Unimodular%20observer%20clock%20proofs/trackB_verify.py) | Flat-FRW apparent-horizon first law, Hayward identity, inflation clock smearing ($\sim 10^{98}$), $N_{\mathrm{scr}} = 2N_{\mathrm{TCC}}+\ln(8\pi^2)$, and comoving classicality scale. |
 | Phase 2 Track C | [`trackC_verify.py`](../research_notes/Unimodular%20observer%20clock%20proofs/trackC_verify.py) | Unified Iyer–Wald 3-form identity and exact 4D de Sitter causal-diamond first law across $R \in (0, \ell]$. |
 | Phase 2 Track D | [`trackD_verify.py`](../research_notes/Unimodular%20observer%20clock%20proofs/trackD_verify.py) | FRW dissipative GSL cancellation, calibrated compressed-CMB + DESI DR2 diffusion fit, and DESI DR3 / 5-yr / SO / Rubin / Euclid Fisher forecasts. |
-| Phase 3 Track E | [`trackE_verify.py`](../research_notes/Phase%203%20extensions/trackE_verify.py) | Symbolic proofs of Closures 1 & 2, Track D baryon-scaling audit, and live modified-`CLASS` + 4-probe best-fit re-verification. |
+| Phase 3 Track E | [`trackE_verify.py`](../research_notes/Phase%203%20extensions/trackE_verify.py) | Symbolic proofs of Closures 1 & 2, Track D baryon-scaling audit, and a spot check of the historical modified-`CLASS` likelihood archive. |
 | Phase 3 Track F | [`trackF_verify.py`](../research_notes/Phase%203%20extensions/trackF_verify.py) | Pure-$\mathrm{dS}_4$ shockwave partial waves, exact dipole-subtracted Green's function $G_{\mathrm{dS}_4}^\perp(\Theta)$, two-sided UOC heavy-clock kernel, and tetrad time-reversal matrix algebra. |
 | Phase 3 Track G | [`trackG_verify.py`](../research_notes/Phase%203%20extensions/trackG_verify.py) | Bi-unimodular local sequestering 2D symplectomorphism, 50/50 Wald split, 2D trace moments, compact $U(1)$ $\hat A_3$ quantization, and bounded-$\hat\sigma$ weak-gravity floor. |
 | Phase 3 Track H | [`trackH_verify.py`](../research_notes/Phase%203%20extensions/trackH_verify.py) | Independent reproduction of Tsilioukas (`arXiv:2611.06102`) combinatorics/instanton tables and numerical proofs of all six audit flaws (including the §V.5 GB sign contradiction and Eöt-Wash sensitivity gap). |
 
 ---
 
-## 2. Phase 3 Track E Cosmological Boltzmann & Likelihood Pipeline (`tools/cosmo_boltzmann/`)
+## 2. Track E Boltzmann and likelihood pipeline
 
-To move beyond Phase 1–2's compressed 3-parameter CMB distance prior and test unimodular dark-matter $\to \Lambda$ diffusion against full linear CMB spectra, CMB lensing, BAO, and supernovae, we patched the C Boltzmann solver **`CLASS`** (`lesgourg/class_public`) and built a parallel likelihood pipeline:
+P4-E1 uses the following files in [`tools/cosmo_boltzmann/`](cosmo_boltzmann/).
 
-| File | What it is | Purpose |
+| File | Role |
+|---|---|
+| [`class_unimodular_diffusion.patch`](cosmo_boltzmann/class_unimodular_diffusion.patch) | CDM–vacuum interaction, closure-specific evolution, gauge conversions, and unsupported-input guards. |
+| [`setup_cosmo_tools.sh`](cosmo_boltzmann/setup_cosmo_tools.sh) | Fetches and checks the released inputs, builds patched and pristine CLASS in separate scratch trees, and runs the physics checks. |
+| [`validate_trackE_lcdm.py`](cosmo_boltzmann/validate_trackE_lcdm.py) | Fixed-γ=0 ΛCDM fit with the four validation likelihoods. |
+| [`compare_trackE_desi.py`](cosmo_boltzmann/compare_trackE_desi.py) | Reads the DESI posterior summaries and best fits, compares to Table 5, and verifies the BAO term against Cobaya using independent likelihood code. |
+| [`check_physics.py`](cosmo_boltzmann/check_physics.py) | Checks Closure 2 growth and direct Φ, CDM and matter conversions, input guards, and matched γ=0 outputs against pristine CLASS. |
+| [`run_trackE_clean.py`](cosmo_boltzmann/run_trackE_clean.py) | Shared likelihood implementation and opt-in Closure 1/2 profiles. Raw profile points include Δχ² against their matched ΛCDM baselines. |
+| [`trackE_clean_fits.json`](cosmo_boltzmann/trackE_clean_fits.json) | Historical Phase 3 archive using the pre-audit objective. The P4-E1 profile runner reads its initial coordinates. |
+
+### CMB likelihood
+
+- **[ESTABLISHED]** Planck 2018 SimAll EE uses low-multipole E-mode polarization, ℓ=2–29. P4-E1 uses the native Cobaya 3.6.2 `planck_2018_lowl.EE` implementation of the released SimAll probability table. The high-ℓ likelihood is PR3 foreground-marginalized `planck-lite-py` TT/TE/EE at ℓ≥30, with its optional low-TT bins disabled. The terms use disjoint multipoles and share one calibration parameter, `A_planck`, with its Gaussian prior 1 ± 0.0025. The EE spectrum supplies the optical-depth constraint through CLASS. The optimizer uses `z_reio` as its fit coordinate. [Planck 2018 likelihood paper](https://arxiv.org/abs/1907.12875), [Cobaya release and data](https://github.com/CobayaSampler/planck_native_data/releases/tag/v1).
+- **[ESTABLISHED]** The PR4 NPIPE lensing default is `PlanckPR4Lensing` with its response to theory TT/TE/EE and the same `A_planck`. The lensing input scales the potential power spectrum by L²(L+1)²/(2π). The product of primary and reconstruction likelihoods adopts the usual cross-covariance approximation. The fit saves the released CMB-marginalized lensing variant evaluated at the same cosmology for comparison. [Carron, Mirmelstein and Lewis, §II.F](https://arxiv.org/abs/2206.07773), [PR4 implementation](https://github.com/carronj/planck_PR4_lensing/tree/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing).
+- The calibration profile uses the Gaussian high-ℓ and conditioned lensing terms, whose model bandpowers are affine in the inverse square of `A_planck`, and evaluates the native SimAll EE table between its successive boundaries. The calibration search spans 1 ± 0.015, six prior standard deviations.
+
+### CLASS gauge conversions
+
+With conformal Hubble rate ℋ and the CLASS sync-to-Newtonian shift α, the interacting CDM density contrast shifts by `−3(1+γ) ℋ α`. The comoving matter output uses `Δᵢ = δᵢ − (ρᵢ′/ρᵢ) θᵢ/k²`. For CDM plus baryons, `−ρ_cb′/(3ℋ) = ρ_cb + γρ_c`. For the CLASS matter source that includes full massive-neutrino densities, the corresponding expression is `ρ_m + p_ν + γρ_c`. **[DERIVED HERE]** The numerical checks compare the transformed CDM density and velocity outputs and the comoving matter density with the explicit source calculation. [Physics verification](cosmo_boltzmann/check_physics.py), [saved results](cosmo_boltzmann/trackE_physics_validation.json).
+
+Nonzero diffusion supports Closure 1 in Newtonian gauge and Closure 2 in synchronous gauge with adiabatic scalar initial conditions and the flat CDM–vacuum model used here. The patch rejects unsupported alternatives, including N-body gauge transfers and Closure 2 extra synchronous metric transfers, where upstream infers `h = −2δ_c` from the conserved-CDM continuity equation. Nonzero Closure 2 cross-gauge evolution and nonlinear diffusion modelling remain open. The profile command defaults to linear matter evolution for both closures. Closure 2 can explicitly use Halofit as an exploratory sensitivity check with its own matched Halofit ΛCDM baseline.
+
+### Pinned inputs
+
+| Upstream | Commit or release | Role |
 |---|---|---|
-| [`class_unimodular_diffusion.patch`](cosmo_boltzmann/class_unimodular_diffusion.patch) | 6-file, 49-line C/Cython `git diff` against `class_public@9c8c7f6f` (`background.h`, `background.c`, `input.c`, `perturbations.c`, `cclassy_auto.pxd`, `classy_auto.pyx`). | Adds parameters `gamma_udiff` ($\gamma_d$) and `udiff_closure` (`1` or `2`) to `CLASS`, implementing exact background $\bar\rho_c \propto a^{-3(1+\gamma_d)}$, $\bar\rho_\Lambda(a) = \rho_{\Lambda 0} + \frac{\gamma_d}{1+\gamma_d}\rho_{c0}(1-a^{-3(1+\gamma_d)})$, and both exact curl-free ($\partial_{[\mu}Q_{\nu]}=0$) linear perturbation closures: Closure 1 (covariant local density, $w_{\mathrm{eff}} = c_{s,\mathrm{eff}}^2 = \gamma_d$) and Closure 2 (synchronous-proper-time homogeneous $\delta\rho_\Lambda|_{\mathrm{sync}}=0$, $\delta_c' + \frac{1}{2}h' = +3\gamma_d\mathcal{H}\delta_c$, exact adiabatic ICs). |
-| [`setup_cosmo_tools.sh`](cosmo_boltzmann/setup_cosmo_tools.sh) | Executable bash bootstrap script. | Rebuilds the complete external environment in `${COSMO_TOOLS_DIR:-/tmp/cosmo_tools}`: clones exact pinned commits of `class_public`, `planck-lite-py`, `planck_PR4_lensing`, `act_dr6_lenslike`, and `DES-SN5YR`, applies `class_unimodular_diffusion.patch`, creates the `uv` virtualenv (`camb`, `cobaya`, `py-bobyqa`, `planckpr4lensing`, etc.), compiles `libclass.a` + `classy`, and runs `check_physics.py`. |
-| [`run_trackE_clean.py`](cosmo_boltzmann/run_trackE_clean.py) | Production 10-worker parallel profile-likelihood optimizer (`py-bobyqa`, `objfun_has_noise=True`). | Runs 8 global minima + 31 profile-$\chi^2$ scans + Stage-3 polishing across Planck 2018 `planck-lite-py` TT+TE+EE (with profiled `calPlanck` $1.000 \pm 0.0025$), Planck PR4 NPIPE lensing, DESI DR2 BAO (13 points), and DES-Dovekie 1,820 SNe Ia (exact `CubicSpline` $D_A(z)$). Supersedes earlier prototypes (`run_trackE_fits.py`, `run_trackE_parallel.py`) after auditing out a $+0.659$ linear-interp SN bias and `CLASS` $\tau_{\mathrm{reio}}$ shooting jitter (replaced by $z_{\mathrm{reio}}$). |
-| [`trackE_clean_fits.json`](cosmo_boltzmann/trackE_clean_fits.json) | Complete JSON archive (39 KB) of all converged Track E global fits and profile points. | Preserves exact raw parameter vectors, per-probe $\chi^2$ breakdowns (`pl`, `lens`, `bao`, `sn`), `calPlanck`, $H_0$, $\Omega_m$, $\sigma_8$, and $S_8$ for auditability and warm-starting Phase 4 Track I fits. |
-| [`check_physics.py`](cosmo_boltzmann/check_physics.py) | Modified-`CLASS` physical diagnostic script. | Verifies matter-era growth exponent $p_+ = 1 + 3\gamma_d$ to $2\times 10^{-5}$, constancy of the matter-era Newtonian potential $\Phi$, adiabatic initial conditions, and the $00$-Einstein Poisson constraint. |
-| [`test_solvers.py`](cosmo_boltzmann/test_solvers.py) | `CLASS` vs. `CAMB 2.0.5` cross-validation harness. | Benchmarks modified `CLASS` at $\gamma_d = 0$ against `CAMB 2.0.5` (`<0.2%` max relative TT difference across $\ell = 30\dots 2000$) and validates `planck-lite-py` + PR4 lensing loaders. |
-| [`test_pr4.py`](cosmo_boltzmann/test_pr4.py) | Direct Planck PR4 lensing matrix checker. | Independently multiplies PR4 bandpower window matrices, fiducial corrections, and CMB-marginalized covariance against `PlanckPR4LensingMarged`. |
-| [`inspect_class.py`](cosmo_boltzmann/inspect_class.py), [`inspect_class2.py`](cosmo_boltzmann/inspect_class2.py) | C source inspection helpers. | Used prior to patching to locate every `rho_cdm`, `delta_cdm`, `dp_dloga`, and `metric_continuity` hook in `class_public`. |
+| [`lesgourg/class_public`](https://github.com/lesgourg/class_public) | `9c8c7f6fa9db61d82859cd381b62ecfd360eb554` | Patched solver and exact upstream control. |
+| [`heatherprince/planck-lite-py`](https://github.com/heatherprince/planck-lite-py) | `2c0d0f67e59ce781654cf62dd7fb10757b0e60be` | High-ℓ PR3 plik-lite TT/TE/EE. |
+| [`carronj/planck_PR4_lensing`](https://github.com/carronj/planck_PR4_lensing) | `e08f1dc256f0c442662a708eb22e2cb488408fee` | NPIPE lensing using the CMB-conditioned and CMB-marginalized variants. |
+| [`ACTCollaboration/act_dr6_lenslike`](https://github.com/ACTCollaboration/act_dr6_lenslike) | `5d54308ec60acbf545fd4e46a10091cc6f8a2237` | Optional external ACT code retained in setup. |
+| [`des-science/DES-SN5YR`](https://github.com/des-science/DES-SN5YR) | `c9a4fcafc4cbd19bd750dee47fc76194a45c181f` | DES-Dovekie SNe for future profiles. |
 
----
+**[ESTABLISHED]** DESI DR2 provides the all-tracer BAO vector and covariance through the release identified in the paper's data-availability section. The loader evaluates `D_V/r_d`, `D_M/r_d`, or `D_H/r_d` according to the row label and preserves covariance order, including the Lyα line-of-sight measurement before the transverse one. [DESI DR2, §X](https://arxiv.org/html/2503.14738v3#S10).
 
-## 3. Pinned Upstream Dependencies (Used by `setup_cosmo_tools.sh`)
+| Released file | SHA-256 |
+|---|---|
+| [DESI DR2 BAO vector](https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt) | `9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585` |
+| [DESI DR2 BAO covariance](https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt) | `252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509` |
+| [SimAll EE archive v1](https://github.com/CobayaSampler/planck_native_data/releases/download/v1/planck_2018_lowE.zip) | `7537a97805952b862198b4319bf2dbc286200b945631f96583f254fd42a4183c` |
+| `prob_table.txt` from that SimAll archive | `7efa150e762313f7920b7ae2b4f3cf3c7d3fdaaa6b1ae257b60b2c75279fe7b3` |
 
-| Upstream Repo | Pinned Commit SHA | Role |
-|---|---|---|
-| `lesgourg/class_public` | `9c8c7f6fa9db61d82859cd381b62ecfd360eb554` | Base C/Cython linear Boltzmann solver patched for unimodular diffusion. |
-| `heatherprince/planck-lite-py` | `2c0d0f67e59ce781654cf62dd7fb10757b0e60be` | Planck 2018 foreground-marginalized TT+TE+EE high-$\ell$ + low-$\ell$ TT likelihood. |
-| `carronj/planck_PR4_lensing` | `e08f1dc256f0c442662a708eb22e2cb488408fee` | Planck PR4 NPIPE CMB-marginalized lensing likelihood (`PlanckPR4LensingMarged`). |
-| `ACTCollaboration/act_dr6_lenslike` | `5d54308ec60acbf545fd4e46a10091cc6f8a2237` | ACT DR6 CMB lensing code (ready for Phase 4 Track I once NASA LAMBDA bandpower data is fetched). |
-| `des-science/DES-SN5YR` | `c9a4fcafc4cbd19bd750dee47fc76194a45c181f` | DES-Dovekie 1,820-SN Ia Hubble diagram & STAT+SYS inverse covariance. |
+### Reproduction
 
----
-
-## 4. Quick Reproduction (Fresh Machine)
+The commands below use the default scratch root. For a different root, export `COSMO_TOOLS_DIR` and change `p` accordingly. The historical verifier and archive retain their Phase 3 objective.
 
 ```bash
-# 1. Build external modified CLASS + likelihood environment in /tmp/cosmo_tools
+p=/tmp/cosmo_tools
 bash tools/cosmo_boltzmann/setup_cosmo_tools.sh
+cap=(systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 timeout 1800 nice -n 10 ionice -c3)
+"${cap[@]}" "$p/venv/bin/python" -B tools/cosmo_boltzmann/check_physics.py \
+  --gamma 0.001 --output "$p/trackE_physics_validation.json"
+"${cap[@]}" "$p/venv/bin/python" -B tools/cosmo_boltzmann/validate_trackE_lcdm.py \
+  --starts 1 --maxfun 110 --rho-beg 0.08 \
+  --seed 1.0420534356641749 0.02252250553862486 0.11776249848062732 \
+         3.0510652460913095 0.9693689468892521 8.163401115136045 \
+  --output "$p/trackE_lcdm_validation.json"
+```
 
-# 2. Re-run Track E live modified-CLASS + 4-probe verification (~10s)
-/tmp/cosmo_tools/venv/bin/python "research_notes/Phase 3 extensions/trackE_verify.py"
+The seed is the better point from two preliminary 145-evaluation starts. Omit the optimizer flags to repeat the broad-start search on the corrected build.
 
-# 3. (Optional) Re-run the full 39-fit parallel profile-chi2 scan (~20 min on 10 cores)
-/tmp/cosmo_tools/venv/bin/python tools/cosmo_boltzmann/run_trackE_clean.py
+For the deferred profiles, run the following command when the follow-up task calls for it. The script caps its worker count at ten and writes to a separate scratch archive.
+
+```bash
+"${cap[@]}" "$p/venv/bin/python" -B tools/cosmo_boltzmann/run_trackE_clean.py \
+  --profiles --workers 4
+```
+
+### DESI DR2 comparison
+
+**[ESTABLISHED]** The flat ΛCDM DESI+CMB row of Table 5 and Eq. (21) report H₀ = 68.17 ± 0.28 km s⁻¹ Mpc⁻¹ and Ωₘ = 0.3027 ± 0.0036 as marginalized posterior summaries. This baseline uses CamSpec PR4 high-ℓ, Commander PR3 low-TT, SimAll PR3 low-EE and joint Planck PR4+ACT DR6 lensing. The public full-Plik PR3 variant is the closer high-ℓ match. The VAC supplies σ₈ posterior summaries and the BAO χ² at the joint posterior maxima. The BAO-only χ² = 10.2 in §III.3.1 is a separate fit. [DESI DR2 Table 5](https://arxiv.org/html/2503.14738v3#S6.T5), [DESI DR2 data products](https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/README.html).
+
+| DESI reference | H₀ | Ωₘ | σ₈ | BAO χ² at joint MAP |
+|---|---:|---:|---:|---:|
+| Table 5 CamSpec baseline and companion VAC | 68.17 ± 0.28 | 0.3027 ± 0.0036 | 0.8091 (+0.0051, −0.0057) | 12.5012 |
+| VAC full-Plik alternative | 68.40 ± 0.30 | 0.3012 ± 0.0038 | 0.8109 ± 0.0055 | 11.7915 |
+| P4-E1 fixed-γ ΛCDM | 68.3641 | 0.301541 | 0.806933 | 12.1431 |
+
+**[DERIVED HERE]** For H₀, Ωₘ and σ₈ respectively, the fit is +0.69, −0.32 and −0.38 published 68% posterior widths from the Table 5 baseline and −0.12, +0.09 and −0.72 from the full-Plik alternative. BAO χ² is 0.358 below and 0.352 above the respective joint best-fit values. Cobaya independently recovers the same BAO χ² at the P4-E1 cosmology to better than 10⁻¹⁰. All three optimization starts reached their caps. The final 110-evaluation refinement lowered the total objective by 0.00083 to 1004.08013, so the archive reports the best sampled point. [Fit JSON](cosmo_boltzmann/trackE_lcdm_validation.json), [comparison JSON](cosmo_boltzmann/trackE_desi_comparison.json).
+
+Differences in the high-ℓ likelihood, omission of Commander low-TT, use of Planck-only PR4 lensing and comparison of a maximum to marginalized summaries can all shift the reported parameters. The run tests the combined pipeline and leaves each ingredient's contribution to the shifts undetermined.
+
+The comparison script checks both pairs of VAC files against pinned SHA-256 values. To reproduce the comparison after the fit, fetch the posterior and joint best-fit files under the names the script expects.
+
+```bash
+vac=https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params
+prefix=desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik
+for tag in cam plik; do
+  high=planck-NPIPE-highl-CamSpec-TTTEEE
+  if [[ $tag == plik ]]; then high=planck2018-highl-plik-TTTEEE; fi
+  dataset="${prefix}_${high}_planck-act-dr6-lensing"
+  curl -fLsS "$vac/cobaya/base/$dataset/chain.margestats?p4e1=1" -o "$p/desi_${tag}_p4e1.margestats"
+  curl -fLsS "$vac/iminuit/base/$dataset/bestfit.minimum?p4e1=1" -o "$p/desi_${tag}_p4e1.minimum"
+done
+"${cap[@]}" "$p/venv/bin/python" -B tools/cosmo_boltzmann/compare_trackE_desi.py \
+  "$p/trackE_lcdm_validation.json" "$p" --output "$p/trackE_desi_comparison.json"
 ```
