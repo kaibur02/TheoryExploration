@@ -1,0 +1,39 @@
+=== TRACK F: SHOCKWAVE SCRAMBLING & HEAVY-CLOCK ALGEBRA FOR UOC ===
+
+--- 1. 4D Shockwave partial-wave expansion in pure dS (M -> 0) ---
+r_c / ell_dS  = -4*eps**3 - 3*eps**2/2 - eps + 1 + O(eps^4)
+Lambda * r_c^2 = -15*eps**3 - 6*eps**2 - 6*eps + 3 + O(eps^4)
+Pure dS (M=0) eigenvalue lambda_l(0) = (l - 1)*(l + 2)
+l=0 s-wave phase (M=0):  delta_0 = -2*E_boost*G*P_U*P_V == -(6*pi/(Lambda*S_dS))*E_boost*P_U*P_V < 0  [SURVIVES AT M=0!]
+l=1 dipole eigenvalue:   lambda_1(M) = 6*eps**2 + 6*eps  (with eps = G*M/ell_dS -> 0+ as M -> 0!)
+l=1 recoil coeff (M>0):  2*ell_dS/M * cos(Theta_12)  [EXACT MATCH TO 2607.13665 eq. (2.29)!]
+l>=2 pure-dS eigenvalues: {2: 4, 3: 10, 4: 18, 5: 28, 6: 40} (ALL POSITIVE = Shapiro time delay!)
+ODE check (-Lap_S2 - 2)[ans] = (-5*c_1*sin(theta) - 2*c_1*sin(2*theta) + 3*c_1*sin(3*theta) + 16*c_3*sin(theta) - 8*c_3*sin(2*theta))/(-8*sin(theta) + 4*sin(2*theta))
+With c_1 = -1/(2*pi): (-Lap - 2)[ans] = (-16*pi*c_3*(2*sin(theta) - sin(2*theta)) - 5*sin(theta) - 2*sin(2*theta) + 3*sin(3*theta))/(8*pi*(2*sin(theta) - sin(2*theta)))
+Setting c_3 = -1/(4*pi) gives (-Lap - 2)[ans] = 3*(sin(theta) - 2*sin(2*theta) + sin(3*theta))/(8*pi*(2*sin(theta) - sin(2*theta)))
+EXACT pure-dS dipole-subtracted Green's function:
+  G_dS4^perp(theta) = -(6*log(sin(theta/2))*cos(theta) + 4*cos(theta) + 3)/(12*pi)
+Closed-form vs 800-mode partial-wave sum max error = 1.96e-05
+Sign-crossing angles: Theta_1 = 32.886 deg, Theta_2 = 144.146 deg:
+  0 < Theta < 32.89 deg:             G > 0 (small-angle positive time delay)
+  32.89 < Theta < 144.15 deg:  G < 0 (equatorial negative time advance; G(pi/2) = -0.079577 = -1/(4*pi))
+  144.15 < Theta <= 180 deg:         G > 0 (antipodal positive time delay; G(pi) = 0.026526 = +1/(12*pi))
+Timescales in ell_dS units: t_scr = ln(S_dS) = 282.11, t_recoil (1 kg obs) = 158.13 (recoil hits 124.0 e-folds earlier!)
+
+--- 2. Exact two-sided UOC heavy-clock n-point kernel on [0, S_max) ---
+Exact UOC heavy-clock kernel (for L < U): K_UOC = -(exp(L*alpha) - exp(U*alpha))*exp(-alpha*(L - S_max + U))/(exp(S_max*alpha) - 1)
+Literal alpha -> 0+ limit at finite S_max: K_UOC -> (-L + U)/S_max = 1 - (max(0,E_max)+max(0,-E_min))/S_max < 1!
+Small-alpha expansion (L=a, U=S_max-b): (-S_max + a + b)*(a*alpha - alpha*b - 2)/(2*S_max)
+Entropy-band midpoint pi_eff = S_max/2 corresponds to exact Lambda_bar = 2*Lambda_min!
+Numerical kernel deficit (1 - K) at S_max=10^4, E in [-5, +5]:
+  Literal alpha -> 0+ (flat):        1 - K = 1.000e-03
+  Exponential window (alpha=1e-3):   1 - K = 4.988e-03
+  Midpoint Gaussian (sigma=sqrt(S)): 1 - K ~ 10^(-543.6)  (time res Delta s_tilde = 0.0050)
+Hard cutoff: whenever E_max - E_min >= S_max (or E_max >= S_max or E_min <= -S_max), K_UOC == 0 identically.
+
+--- 3. Time-reversal matrix algebra (2610.14175 Sec. 6-7) ---
+Time-reversal invariant density matrix: diag = (1/2, 1/2), det(rho) = -b_i**2 - b_r**2 + 1/4 > 0 <=> |b| < 1/2  [EXACT]
+Uniqueness check: tr(rho m^2) - (tr(rho m))^2 = p1*(1-p1)*(l1-l2)^2 = 0 => l1 = l2 = 1 => m = I_2  [EXACT]
+Trace cyclicity ratio rho(E4)/rho(E1): x>0 => exp(2*pi*(E1 - E4)) (HH trace); x<0 => exp(2*pi*(E2 - E3)) (IMPOSSIBLE for any rho!)
+
+ALL TRACK F CHECKS PASSED.

@@ -1,0 +1,30 @@
+{
+  "shockwave_4D": {
+    "Lambda_rc2_series": "-15*eps**3 - 6*eps**2 - 6*eps + 3",
+    "lambda_l_M0": "(l - 1)*(l + 2)",
+    "delta_l0_M0": "-2*E_boost*G*P_U*P_V",
+    "recoil_coeff_Mgt0": "2*ell_dS/M",
+    "G_dS4_perp_exact": "-(6*log(sin(theta/2))*cos(theta) + 4*cos(theta) + 3)/(12*pi)",
+    "G_dS4_perp_series_max_err": 1.9612557349460435e-05,
+    "sign_crossing_angle_1_deg": 32.88631755856524,
+    "sign_crossing_angle_2_deg": 144.145617350264,
+    "G_at_pi_over_2": -0.07957747154594767,
+    "G_at_pi": 0.02652582384864922,
+    "t_scr_ell": 282.1132354685913,
+    "t_recoil_1kg_ell": 158.12724761555785
+  },
+  "heavy_clock_UOC": {
+    "exact_kernel": "-(exp(L*alpha) - exp(U*alpha))*exp(-alpha*(L - S_max + U))/(exp(S_max*alpha) - 1)",
+    "literal_alpha0_limit": "(-L + U)/S_max",
+    "midpoint_Lambda_bar": "2*Lambda_min",
+    "deficit_S1e4_E5_flat": 0.0010000000000000009,
+    "deficit_S1e4_E5_exp_win": 0.004987974829119501,
+    "log10_deficit_S1e4_E5_midpoint_gauss": -543.579504473486
+  },
+  "time_reversal": {
+    "rho_TR_det": "-b_i**2 - b_r**2 + 1/4",
+    "normal_m_equals_I2_exact": true,
+    "cyclicity_xgt0": "exp(2*pi*(E1 - E4))",
+    "cyclicity_xlt0": "exp(2*pi*(E2 - E3))"
+  }
+}
