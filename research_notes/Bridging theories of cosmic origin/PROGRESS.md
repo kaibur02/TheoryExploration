@@ -13,3 +13,4 @@ Plan:
 - Network: arxiv.org now reachable (environment switched to unrestricted by user).
 Step 2 [running]: bridge_theory_development.md (derive + numerically check leading bridge: unimodular clock <-> CLPW observer algebra <-> causal-set everpresent Lambda <-> horizon entropy count) and fact_check_arxiv.md (verify key numbers/claims against arXiv).
 - [done] fact_check_arxiv.md (70 rows; 5 wrong citations; key corrections: Zwane-Afshordi-Sorkin 2.5sigma reversed, Das-Nasiri-Yazdi CMB chi2 ~157 worse, Boyle-Turok n_s~0.958, LQC 0.82->0.41 history, ACT N_eff 2.86)
+- Git: work tracked in /home/user, remote github.com/kaibur02/TheoryExploration, branch claude/cosmic-origin-research. Commit+push after each milestone.
