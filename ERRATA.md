@@ -45,6 +45,7 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Audit: [A1 row 9](audit/A1_phase1_phase2.md#L21). A finite, numerically sensitive search found BAO penalties +79.39615 (quick, 1,600 grid points, 96,000 conditional histories, 80 after cuts) and +86.58095 (full, 2,400 points, 480,000 histories, 327 after cuts). Joint penalties were +559.40335 and +753.44571. Both minima came from the cell starting at a=10⁻⁴ with α=.0075.
 - Correction: [DERIVED HERE] for finite sampled penalties. Use ≈ +87 for the saved run only. The 12 conditional cells use two starting epochs and six amplitudes at fixed physical densities. A model exclusion requires a likelihood or calibrated comparison that handles the seed distribution, parameter range and numerical convergence. The sampled counts have no regular added-parameter AIC/BIC or σ interpretation.
 - Status: **needs-new-work**. Date: 2026-12-07.
+- **Update P4-EV1 (2026-12-07): resolved.** [DERIVED HERE] A seed-marginalised likelihood (DESI DR2 BAO + DES-Dovekie SNe + DESI (θ\*, ω_b, ω_bc) prior, validated against published DESI DR2 ΛCDM/w₀w_a fits) replaces the best-of-N number. The "Δχ² ≥ 87" is not a bound: best-of-N penalties are +69…+300 for N ~ 10⁵–10⁶. The α-marginal Bayes factor against ΛCDM is B ≈ 4·10⁻¹¹–1.2·10⁻¹⁰ (log-uniform α ∈ [10⁻³, 10⁻¹]); decisively disfavoured, not a hard exclusion. Deep-tail estimates scatter by orders of magnitude between replicates. See `research_notes/Phase 4/EV1_everpresent_lambda.md`.
 
 ### E-7 — CPL mock projections and corroborating CMB result
 

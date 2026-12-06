@@ -4,6 +4,7 @@
 Find answers about the origin of time, space and the universe that can be **proved or heavily supported**. Use other researchers' findings and theories to look for patterns and connections between them, and work toward a solution. Save progress often (commit + push after every milestone) so another worker can continue at any point.
 
 ## Where things stand (2026-12-07)
+- **Phase 4 (in progress):** see the Phase 4 section below.
 - **Phase 1 (done — audited; see ERRATA E-1–E-20):** Survey, linear entropy coefficient match and sampled DESI DR2 everpresent-Λ penalties.
   - Report: `reports/Bridging theories of cosmic origin.md`
   - Notes and code: `research_notes/Bridging theories of cosmic origin/` (`bridge_calc.py` computes the background screen).
@@ -23,6 +24,28 @@ Find answers about the origin of time, space and the universe that can be **prov
 | **H. Causal-set GB audit** | `H_causal_set_gb_audit.md` (+ `trackH_verify.py`) | Audit Tsilioukas (`2611.06102`) causal-set Gauss–Bonnet sign mechanism against Theorem A.2 | **done — audited**. Conditional topological and Poisson arithmetic survives; full saddle, effective sign and laboratory reach remain open (E-60–E-63). |
 | **Phase 3 Synthesis** | `reports/Phase 3 extensions.md` | Synthesize Tracks E–H and record errata | **done — audited**. See [ERRATA.md](ERRATA.md) and [audit/](audit/). |
 
+## Phase 4 (started 2026-12-07): audit follow-up and pivot
+The audit (R1, `ERRATA.md`) and the literature check (L1) changed direction:
+- **4D global unimodular observer clock:** likely a dead end. Recent 4D results require SO(1,3)/edge modes, which obstruct a pure global zero-mode clock (`2511.00622`, `2601.07910`). The goal now is to prove that obstruction (T1).
+- **Track E Closure 2 (Q ∝ Hρ_c):** this is published interacting-vacuum ΛCDM, and 2025–26 DESI DR2 papers already disfavour it. Re-running it here counts as a reproduction, not a new finding.
+- **Everpresent Λ:** a seed-marginalised DESI DR2 test had not been published. EV1 has now done it.
+
+| Task | File | State |
+|---|---|---|
+| **P4-L1 literature position** | `research_notes/Phase 4/L1_literature_position.md` | **done.** 51 arXiv records verified; the manager spot-checked six load-bearing IDs. |
+| **P4-C1 citation completion** | `audit/A3_citations_data.md` | **done.** 0 UNCHECKED rows remain; 25 text fixes (ERRATA E-70–E-80). |
+| **P4-M1 math fixes (Tracks A, C, F, G)** | Phase 2–3 notes and verifiers | **done.** See ERRATA E-23–E-59 updates. |
+| **P4-E1 Track E pipeline validation** | `tools/cosmo_boltzmann/`, `tools/README.md` §2 | **done.** ΛCDM reproduces DESI DR2 Table 5 to within 0.73σ. |
+| **P4-E2/E3 Closure 1/2 refit** | `research_notes/Phase 4/E2_closure_refit.md` | **partial.** Closure 1 is excluded. Closure 2's Δχ² = −6.45 is provisional because the LCDM baseline was not converged. P4-E3 is the converged multi-start rerun. |
+| **P4-T1 4D zero-mode clock no-go** | `research_notes/Phase 4/T1_zero_mode_no_go.md` | **partial.** This is a draft with five theorems; adversarial review P4-T1R is pending. ERRATA closures are on hold until the review is done. |
+| **P4-EV1 everpresent Λ vs DESI DR2 + SNe + CMB prior** | `research_notes/Phase 4/EV1_everpresent_lambda.md`, `tools/everpresent/` | **done.** It is decisively disfavoured but not a hard exclusion: the α-marginal Bayes factor is B ≈ 10⁻¹⁰, with large deep-tail estimator scatter. Closes E-6. |
+
+Open follow-ups:
+- **EV1:** run a full-CMB check of the best everpresent histories, and remove the deep-tail scatter (more replicates or annealed importance sampling).
+- **Track E:** test δQ = 0 / Q ∝ ρ_de with Σm_ν.
+- **Track H:** physical checks.
+- **Phase 4:** write the synthesis.
+
 ## Needs-new-work items from the audit
 Provisional list. The manager will set the Phase 4 order.
 
@@ -34,11 +57,11 @@ Provisional list. The manager will set the Phase 4 order.
 - **Sequestering action:** Align the Track C verifier with the sourced Jordan-frame action and determine which cancellation survives the projected theory (E-34, E-39, E-58).
 - **Track D survey inputs:** Source or vary survey precisions, covariance and overlap (E-36–E-37, E-40).
 - **Track H physical checks:** Compute the glued saddle and rates, determine Lorentzian relevance, and model the laboratory response (E-60–E-63).
-- **Unchecked citation rows and script output:** Complete the remaining quantitative, DOI and secondary-source checks and reconcile the printed claims listed in ERRATA (E-8, E-16 and the script-output follow-up).
+- **Script output reconciliation:** Reconcile the printed claims listed in ERRATA (the script-output follow-up). Citation rows are done (P4-C1).
 
 ## Workflow rules for workers
 - Label every claim: **[ESTABLISHED]** (verified primary arXiv source), **[DERIVED HERE]** (proved & script-checked), or **[CONJECTURE]**.
 - Never cite an arXiv ID without verifying it via `export.arxiv.org` API or HTML.
 - Keep a reproducible verification script (`*_verify.py`) plus its saved printed output and JSON results alongside every derivation note.
 - Keep third-party upstream repositories, compiled binaries, and virtualenvs (`class_public`, `planck-lite-py`, `planck_PR4_lensing`, `DES-SN5YR`, `venv`) outside the git repo (e.g. `/tmp/cosmo_tools/`), **but commit all project-authored patches, simulation/optimizer scripts, bootstrap scripts, and a catalog in `tools/`** so the evolution of our computational tooling is preserved in git history and immediately reproducible by future workers (`bash tools/cosmo_boltzmann/setup_cosmo_tools.sh`).
-- Update this `HANDOVER.md`, commit cleanly, fast-forward `main`, and push after every completed track.
+- Update the `HANDOVER.md` rows your task changed and add a `JOURNAL.md` entry. Do not commit or push; the manager commits (see `AGENTS.md`).

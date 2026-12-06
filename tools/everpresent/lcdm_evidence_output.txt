@@ -1,0 +1,5 @@
+LCDM min chi2 = 1649.8709 at h=0.68235 wb=0.02238 wbc=0.14015  (stored 1649.8710)
+Hessian eig [2.31532833e+05 1.42455254e+07 7.73977803e+08]
+1-sigma (h, wb, wbc): [0.00289672 0.00011954 0.00061304]
+Z_LCDM (Laplace) = 5.8782e-05  (prior volume h:0.40, box:3.750e-05)
+Z_LCDM (grid +-6 sigma) = 5.8882e-05

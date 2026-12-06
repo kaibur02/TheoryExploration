@@ -1,0 +1,13 @@
+Published (Das 2304.03819 Fig 2, 10000 seeds, Om h^2=0.14, S0=0, a_start=1e-4): completed 9990, 3228, 535 for alpha=0.005, 0.01, 0.012
+constant-conformal-time-step grids (start a=1e-4, S0=0), completed fractions for alpha = 0.005, 0.01, 0.012:
+  dtau=2.0 Mpc (7838 steps)  frac = [0.9983 0.3227 0.0609]   [16s]
+  dtau=1.0 Mpc (15676 steps)  frac = [0.9989 0.3158 0.0464]   [45s]
+  dtau=0.5 Mpc (31352 steps)  frac = [0.999  0.2893 0.0405]   [101s]
+  published fractions                              = [0.999  0.3228 0.0535]
+equal-a grid n=10000 (a=i/n): frac = [0.6736 0.1486 0.0405]
+log-a grids (start a=1e-4, S0=0), completed fraction:
+  ntot=  900 (43 steps/e-fold after start)  frac(0.005,0.01,0.012) = [0.9989 0.3537 0.086 ]
+  ntot= 1800 (87 steps/e-fold after start)  frac(0.005,0.01,0.012) = [0.9995 0.3743 0.082 ]
+  ntot= 3600 (174 steps/e-fold after start)  frac(0.005,0.01,0.012) = [0.9993 0.3493 0.0646]
+  ntot= 6300 (304 steps/e-fold after start)  frac(0.005,0.01,0.012) = [0.9996 0.3258 0.0491]
+  ntot=12600 (608 steps/e-fold after start)  frac(0.005,0.01,0.012) = [0.9995 0.2913 0.0378]

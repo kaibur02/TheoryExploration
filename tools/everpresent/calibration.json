@@ -1,0 +1,11 @@
+{
+ "KSTAR": 1.0011706619286198,
+ "KDRAG": 0.9758091588511627,
+ "wb0": 0.02237,
+ "wbc0": 0.14237,
+ "st_b": -0.1728495655321175,
+ "st_c": 0.0068667881477411635,
+ "rd_b": 0.17199888197538646,
+ "rd_c": 0.029633500535296356,
+ "note": "KSTAR: theta*(Planck2018 LCDM bestfit)=0.0104110; KDRAG: rd=CLASS rs_drag at same point; linear terms regress my/CLASS over wb,wbc +-(6e-4,5e-3) with h in 0.64-0.72 (CLASS theta from rs/DM at z_rec)"
+}

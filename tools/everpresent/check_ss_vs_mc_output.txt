@@ -1,0 +1,6 @@
+alpha 0.01 draws 600000
+c= 3000.0  MC count 1100 / 600000 = 1.833e-03 +- 5.5e-05 ; SS P_c*P(Delta<c) = 1.730e-03  (expected count 1038.1)
+c= 1650.0  MC count 252 / 600000 = 4.200e-04 +- 2.6e-05 ; SS P_c*P(Delta<c) = 4.464e-04  (expected count 267.8)
+c=  840.0  MC count 34 / 600000 = 5.667e-05 +- 9.7e-06 ; SS P_c*P(Delta<c) = 5.971e-05  (expected count 35.8)
+c=  475.0  MC count 6 / 600000 = 1.000e-05 +- 4.1e-06 ; SS P_c*P(Delta<c) = 9.396e-06  (expected count 5.6)
+c=  250.0  MC count 0 / 600000 = 0.000e+00 +- 1.7e-06 ; SS P_c*P(Delta<c) = 7.894e-07  (expected count 0.5)

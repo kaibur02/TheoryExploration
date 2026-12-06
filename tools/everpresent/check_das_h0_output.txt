@@ -1,0 +1,4 @@
+zero-DE universe: H0 = 37.51 km/s/Mpc (published 37.7), H0^4 V = 0.0338 (published 0.033; V excludes a<1e-4 piece)
+alpha=0.005: completed 9994  H0 mean 37.99 median 37.91 mode 37.5 sd 4.33 (MAD-sd 4.20) ; (72 - mode)/sd = 7.96 / 8.21
+alpha=0.010: completed 3314  H0 mean 39.71 median 39.32 mode 39.5 sd 8.82 (MAD-sd 8.15) ; (72 - mode)/sd = 3.68 / 3.99
+alpha=0.012: completed 507  H0 mean 41.42 median 40.85 mode 40.5 sd 10.15 (MAD-sd 9.44) ; (72 - mode)/sd = 3.10 / 3.34

@@ -124,3 +124,14 @@ done
 "${cap[@]}" "$p/venv/bin/python" -B tools/cosmo_boltzmann/compare_trackE_desi.py \
   "$p/trackE_lcdm_validation.json" "$p" --output "$p/trackE_desi_comparison.json"
 ```
+
+## 3. Everpresent-Λ pipeline (`tools/everpresent/`, P4-EV1)
+
+Seed-marginalised test of Sorkin's everpresent Λ (Model 1 recursion, plus the smooth Model 2) against DESI DR2 BAO, DES-Dovekie SNe and the DESI Appendix-A (θ\*, ω_b, ω_bc) CMB prior. It runs in the P4-E1 environment (`/tmp/cosmo_tools/venv`, data under `/tmp/cosmo_tools`).
+
+- `evlib.py`: background recursion and likelihood. `calibrate.py` and `validate_lcdm.py` check it against CLASS and the published DESI DR2 ΛCDM and w₀w_a fits. `lcdm_evidence.py` computes the ΛCDM evidence.
+- `run_ev1.py`: plain Monte Carlo over seeds. `subset_sim.py` and `model2.py`: subset-simulation estimates of the seed-marginalised likelihood. `check_ss_vs_mc.py` checks subset simulation against brute-force MC.
+- `check_das_completion.py` and `check_das_h0.py` cross-check against Das 2304.03819.
+- `aggregate.py` and `make_tables.py` produce `results_ev1.json` and the note's tables.
+
+Commands and caveats are in `research_notes/Phase 4/EV1_everpresent_lambda.md` §11. Raw per-α outputs from the production run are in `tools/everpresent/raw/`.

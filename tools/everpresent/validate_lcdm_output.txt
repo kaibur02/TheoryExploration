@@ -1,0 +1,6 @@
+BAO-only flat LCDM (free rd): Om = 0.2958 (+0.0088 -0.0085)  chi2 = 10.282  [DESI DR2: Om=0.2975+-0.0086, chi2=10.2/(13-2) dof]
+LCDM  BAO+CMBprior: h=0.6838 wb=0.02240 wbc=0.13987 Om=0.2992 chi2=14.761 (bao 11.345 cmb 3.416)  [published DESI+CMB LCDM: Om=0.3027+-0.0036, H0=68.17+-0.28; BAO chi2 at MAP 12.5 (full CMB)]
+w0wa  BAO+CMBprior: h=0.6375 Om=0.3490 w0=-0.453 wa=-1.615 chi2=7.073  dchi2=-7.69 (bao 7.034 cmb 0.039)  [published DESI+(th*,wb,wbc)CMB: dchi2_MAP=-8.0; Om=0.353+-0.022, H0=63.7+1.7-2.2, w0=-0.43+-0.22, wa=-1.72+-0.64 (posterior means)]
+LCDM  BAO+CMBprior+SN: h=0.6824 wb=0.02238 wbc=0.14015 Om=0.3010 chi2=1649.871 (bao 12.390 cmb 2.608 sn 1634.873)
+w0wa  BAO+CMBprior+SN: h=0.6732 Om=0.3117 w0=-0.821 wa=-0.635 chi2=1639.306 dchi2=-10.57  [DESI+CMB+DESY5 published dchi2_MAP=-21.0 (different SN sample/full CMB)]
+[theta* mean = 0.01041 as printed] LCDM chi2 14.973, w0wa dchi2 -7.85

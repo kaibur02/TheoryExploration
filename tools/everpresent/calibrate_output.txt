@@ -1,0 +1,11 @@
+fixed-z integrator check (mine/CLASS-1): z, D_M, H
+  0.300  +3.92e-07  +1.67e-06
+  0.510  -8.22e-07  +2.11e-06
+  0.934  -1.72e-06  +2.88e-06
+  1.321  -1.37e-06  +3.18e-07
+  2.330  -1.32e-06  +2.50e-06
+  1088.784  -2.62e-07  +1.93e-06
+rs(z_rec): mine 144.5314 CLASS 144.5313  rel +2.74e-07
+raw theta*=0.0103988 -> KSTAR=1.001171 ; raw rd=150.7437 CLASS 147.0971 -> KDRAG=0.975809
+theta* local slopes  d/dwb -0.173 d/dwbc 0.0069 ; rms residual after linear corr = 5.77e-07 (sigma_theta/theta = 2.5e-4; raw rms 5.15e-05)
+rd local slopes  d/dwb 0.172 d/dwbc 0.0296 ; rms residual = 4.68e-06 (raw 1.11e-04)
