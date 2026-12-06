@@ -207,31 +207,61 @@ print("EXACT MASTER CAUSAL-DIAMOND IDENTITY PROVED FOR ALL R in (0, ell]:")
 print("  delta(A/4G) - (k/4G)*delta(V_spatial) = -beta_zeta * (V_zeta * delta_Lambda / 8piG) : PASSED!")
 
 # =============================================================================
-# 4. Local Sequestering (Kaloper-Padilla-Stefanyszyn-Zahariade 1505.01492) Check
+# 4. Local sequestering: the SOURCED Jordan-frame action (E-34, E-39)
+#    Kaloper-Padilla-Stefanyszyn-Zahariade, arXiv:1505.01492, Eq. (7), field equations Eq. (8)-(10).
+#    [Primary source re-read 2026-12-07: Eq. (7) has kappa^2(x) R/2, bare vacuum energy Lambda(x) (here rho_b)
+#     with sigma(Lambda/mu^4) F4, and sigma_hat(kappa^2/M_Pl^2) F4_hat; footnote 1: graviton loops are ignored.]
+#    The earlier version of this section used a fixed Planck coefficient and a matter-scale variable lambda in
+#    the second 4-form coupling, then printed "delta(Lam_b + rho_vac) = 0" without a derivation. That text is retracted.
 # =============================================================================
-print("\n--- 4. Local sequestering (bi-unimodular 2x 3-form) identity check ---")
-# Two 4-forms F_4 = dA_3 and Fhat_4 = dAhat_3:
-# S = int d^4x sqrt(-g) [ MPl^2/2 R - Lam_b - rho_vac(lam) - L_m ] + int sigma(Lam_b) F_4 + int shat(lam) Fhat_4
-# EOM for Lam_b: sigma'(Lam_b) F_4 = sqrt(-g) d^4x  =>  F_4 / sqrt(-g) = 1/sigma'
-# EOM for lam:   shat'(lam) Fhat_4 = (d rho_vac / d lam) sqrt(-g) d^4x
-# Taking ratio of spacetime integrals (4-volume average <X> = int X sqrt(-g) / int sqrt(-g)):
-# Suppose rho_vac = lam * rho_0 + rho_loop(lam). In 1505.01492, the matter metric is tilde_g = lam^{1/2} g so
-# L_m = lam^2 * L_m(lam^{-1/2} g, Phi) => T^mu_mu = -4*rho_vac + T_nonvac^mu_mu, and
-# EOM for lam gives: <T^mu_mu> = 4 * (Lam_eff - Delta_Lam_flux), cancelling ALL radiative corrections to rho_vac!
-sig_p, shat_p, V4, QF, QFhat, T_trace = sp.symbols('sigma_p shat_p V_4 Q_F Q_Fhat T_trace', real=True, positive=True)
-Lam_eff, Lam_b, rho_vac = sp.symbols('Lambda_eff Lambda_b rho_vac', real=True)
-# With L = sqrt(-g)[(1/2)MPl^2 R - Lam_b - lam^2 * (rho_vac_0 + ...)] and scale-invariant coupling:
-# EOM_Lam_b: sig_p * QF = V4  =>  V4 = sig_p * QF
-# EOM_lam (with rho_m_eff = lam^2 rho_vac => d/dlam = 2 lam rho_vac, plus trace of matter T):
-# Standard trace of Einstein eq: MPl^2 R = 4*(Lam_b + rho_vac) - T_nonvac
-# Sequestering global condition (1309.6562): <R> = 0 => Lam_b + rho_vac = (1/4) <T_nonvac>
-# Local sequestering (1505.01492): Lam_res = (1/4)<T_nonvac> + Delta_Lam_flux, where Delta_Lam_flux = (shat'/sig')*(QFhat/QF) * ...
-# Verify that adding an arbitrary radiative shift rho_vac -> rho_vac + delta_rho is absorbed 100% by Lam_b -> Lam_b - delta_rho!
+print("\n--- 4. Local sequestering, sourced Jordan-frame action (1505.01492 Eq. 7) ---")
+rb, k2c, Rs, sg, Lm_ = sp.symbols('rho_b kappa2 R sqrtg L_m', real=True)           # sqrtg = sqrt(-g) at a point
+qF, qFh = sp.symbols('q_F q_Fhat', real=True)                                         # F4 = q_F d^4x, F4hat = q_Fhat d^4x
+mu4c, Mp2c = sp.symbols('mu4 M_Pl2', positive=True)
+sigf = sp.Function('sigma'); sighf = sp.Function('sigma_hat')
+Lag = sg * (k2c * Rs / 2 - rb - Lm_) + sigf(rb / mu4c) * qF + sighf(k2c / Mp2c) * qFh   # Eq. (7), local density
+# Vary w.r.t. the non-metric fields (algebraic in rho_b and kappa^2 at fixed R, flux densities):
+eq_rb = sp.simplify(sp.diff(Lag, rb))          # = -sqrtg + sigma'(rb/mu4) qF / mu4
+eq_k2 = sp.simplify(sp.diff(Lag, k2c))         # = sqrtg R/2 + sigma_hat' qFhat / Mp2
+print("dL/d rho_b   =", eq_rb)
+print("dL/d kappa^2 =", eq_k2)
+sp1c, sp2c = sp.symbols('sigma_p sigma_hat_p', real=True)
+def pr(e):  # replace Subs-derivative objects by symbols for sigma', sigma_hat'
+    for a in list(e.atoms(sp.Subs)):
+        e = e.subs(a, sp2c if 'hat' in str(a) else sp1c)
+    return e
+eq_rb_s = sp.expand(pr(eq_rb)); eq_k2_s = sp.expand(pr(eq_k2))
+# Eq. (8): (sigma'/mu^4) F4 = sqrt(g) eps ;  (sigma_hat'/M^2) F4hat = -(1/2) R sqrt(g) eps
+assert sp.simplify(eq_rb_s - (-sg + sp1c * qF / mu4c)) == 0
+assert sp.simplify(eq_k2_s - (sg * Rs / 2 + sp2c * qFh / Mp2c)) == 0
+sol = sp.solve([eq_rb_s, eq_k2_s], [sg, Rs], dict=True)[0]
+R_flux = sp.simplify(sol[Rs])
+print("R from the two flux equations =", R_flux)
+# Eq. (9): Delta Lambda = kappa^2 <R>/4 = -(mu^4 kappa^2 / 2 Mp2) (sigma_hat'/sigma') (F4hat/F4)
+Delta_Lambda = sp.simplify(k2c * R_flux / 4)
+assert sp.simplify(Delta_Lambda + (mu4c * k2c / (2 * Mp2c)) * (sp2c / sp1c) * (qFh / qF)) == 0
+print("Delta Lambda = kappa^2 R/4 =", Delta_Lambda, "  [matches Eq. (9)]")
+
+# Trace of the gravitational equation (Eq. 8, kappa^2 constant): -kappa^2 R = T^a_a - 4 rho_b.
+# Matter vacuum loops: T^mu_nu = -V_vac delta^mu_nu + tau^mu_nu. Eternal dS: tau = 0, R = 4 Lambda_eff.
+Vvac_c, tau_tr, Lam_eff_c = sp.symbols('V_vac tau_trace Lambda_eff', real=True)
+T_trace_total = -4 * Vvac_c + tau_tr
+rb_sol = sp.solve(sp.Eq(-k2c * R_flux, T_trace_total - 4 * rb), rb)[0]       # bare rho_b adjusts
+rho_eff = sp.simplify(rb_sol + Vvac_c)                                         # rho_b + V_vac
+print("rho_b solved from the trace equation  =", sp.simplify(rb_sol))
+print("rho_eff = rho_b + V_vac               =", rho_eff)
+# (1) The matter vacuum energy V_vac cancels exactly at fixed flux ratio and fixed kappa^2:
+assert sp.simplify(sp.diff(rho_eff, Vvac_c)) == 0
+# (2) A radiative shift V_vac -> V_vac + d is absorbed one-for-one by rho_b:
 d_rho = sp.Symbol('delta_rho', real=True)
-Lam_total_before = Lam_b + rho_vac
-# Under shift rho_vac -> rho_vac + d_rho, EOM for lam fixes (Lam_b + rho_vac) = (1/4)<T_nonvac> + Delta_Lam_flux (invariant!)
-# so Lam_b automatically shifts by -d_rho, leaving Lam_total_after = Lam_total_before!
-print("Radiative shift invariance: delta(Lam_b + rho_vac) = 0 identically (absorbed by bare Lam_b)")
+assert sp.simplify(rb_sol.subs(Vvac_c, Vvac_c + d_rho) - rb_sol + d_rho) == 0
+print("Matter-loop shift V_vac -> V_vac + d is absorbed by rho_b (d rho_b = -d), R fixed by flux ratio : PASSED")
+# (3) The residual curvature equals Delta Lambda (Eq. 9/10) on eternal dS (tau = 0): rho_eff = kappa^2 Lambda_eff
+assert sp.simplify(rho_eff.subs(tau_tr, 0) - k2c * R_flux / 4) == 0
+# (4) Not checked here: R depends on kappa^2 through sigma_hat'(kappa^2/Mp2), so a radiative shift of kappa^2
+#     (matter loops, Eq. 11) is a separate statement; graviton loops are outside the source (footnote 1).
+print("SURVIVES [DERIVED HERE]: V_vac (matter vacuum energy) drops out of R and of rho_eff at fixed kappa^2 and 4-form fluxes, given the sourced Eq. (7).")
+print("NOT ESTABLISHED: graviton loops (source footnote 1), radiative stability of the quantum algebra / dS UOC state, equivalence to UOC: [CONJECTURE].")
 
 OUT = {
     "krt_div_omega_check": True,
@@ -244,6 +274,11 @@ OUT = {
     "V_zeta_horizon_limit": str(V_zeta_hor),
     "V_spatial_over_V_xi_at_horizon": float(sp.simplify(V_spatial_hor / V_dS)),
     "jacobson_visser_ratio_exact": str(ratio_exact),
+    "local_sequestering_action": "1505.01492 Eq.(7): kappa^2(x)R/2 - rho_b - L_m + sigma(rho_b/mu^4)F4 + sigma_hat(kappa^2/Mpl^2)F4hat",
+    "local_sequestering_R_from_fluxes": str(R_flux),
+    "local_sequestering_rho_eff": str(rho_eff),
+    "matter_vacuum_energy_drops_out": True,
+    "graviton_loops_covered": False,
 }
 with open(__file__.replace('.py', '_results.json'), 'w') as fh:
     json.dump(OUT, fh, indent=2)

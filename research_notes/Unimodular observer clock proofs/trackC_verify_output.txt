@@ -45,7 +45,15 @@ Residual [(dA - k*dV_spatial)/dLambda + V_zeta] = 0
 EXACT MASTER CAUSAL-DIAMOND IDENTITY PROVED FOR ALL R in (0, ell]:
   delta(A/4G) - (k/4G)*delta(V_spatial) = -beta_zeta * (V_zeta * delta_Lambda / 8piG) : PASSED!
 
---- 4. Local sequestering (bi-unimodular 2x 3-form) identity check ---
-Radiative shift invariance: delta(Lam_b + rho_vac) = 0 identically (absorbed by bare Lam_b)
+--- 4. Local sequestering, sourced Jordan-frame action (1505.01492 Eq. 7) ---
+dL/d rho_b   = -sqrtg + q_F*Subs(Derivative(sigma(_xi_1), _xi_1), _xi_1, rho_b/mu4)/mu4
+dL/d kappa^2 = R*sqrtg/2 + q_Fhat*Subs(Derivative(sigma_hat(_xi_1), _xi_1), _xi_1, kappa2/M_Pl2)/M_Pl2
+R from the two flux equations = -2*mu4*q_Fhat*sigma_hat_p/(M_Pl2*q_F*sigma_p)
+Delta Lambda = kappa^2 R/4 = -kappa2*mu4*q_Fhat*sigma_hat_p/(2*M_Pl2*q_F*sigma_p)   [matches Eq. (9)]
+rho_b solved from the trace equation  = -V_vac + tau_trace/4 - kappa2*mu4*q_Fhat*sigma_hat_p/(2*M_Pl2*q_F*sigma_p)
+rho_eff = rho_b + V_vac               = tau_trace/4 - kappa2*mu4*q_Fhat*sigma_hat_p/(2*M_Pl2*q_F*sigma_p)
+Matter-loop shift V_vac -> V_vac + d is absorbed by rho_b (d rho_b = -d), R fixed by flux ratio : PASSED
+SURVIVES [DERIVED HERE]: V_vac (matter vacuum energy) drops out of R and of rho_eff at fixed kappa^2 and 4-form fluxes, given the sourced Eq. (7).
+NOT ESTABLISHED: graviton loops (source footnote 1), radiative stability of the quantum algebra / dS UOC state, equivalence to UOC: [CONJECTURE].
 
 ALL TRACK C CHECKS PASSED.

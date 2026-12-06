@@ -8,5 +8,10 @@
   "V_zeta_small_R_coeff": "4*pi/15",
   "V_zeta_horizon_limit": "4*pi*ell**4/3",
   "V_spatial_over_V_xi_at_horizon": 2.356194490192345,
-  "jacobson_visser_ratio_exact": "-1"
+  "jacobson_visser_ratio_exact": "-1",
+  "local_sequestering_action": "1505.01492 Eq.(7): kappa^2(x)R/2 - rho_b - L_m + sigma(rho_b/mu^4)F4 + sigma_hat(kappa^2/Mpl^2)F4hat",
+  "local_sequestering_R_from_fluxes": "-2*mu4*q_Fhat*sigma_hat_p/(M_Pl2*q_F*sigma_p)",
+  "local_sequestering_rho_eff": "tau_trace/4 - kappa2*mu4*q_Fhat*sigma_hat_p/(2*M_Pl2*q_F*sigma_p)",
+  "matter_vacuum_energy_drops_out": true,
+  "graviton_loops_covered": false
 }

@@ -28,7 +28,13 @@ Entropy-band midpoint pi_eff = S_max/2 corresponds to exact Lambda_bar = 2*Lambd
 Numerical kernel deficit (1 - K) at S_max=10^4, E in [-5, +5]:
   Literal alpha -> 0+ (flat):        1 - K = 1.000e-03
   Exponential window (alpha=1e-3):   1 - K = 4.988e-03
-  Midpoint Gaussian (sigma=sqrt(S)): 1 - K ~ 10^(-543.6)  (time res Delta s_tilde = 0.0050)
+  Sharp truncated Gaussian (sigma=sqrt(S)): log10(1 - K) = -543.616885620  (mpmath erfc; float64 log_ndtr agrees)
+  (the earlier tail-approximation value -543.5795 is superseded; the pointwise deficit is controlled, a full correlator needs the spectral tail)
+  Sharp wall: <s^2> wall term ~ 1.2*|psi_w|^2/eps*2 grows like 1/eps (exp(-1250) weight); exceeds the bulk 2.5e-05 at eps=1e-700 (asserted): <s^2> -> infinity as eps -> 0
+  Sharp wall: first Lambda moment grows ~ ln(1/delta), second ~ 1/delta: divergent (p_w > 0 at the upper wall) : PASSED
+Tapered state: <pi>=5000.000000, sigma_pi=99.901353, Delta s_tilde=5.004937e-03, Delta pi * Delta s = 0.50000000
+               <Lambda/Lambda_min>=2.000799, sigma_Lambda/Lambda_min=0.040025 (delta-method 4*sigma_pi/S = 0.039961)
+  Tapered state kernel deficit: log10(1-K) = -549.493618795  (sharp: -543.616885620; taper suppresses the wall density by sin^2(pi*E/S))
 Hard cutoff: whenever E_max - E_min >= S_max (or E_max >= S_max or E_min <= -S_max), K_UOC == 0 identically.
 
 --- 3. Time-reversal matrix algebra (2610.14175 Sec. 6-7) ---

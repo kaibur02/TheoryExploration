@@ -19,7 +19,11 @@
     "midpoint_Lambda_bar": "2*Lambda_min",
     "deficit_S1e4_E5_flat": 0.0010000000000000009,
     "deficit_S1e4_E5_exp_win": 0.004987974829119501,
-    "log10_deficit_S1e4_E5_midpoint_gauss": -543.579504473486
+    "log10_deficit_S1e4_E5_sharp_truncated_gauss": -543.6168856198246,
+    "log10_deficit_S1e4_E5_tapered_gauss": -549.4936187954546,
+    "tapered_delta_pi_delta_s": 0.500000000000634,
+    "tapered_sigma_Lambda_over_Lambda_min": 0.04002452115664615,
+    "sharp_gauss_moments": "<s^2> ~ 1/eps, <Lambda> ~ ln(1/delta), <Lambda^2> ~ 1/delta: divergent"
   },
   "time_reversal": {
     "rho_TR_det": "-b_i**2 - b_r**2 + 1/4",

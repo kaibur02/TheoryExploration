@@ -96,6 +96,7 @@ How does **vacuum energy sequestering** fit into this structure?
    $$S=\int\left[(\kappa^2R/2-\Lambda_b-\mathcal L_m)\boldsymbol\epsilon+\sigma(\Lambda_b/\mu^4)F_4+\hat\sigma(\kappa^2/M_{\rm Pl}^2)\hat F_4\right].$$
    The second 4-form couples to the dynamical gravitational coefficient.
    [RETRACTED: matter-loop sequestering was extended to a general UOC radiative shield, 2026-12-07, see ERRATA E-34] The physical UOC algebra and its radiative behavior remain [CONJECTURE].
+   **[DERIVED HERE]** `trackC_verify.py` §4 now varies the sourced Eq. (7) density with respect to $\rho_b$ and $\kappa^2$, recovers Eq. (8) and the flux-ratio curvature $\Delta\Lambda=\kappa^2R/4=-\tfrac{\mu^4\kappa^2}{2M_{\rm Pl}^2}\tfrac{\hat\sigma'}{\sigma'}\tfrac{\hat q}{q}$ (Eq. (9)), solves the trace equation for $\rho_b$ and asserts $\partial\rho_{\rm eff}/\partial V_{\rm vac}=0$ with $\rho_{\rm eff}=\rho_b+V_{\rm vac}$. **Surviving statement:** at fixed $\kappa^2$ and fixed 4-form fluxes, a matter vacuum-energy shift is absorbed one-for-one by $\rho_b$ and drops out of the curvature. **Not covered:** graviton loops (source footnote 1), radiative stability of the quantum algebra, and any statement about the UOC state (these stay [CONJECTURE]). Source Eq. (7)–(10) and footnote 1 were re-read in the arXiv PDF 2026-12-07 (title, authors and abstract also confirmed through the arXiv API).
 
 ### Master Comparison Table of the Five $\Lambda \leftrightarrow \text{Volume}$ Frameworks
 

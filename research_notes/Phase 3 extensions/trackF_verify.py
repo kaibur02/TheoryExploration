@@ -214,23 +214,92 @@ K_flat = 1.0 - (a_num + b_num) / S_num
 # Exponential at alpha = 1e-3 (in window 1e-4 << alpha << 0.1):
 alp_win = 1e-3
 K_exp_win = (math.exp(-alp_win * a_num) - math.exp(-alp_win * (S_num - b_num))) / (1.0 - math.exp(-alp_win * S_num))
-# Gaussian centered at S_max/2 with sigma_pi = sqrt(S_max) = 100 (truncated normalized on [0, S_max]):
-sig_g = math.sqrt(S_num)
-mu_g = S_num / 2.0
-def gauss_cdf(x, mu, sig):
-    return 0.5 * (1.0 + special.erf((x - mu) / (math.sqrt(2.0) * sig)))
-Z_g = gauss_cdf(S_num, mu_g, sig_g) - gauss_cdf(0.0, mu_g, sig_g)
-K_gauss = (gauss_cdf(S_num - b_num, mu_g, sig_g) - gauss_cdf(a_num, mu_g, sig_g)) / Z_g
 err_flat = 1.0 - K_flat
 err_exp = 1.0 - K_exp_win
-err_gauss = 1.0 - K_gauss  # ~ erfc(49.95 / sqrt(2)) ~ 0 in float64!
-# Asymptotic log10 error of midpoint Gaussian:
-z_g = (S_num / 2.0 - max(a_num, b_num)) / (math.sqrt(2.0) * sig_g)
-log10_err_gauss = (-z_g**2 - 0.5 * math.log(math.pi) - math.log(z_g)) / math.log(10.0)
+# Gaussian centered at S_max/2 with sigma_pi = sqrt(S_max) = 100.
+# (E-52) The float64 deficit 1-K underflows (the wall density is exp(-1250) ~ 1e-543), so the old value came from a tail
+# approximation. Compute the two-sided tail probabilities of the SHARPLY truncated Gaussian stably instead.
+import mpmath as mp
+mp.mp.dps = 60
+sig_g = math.sqrt(S_num)
+mu_g = S_num / 2.0
+def sharp_log10_deficit(S, a, b, mu, sg):
+    S, a, b, mu, sg = [mp.mpf(x) for x in (S, a, b, mu, sg)]
+    Q = lambda z: mp.erfc(z / mp.sqrt(2)) / 2                 # standard-normal upper tail
+    tails = (Q((mu - a) / sg) - Q(mu / sg)) + (Q((mu - b) / sg) - Q(mu / sg))   # mass in [0,a) U (S-b,S] (mu=S/2)
+    Z = 1 - 2 * Q(mu / sg)
+    return mp.log10(tails / Z)
+log10_err_gauss = float(sharp_log10_deficit(S_num, a_num, b_num, mu_g, sig_g))
+# float64 cross-check through log_ndtr (no underflow in log space)
+def _logQ(z): return special.log_ndtr(-z)
+lq1 = _logQ((mu_g - a_num) / sig_g)
+lq0 = _logQ(mu_g / sig_g)
+log10_f64 = (math.log(2.0) + lq1 + math.log1p(-math.exp(lq0 - lq1))) / math.log(10.0)
+assert abs(log10_err_gauss - log10_f64) < 1e-6
+assert abs(log10_err_gauss - (-543.616885619824675)) < 1e-9     # audit value, now computed here
 print(f"Numerical kernel deficit (1 - K) at S_max=10^4, E in [-5, +5]:")
 print(f"  Literal alpha -> 0+ (flat):        1 - K = {err_flat:.3e}")
 print(f"  Exponential window (alpha=1e-3):   1 - K = {err_exp:.3e}")
-print(f"  Midpoint Gaussian (sigma=sqrt(S)): 1 - K ~ 10^({log10_err_gauss:.1f})  (time res Delta s_tilde = {0.5/sig_g:.4f})")
+print(f"  Sharp truncated Gaussian (sigma=sqrt(S)): log10(1 - K) = {log10_err_gauss:.9f}  (mpmath erfc; float64 log_ndtr agrees)")
+print("  (the earlier tail-approximation value -543.5795 is superseded; the pointwise deficit is controlled, a full correlator needs the spectral tail)")
+
+# --- E-53: finiteness of clock-time and Lambda moments. Explicit regulator: a state vanishing at both walls. ---
+# Sharp truncation: psi(pi)=N exp(-(pi-mu)^2/(4 sg^2)) on [0,S], zero outside -> jumps at pi=0 and pi=S.
+# (i) Clock-time variance <s^2> = int |psi'|^2: smooth the jump over width eps (smoothstep ramp) and watch eps -> 0.
+S_mp, mu_mp, sg_mp = mp.mpf(S_num), mp.mpf(mu_g), mp.mpf(sig_g)
+psi_w2 = mp.e**(-(mu_mp / sg_mp)**2 / 2)                      # |psi(wall)|^2 / N^2 = exp(-1250)
+def ramp_term(eps):
+    eps = mp.mpf(eps)
+    ds = lambda x: 6 * x * (1 - x)                              # derivative of smoothstep 3x^2-2x^3 on [0,1]
+    return 2 * psi_w2 * mp.quad(lambda x: ds(x)**2, [0, 1]) / eps   # two walls, int (psi_w s'(x/eps)/eps)^2 dpi
+r1 = ramp_term(mp.mpf('1e-100')); r2 = ramp_term(mp.mpf('1e-200'))
+assert abs(r2 / r1 / mp.mpf('1e100') - 1) < 1e-20
+bulk = 1 / (4 * sg_mp**2)                                       # <s^2> of the untruncated Gaussian = 1/(4 sigma^2)
+assert ramp_term(mp.mpf('1e-700')) > 1e3 * bulk
+print(f"  Sharp wall: <s^2> wall term ~ 1.2*|psi_w|^2/eps*2 grows like 1/eps (exp(-1250) weight); exceeds the bulk {float(bulk):.1e} at eps=1e-700 (asserted): <s^2> -> infinity as eps -> 0")
+# (ii) Lambda moments: Lambda/Lambda_min = 1/(1-u), u = pi/S in [0,1). Sharp state has p(S) = p_w > 0 so
+#      int p/(1-u)^k diverges: k=1 logarithmically, k=2 as 1/delta. Compute the near-wall window [delta,1] (d = S - pi).
+def wall_window(k, delta):
+    delta = mp.mpf(delta)
+    f = lambda x: mp.e**x * psi_w2 * (S_mp / mp.e**x)**k           # p_w * (S/d)^k * dd with d = e^x
+    return mp.quad(f, [mp.log(delta) * (1 - mp.mpf(j) / 40) for j in range(41)])
+m1a, m1b = wall_window(1, '1e-100'), wall_window(1, '1e-200')
+m2a, m2b = wall_window(2, '1e-100'), wall_window(2, '1e-200')
+assert abs((m1b - m1a) / (psi_w2 * S_mp * mp.log(mp.mpf('1e100'))) - 1) < 1e-6      # logarithmic growth
+assert abs(m2b / m2a / mp.mpf('1e100') - 1) < 1e-6                                    # 1/delta growth
+print("  Sharp wall: first Lambda moment grows ~ ln(1/delta), second ~ 1/delta: divergent (p_w > 0 at the upper wall) : PASSED")
+
+# Regularized state (explicit regulator): taper that vanishes at both walls,
+#   psi(pi) = N exp(-(pi-mu)^2/(4 sg^2)) sin(pi*pi/S),   p = psi^2.   (psi ~ distance to wall, so p ~ d^2.)
+# <s^2> = int psi'^2 is finite; first/second Lambda moments int p/(1-u)^k are finite.
+S_f, mu_f, sg_f = float(S_num), float(mu_g), float(sig_g)
+def psi_un(x): return math.exp(-(x - mu_f)**2 / (4 * sg_f**2)) * math.sin(math.pi * x / S_f)
+def dpsi_un(x):
+    g = math.exp(-(x - mu_f)**2 / (4 * sg_f**2))
+    return g * (-(x - mu_f) / (2 * sg_f**2) * math.sin(math.pi * x / S_f) + (math.pi / S_f) * math.cos(math.pi * x / S_f))
+pts = [mu_f - 10 * sg_f, mu_f - 3 * sg_f, mu_f, mu_f + 3 * sg_f, mu_f + 10 * sg_f]
+Q_ = lambda fn: __import__('scipy').integrate.quad(fn, 0.0, S_f, points=pts, epsabs=0, epsrel=1e-12, limit=400)[0]
+Z_t = Q_(lambda x: psi_un(x)**2)
+mean_pi = Q_(lambda x: x * psi_un(x)**2) / Z_t
+var_pi = Q_(lambda x: (x - mean_pi)**2 * psi_un(x)**2) / Z_t
+s2_t = Q_(lambda x: dpsi_un(x)**2) / Z_t                      # <s^2> (real psi => <s> = 0)
+m1_L = Q_(lambda x: psi_un(x)**2 / (1 - x / S_f)) / Z_t       # <Lambda/Lambda_min>
+m2_L = Q_(lambda x: psi_un(x)**2 / (1 - x / S_f)**2) / Z_t
+sig_L = math.sqrt(m2_L - m1_L**2)
+prod_t = math.sqrt(var_pi * s2_t)
+print(f"Tapered state: <pi>={mean_pi:.6f}, sigma_pi={math.sqrt(var_pi):.6f}, Delta s_tilde={math.sqrt(s2_t):.6e}, "
+      f"Delta pi * Delta s = {prod_t:.8f}")
+print(f"               <Lambda/Lambda_min>={m1_L:.6f}, sigma_Lambda/Lambda_min={sig_L:.6f} (delta-method 4*sigma_pi/S = {4*math.sqrt(var_pi)/S_f:.6f})")
+assert abs(mean_pi - mu_f) < 1e-6 * S_f
+assert prod_t >= 0.5 and prod_t < 0.5 * 1.01                    # finite, within 1% of the minimum-uncertainty bound
+assert abs(m1_L - 2.0) < 0.01 and abs(sig_L / (4 * math.sqrt(var_pi) / S_f) - 1) < 0.1
+# Kernel deficit of the tapered state for E in [-5, +5], high precision tail integrals:
+def p_mp(x): return mp.e**(-(x - mu_mp)**2 / (2 * sg_mp**2)) * mp.sin(mp.pi * x / S_mp)**2
+Zmp = mp.quad(p_mp, [0, mu_mp - 10 * sg_mp, mu_mp, mu_mp + 10 * sg_mp, S_mp])
+tail_t = mp.quad(p_mp, [0, a_num]) + mp.quad(p_mp, [S_mp - b_num, S_mp])
+log10_err_taper = float(mp.log10(tail_t / Zmp))
+print(f"  Tapered state kernel deficit: log10(1-K) = {log10_err_taper:.9f}  (sharp: {log10_err_gauss:.9f}; taper suppresses the wall density by sin^2(pi*E/S))")
+assert log10_err_taper < log10_err_gauss - 3 and log10_err_taper < -540
 
 # Check hard cutoff: E_max - E_min >= S_max => K_UOC == 0 identically!
 print("Hard cutoff: whenever E_max - E_min >= S_max (or E_max >= S_max or E_min <= -S_max), K_UOC == 0 identically.\n")
@@ -294,7 +363,11 @@ OUT = {
         "midpoint_Lambda_bar": str(Lam_mid),
         "deficit_S1e4_E5_flat": float(err_flat),
         "deficit_S1e4_E5_exp_win": float(err_exp),
-        "log10_deficit_S1e4_E5_midpoint_gauss": float(log10_err_gauss),
+        "log10_deficit_S1e4_E5_sharp_truncated_gauss": float(log10_err_gauss),
+        "log10_deficit_S1e4_E5_tapered_gauss": float(log10_err_taper),
+        "tapered_delta_pi_delta_s": float(prod_t),
+        "tapered_sigma_Lambda_over_Lambda_min": float(sig_L),
+        "sharp_gauss_moments": "<s^2> ~ 1/eps, <Lambda> ~ ln(1/delta), <Lambda^2> ~ 1/delta: divergent",
     },
     "time_reversal": {
         "rho_TR_det": str(det_rho_TR),

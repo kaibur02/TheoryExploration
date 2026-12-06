@@ -7,7 +7,9 @@ direct-integral von Neumann algebra, trace convergence, and 4D Stokes reduction.
 Run: uv run --with numpy --with scipy --with sympy python3 trackA_verify.py
 """
 import json, math
+import numpy as np
 import sympy as sp
+from scipy import integrate as sp_int
 
 OUT = {}
 print("=== TRACK A: SYMBOLIC & NUMERICAL VERIFICATION ===\n")
@@ -136,6 +138,47 @@ print("Exact Var(S)      =", var_S)
 print("Asymptotic S_max -> oo: <S_max - S> ->", sp.limit(mean_gap, Smax, sp.oo),
       ", Var(S) ->", sp.limit(var_S, Smax, sp.oo))
 
+# --- 4b. Lambda moments with an explicit UV regulator (E-23) ---
+# Lambda/Lambda_min = S_max/S on S in [S_min, S_max], p(S) ~ e^S. Unbounded UV support is S_min -> 0.
+# Regulator: Lambda <= Lambda_max, i.e. S >= S_min = 3 pi/(G Lambda_max) > 0 (S_min = 1 <=> Lambda_max ~ Planck scale).
+def lam_moments(S_hi, S_lo):
+    ub = S_hi - S_lo
+    pts = [min(ub, 1.0), min(ub, 10.0)] if ub > 10 else None
+    def f(k):
+        return sp_int.quad(lambda y: (S_hi / (S_hi - y))**k * math.exp(-y), 0, ub,
+                           epsabs=0, epsrel=1e-13, limit=400, points=pts)[0]
+    Z0 = f(0); m1 = f(1) / Z0; m2 = f(2) / Z0
+    return m1, m2, math.sqrt(m2 - m1**2)
+
+m1_20, m2_20, sig_20 = lam_moments(20.0, 1.0)
+print(f"Controlled UV (S_max=20, S_min=1): <L/Lmin>={m1_20:.8f}, sigma_L/Lmin={sig_20:.8f} (linear estimate 1/S_max={1/20:.4f})")
+assert abs(sig_20 - 0.06384414) < 1e-7          # audit value, now computed here
+assert abs(sig_20 - 1/20) > 0.01                 # the old 1/S_max width is NOT the finite-S_max answer
+# Large-S_max with fixed regulator: sigma = 1/S + 4/S^2 + O(S^-3) (coefficient fitted, then checked at two more scales)
+for Sx in (100.0, 1000.0, 10000.0):
+    _, _, sg = lam_moments(Sx, 1.0)
+    resid = (sg * Sx - 1.0) * Sx            # -> 4
+    print(f"  S_max={Sx:8.0f}: sigma*S_max = {sg*Sx:.8f}, (sigma*S_max-1)*S_max = {resid:.5f}")
+    assert abs(resid - 4.0) < 0.25 * (1 + 100.0 / Sx)
+    assert abs(sg - 1/Sx) / (1/Sx) < 0.05 + 6.0/Sx
+# Divergence as the regulator is removed (S_min -> 0): analytic Ei forms for the raw moments at S_max=20.
+from scipy.special import expi
+def raw_moments_Ei(S_hi, S_lo):
+    Z = math.exp(S_hi) - math.exp(S_lo)
+    M1 = S_hi * (expi(S_hi) - expi(S_lo)) / Z
+    M2 = S_hi**2 * (math.exp(S_lo)/S_lo - math.exp(S_hi)/S_hi + (expi(S_hi) - expi(S_lo))) / Z
+    return M1, M2
+M1a, M2a = raw_moments_Ei(20.0, 1e-4)
+M1b, M2b = raw_moments_Ei(20.0, 1e-8)
+M1c, M2c = raw_moments_Ei(20.0, 1.0)
+assert abs(M1c - m1_20) < 1e-9 and abs(M2c - m2_20) < 1e-8      # closed form agrees with quadrature
+print(f"  S_min=1e-4: <L/Lmin>={M1a:.6g}, <(L/Lmin)^2>={M2a:.6g};  S_min=1e-8: {M1b:.6g}, {M2b:.6g}")
+# logarithmic growth of the mean: dM1 = (S_max/Z) ln(1e4); growth of the second moment: dM2 = S_max^2 (1/S_lo - 1/S_lo')/Z
+assert abs((M1b - M1a) - 20.0 * math.log(1e4) / (math.exp(20.0) - 1)) < 0.01 * (M1b - M1a)
+assert abs((M2b - M2a) - 20.0**2 * (1e8 - 1e4) / (math.exp(20.0) - 1)) < 0.01 * (M2b - M2a)
+print("  mean grows ~ ln(1/S_min); second raw moment grows ~ 1/S_min: no finite Lambda sigma on UV-unbounded support  : PASSED")
+SIGMA_REG = {"S_max=20,S_min=1": sig_20}
+
 # Check general power-law measure mu(Lambda) = Lambda^alpha dLambda
 # Canonical measures:
 #   dX = (3*pi/G) * Lambda^{-2} dLambda     => alpha = -2 (UV convergent)
@@ -185,41 +228,77 @@ print("CHECK UOC vs SdS O(G) split (+3*pi*G*m^2): PASSED!")
 # Q(Lam_new) <= Q_star requires omega < sqrt(3)/(G*sqrt(Lam)) = 2*S_dS/beta = ell/G!
 print("Maximum possible Killing energy injection before Lam -> oo: omega_max = ell/G = 2*S_dS/beta")
 
-# --- 6. Exact 4D Static-Patch Stokes Reduction (4D analogue of Etkin-Rassouli 2601.07911) ---
-print("\n--- 6. 4D Static-Patch Stokes Reduction of HT 3-form ---")
-r0, Cg = sp.symbols('r_0 C_gauge', real=True)
-# A_3 = (r^3/3 - C_gauge) sin(theta) dt ^ dtheta ^ dphi
-# Integral over S^2 at radius r gives 4*pi*(r^3/3 - C_gauge) dt
-flux_r = 4 * sp.pi * (r**3 / 3 - Cg)
-flux_hor = flux_r.subs(r, ell)
-flux_wl = -flux_r.subs(r, r0)  # inward orientation at excised worldline tube r = r_0
-flux_sum = sp.simplify(flux_hor + flux_wl)
-print("Flux on horizon r=ell (outward)  :", flux_hor)
-print("Flux on worldline r=r0 (inward)  :", flux_wl)
-print("Sum (gauge-invariant, r0 -> 0)   :", sp.limit(flux_sum, r0, 0), " == V_xi =", V_xi)
-assert sp.simplify(sp.limit(flux_sum, r0, 0) - V_xi) == 0
+# --- 6. Oriented local flux / Stokes calculation with explicit conventions (E-9, E-25, E-26, E-38) ---
+print("\n--- 6. Oriented HT 3-form flux on the static patch (explicit orientation) ---")
+# Conventions: coordinates (t, r, theta, phi) = x0..x3; orientation of the patch P is dt^dr^dtheta^dphi;
+# volume form eps = sqrt(-g) dt^dr^dtheta^dphi with sqrt(-g) = r^2 sin(theta) (f * 1/f = 1).
+# Boundary orientation: outward-normal-first, i.e. (n, e1, e2, e3) positive in P.
+from sympy import LeviCivita
+th = theta
+ph = sp.Symbol('phi', real=True)
+r0 = sp.Symbol('r_0', positive=True)
+X4 = [t, r, th, ph]
+def d3(A):
+    """Exterior derivative of a 3-form given as a fully antisymmetric array A[i][j][k]; returns component (dA)_{0123}."""
+    idx = (0, 1, 2, 3)
+    tot = 0
+    for pos, i in enumerate(idx):
+        rest = [k for k in idx if k != i]
+        tot += (-1)**pos * sp.diff(A[rest[0]][rest[1]][rest[2]], X4[i])
+    return sp.simplify(tot)
+def three_form(a):
+    """A = a(r,theta) dt^dtheta^dphi as an antisymmetric array."""
+    A = [[[0]*4 for _ in range(4)] for _ in range(4)]
+    for perm in [(0,2,3),(2,3,0),(3,0,2),(0,3,2),(3,2,0),(2,0,3)]:
+        sgn = LeviCivita(*[ (0,2,3).index(q) for q in perm ])
+        A[perm[0]][perm[1]][perm[2]] = sgn * a
+    return A
+eps_0123 = r**2 * sp.sin(th)
+a_new = (ell**3 - r**3) / 3 * sp.sin(th)          # horizon-vanishing primitive (a(ell) = 0)
+a_old = (r**3 / 3 - ell**3 / 3) * sp.sin(th)      # the previous (sign-flipped) primitive
+dA_new = d3(three_form(a_new)); dA_old = d3(three_form(a_old))
+print("d(A3_new)_{t r th ph} / eps_{t r th ph} =", sp.simplify(dA_new / eps_0123))
+print("d(A3_old)_{t r th ph} / eps_{t r th ph} =", sp.simplify(dA_old / eps_0123))
+assert sp.simplify(dA_new - eps_0123) == 0        # corrected primitive: dA3 = +eps
+assert sp.simplify(dA_old + eps_0123) == 0        # previous primitive had the opposite sign: dA3 = -eps
 
-# Horizon-regular gauge (required for smoothness at Euclidean bolt r = ell): flux_hor = 0 => C_gauge = ell^3/3
-Cg_reg = sp.solve(flux_hor, Cg)[0]
-wl_coeff = sp.simplify(sp.limit(flux_wl.subs(Cg, Cg_reg), r0, 0))
-print("Horizon-regular gauge C_gauge    =", Cg_reg)
-print("Induced worldline clock rate     =", wl_coeff, " == V_xi (inward oriented)!")
-assert sp.simplify(wl_coeff - V_xi) == 0
+# Stokes: integral of eps over P = flux of A3 through boundary faces, with outward-normal-first orientation.
+t1, t2 = sp.symbols('t_1 t_2', real=True)
+vol_P = sp.integrate(sp.integrate(sp.integrate(eps_0123, (ph, 0, 2*sp.pi)), (th, 0, sp.pi)), (r, r0, ell)) * (t2 - t1)
+# Orientation sign of a radial face: (n, t, th, ph) with n = +/- d_r compared with (t, r, th, ph)
+perm_sign = LeviCivita(1, 0, 2, 3)                # swapping the order of (r,t) -> -1
+sign_outer = +1 * perm_sign                        # n = +d_r  -> induced orientation -(t,th,ph)
+sign_inner = -1 * perm_sign                        # n = -d_r  -> induced orientation +(t,th,ph)
+assert sign_outer == -1 and sign_inner == +1
+a_r = lambda rr: sp.integrate(sp.integrate(a_new.subs(r, rr), (ph, 0, 2*sp.pi)), (th, 0, sp.pi))
+flux_outer = sign_outer * a_r(ell) * (t2 - t1)     # r = ell (horizon face)
+flux_inner = sign_inner * a_r(r0) * (t2 - t1)      # r = r0 (excised worldline tube)
+# t = const faces: pullback of A3 (which carries dt) vanishes since A_{r th ph} = 0
+assert three_form(a_new)[1][2][3] == 0
+print("Flux through r=ell face (outer, outward normal) :", sp.simplify(flux_outer))
+print("Flux through r=r0 tube (inner, normal -d_r)     :", sp.simplify(flux_inner))
+assert sp.simplify(flux_outer + flux_inner - vol_P) == 0
+print("Stokes: int_P dA3 = int_{dP} A3 =", sp.simplify(vol_P), ": PASSED with orientation dt^dr^dOmega")
+# Rate per unit t on the tube as r0 -> 0 equals V_xi (with the horizon-vanishing primitive)
+rate_wl = sp.limit(sp.simplify(flux_inner / (t2 - t1)), r0, 0)
+print("Worldline-tube rate (per unit t, r0 -> 0)       :", rate_wl, " == V_xi =", V_xi)
+assert sp.simplify(rate_wl - V_xi) == 0
+# The primitive with the opposite sign would give dA3 = -eps and the opposite boundary relation:
+flux_old = sign_inner * sp.integrate(sp.integrate(a_old.subs(r, r0), (ph, 0, 2*sp.pi)), (th, 0, sp.pi)) * (t2 - t1) \
+         + sign_outer * sp.integrate(sp.integrate(a_old.subs(r, ell), (ph, 0, 2*sp.pi)), (th, 0, sp.pi)) * (t2 - t1)
+assert sp.simplify(flux_old + vol_P) == 0
+print("Previous primitive: boundary flux = -Vol(P) (sign error detected)  : PASSED")
+# Closed S^4: a smooth global primitive would give int dA3 = 0, but Vol(S^4) > 0.
+assert VolS4.is_positive
+print("Closed S^4: Vol(S^4) =", sp.simplify(VolS4), "> 0, so no smooth global A3 exists (Stokes); only patched / excised local primitives.")
+print("Scope: [DERIVED HERE] local oriented flux identity only. The 4D worldline clock action is [CONJECTURE]; Etkin-Rassouli (2601.07911) is the 2D JT precedent.")
 
-# Euclidean on-shell action check for HT gravity:
-# I_E = -(1/16piG) int d^4x sqrt(g) (R - 2*Lam) - (1/8piG) int Lam dA_3_E
-# On round S^4: R = 4*Lam, R - 2*Lam = 2*Lam, Vol(S^4) = 24*pi^2/Lam^2
-# Bulk EH term: -(1/16piG)*(2*Lam)*Vol(S^4) = -3*pi/(G*Lam) = -S_dS
-#Wait: on-shell dA_3_E = sqrt(g) d^4x, so if the HT term is NOT subtracted by a boundary term (fixed T vs fixed Lambda ensemble!),
-# let's check BOTH ensembles (fixed Lambda vs fixed T)!
+# Euclidean on-shell arithmetic (E-26): only the Einstein-Hilbert value is derived here.
+# On round S^4: R = 4*Lam, Vol(S^4) = 24*pi^2/Lam^2, I_EH = -(1/16 pi G) int (R - 2 Lam) = -S_dS.
 I_EH = sp.simplify(-(1 / (16 * sp.pi * G)) * (2 * Lam) * VolS4)
-I_HT_bulk = sp.simplify(-(1 / (8 * sp.pi * G)) * Lam * VolS4)
-I_HT_bdy_cancel = sp.simplify(+(1 / (8 * sp.pi * G)) * Lam * VolS4)  # Legendre transform boundary term!
-print("I_E (EH bulk on S^4)             =", I_EH, " = -S_dS")
-print("I_E (HT topological bulk)        =", I_HT_bulk, " = -S_dS (doubles to -2*S_dS unless Legendre bdy term fixes Lambda!)")
-print("I_E (EH + HT_bulk + bdy Legendre)=", sp.simplify(I_EH + I_HT_bulk + I_HT_bdy_cancel), " = -S_dS")
+print("I_E (EH bulk on S^4) =", I_EH, " = -S_dS")
 assert sp.simplify(I_EH + S_dS) == 0
-assert sp.simplify(I_HT_bulk + S_dS) == 0
+print("HT boundary/Legendre ensemble for the Euclidean saddle weight: [CONJECTURE] (needs an action with flux patches or excision; not computed).")
 
 # Numerical numbers for observed universe
 c_SI = 299792458.0
@@ -232,7 +311,7 @@ ell_obs = math.sqrt(3 / Lam_obs)
 omega_max_GeV = (ell_obs / lP) * (math.sqrt(hbar_SI * c_SI**5 / G_SI) / 1.602176634e-10) # Planck energy * ell/lP
 print("\n--- 7. Numerical values for observed Lambda_obs = 1.0890e-52 m^-2 ---")
 print(f"S_dS(Lambda_obs)       = {S_dS_obs:.4e}")
-print(f"1/S_dS                 = {1/S_dS_obs:.4e} (exact nonlinear sigma_Lambda/Lambda_min)")
+print(f"1/S_dS                 = {1/S_dS_obs:.4e} (leading term of sigma_Lambda/Lambda_min = 1/S + 4/S^2 with a finite UV cutoff; diverges if Lambda_max = oo)")
 print(f"ell_obs / l_P          = {ell_obs/lP:.4e}")
 print(f"omega_max = ell/G      = {omega_max_GeV:.4e} GeV  (note: = 2*M_dS_Nariai * 3*sqrt(3)/2)")
 print(f"2nd-order correction to delta S for 1 GeV particle: (beta*omega)^2/(4*S_dS) ~ {(2*math.pi*ell_obs/(hbar_SI*c_SI/1.602176634e-10))**2 / (4*S_dS_obs):.3e}")
@@ -244,7 +323,10 @@ OUT = {
     "exact_quadratic_dS_identity": "delta S_dS = -beta*omega + (beta*omega)^2 / (4*S_dS)",
     "trace_formula": "exp(3*pi/(G*Lambda_min)) - exp(3*pi/(G*Lambda_max))",
     "S_dS_obs": S_dS_obs,
-    "sigma_Lambda_over_Lambda_min": 1.0 / S_dS_obs,
+    "sigma_Lambda_over_Lambda_min_leading_1_over_S_requires_UV_cutoff": 1.0 / S_dS_obs,
+    "sigma_Lambda_over_Lambda_min_Smax20_Smin1": SIGMA_REG["S_max=20,S_min=1"],
+    "sigma_Lambda_unbounded_UV": "divergent (mean ~ ln(1/S_min), second moment ~ 1/S_min)",
+    "stokes_orientation": "dt^dr^dOmega, outward-normal-first; A3=(l^3-r^3)/3 sin(th) dt^dth^dph has dA3=+eps",
     "ell_obs_over_lP": ell_obs / lP,
 }
 with open(__file__.replace('.py', '_results.json'), 'w') as fh:

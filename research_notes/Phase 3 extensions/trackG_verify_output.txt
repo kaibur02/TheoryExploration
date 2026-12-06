@@ -16,6 +16,9 @@ eta(rho, k2)   = 2*T_1*rho_eff*sigma_p/(kappa_ren2*mu4) + T_2*sigma_hat_p/M_Pl2 
 Weyl-ordered quantum commutator check: [s_mod, X]=i, [eta, Pi]=i, [s_mod, eta]=0  [EXACT]
 On-shell flow rates: dot(s_mod) = sqrt(3)*sqrt(rho_eff)/(6*pi*sqrt(kappa_ren2)) == 1/beta,  dot(eta) = 0  [EXACT]
 Flux-ratio check: Delta_Lambda = rho_eff == rho_eff (V_vac cancels identically!)
+  NOTE (E-58): this ratio check is a consistency identity of the same equations (the rate ratio is taken from them); it is the conditional zero-mode flux relation, not evidence of radiative stability.
+  |flux ratio| alone does not fix the dS sign: Delta_Lambda(+|r|) = -Delta_Lambda(-|r|)  [EXACT]
+  For bounded odd tanh couplings |sigma_hat'/sigma'| -> 0 as kappa^2/M_Pl^2 -> oo: a magnitude floor on Lambda needs an extra uniform derivative bound  [EXACT]
 
 --- 3. Exact 2D Takesaki trace over (Lambda_eff, kappa_ren^2) ---
 Exact 2D trace Tr_bi^ss(P_R) = (-Lambda_max*exp(24*pi**2*k_max2/Lambda_max) + Lambda_max*exp(24*pi**2*k_min2/Lambda_max) + Lambda_min*exp(24*pi**2*k_max2/Lambda_min) - Lambda_min*exp(24*pi**2*k_min2/Lambda_min))/(24*pi**2)
@@ -25,7 +28,10 @@ IR limit (Lambda_min -> 0+): oo;  Weak-gravity limit (k_max^2 -> oo, G -> 0+): o
 Exact <k_max^2 - k_ren^2>/k_max^2 (large S_max) = 1/S_max  (== 1/S_max!)
 Exact Var(k_ren^2/k_max^2) (large S_max)        = S_max**(-2)  (== 1/S_max^2!)
 Numerical check at S_max=100: deficit=0.01000000 (1/S=0.01000000), std=0.01000000
-2D <(Lam-Lmin)/Lmin> at S_max=100, Lmax/Lmin=1e10: 0.01031264 (1/S + 3/S^2 = 0.01030000; diverges log-UV only if Lmax=oo!)
+2D <(Lam-Lmin)/Lmin> at S_max=100, Lmax/Lmin=1e10: 0.0103126387; S^2*(mean-1/S) = 3.12639
+2D <(Lam-Lmin)/Lmin> at S_max=200, Lmax/Lmin=1e10: 0.0050765387; S^2*(mean-1/S) = 3.06155
+2D <(Lam-Lmin)/Lmin> at S_max=400, Lmax/Lmin=1e10: 0.0025189399; S^2*(mean-1/S) = 3.03038
+Subleading Lambda coefficient 3/S_max^2 isolated by the multi-scale residual (leading term alone rejected). The K-width formulas 1/S_max are large-S_max asymptotics; the UV-unbounded Lambda mean/second moment diverge (log / linear).
 
 --- 4. Bounded odd sigma, sigma_hat Jacobian check ---
 For sigma_hat(y) = sigh0*tanh(y): dp2 * exp(S_dS) ~ exp[(24*pi^2/Lmin - 2/Mpl2)*k2]

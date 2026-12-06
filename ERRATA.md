@@ -65,6 +65,7 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: `bridge_theory_development.md:6,69,106–116`; `Bridging theories of cosmic origin.md:142`.
 - Audit: [A3 row 2](audit/A3_citations_data.md#L17). HT and CLPW establish the two ingredients in row 1. The first law matches an entropy variation. CLPW additionally require the operator constraint, the dressing and the positive-energy representation. The variation alone does not establish those ingredients for the HT zero mode.
 - Correction: Cite the ingredients separately. Call the physical identification a project postulate unless its representation and dynamical action are established independently.
+- Resolution: P4-M1: Track A §5 now separates the ingredients and labels the 4D clock a proposed extension. The physical identification still needs an independent representation and dynamical action (Phase 1 note text is outside the P4-M1 scope and already carries the postulate label).
 - Status: **needs-new-work**. Date: 2026-12-07.
 
 ### E-10 — The inverted-ordering neutrino mass floor is 0.059 eV.
@@ -165,7 +166,8 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: P2 41, A note 97–102, A script 126–137, 235–247.
 - Audit: [A1 row 15](audit/A1_phase1_phase2.md#L27). The verifier computes entropy moments and substitutes a linearized Λ width. On unbounded UV support the Λ density decays as Λ⁻², giving logarithmically divergent mean and linearly divergent second raw moment.
 - Correction: Retract the nonlinear width as stated. Retain the entropy moments and distinguish a locally linear width with a controlled tail.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: `trackA_verify.py` §4 computes the Λ moments with the explicit regulator Λ ≤ Λ_max (S_min>0): σ_Λ/Λ_min=0.06384414 at S_max=20,S_min=1 and 1/S+4/S² at larger S_max; asserts the ln(1/S_min) and 1/S_min growth of the raw moments without the regulator. The 1/S_dS width is a leading term that needs a finite UV cutoff.
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-24 — A.4 numerical split for a 1 GeV observer
 
@@ -179,13 +181,15 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: P2 44, A note 157–174, A script 190–207.
 - Audit: [A1 row 18](audit/A1_phase1_phase2.md#L30). With orientation dt∧dr∧dΩ the written primitive differentiates to minus the volume form; the test checks magnitude only. A smooth global primitive on closed S⁴ is impossible by Stokes.
 - Correction: Fix orientation, tube boundary signs and the global patch or excision prescription. A local flux identity could survive as a restricted result.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: `trackA_verify.py` §6 computes dA₃ component by component (new primitive gives +ε, old gives −ε), fixes boundary orientation by permutation parity and asserts Stokes flux = ∫ε over the patch, plus tube rate → V_ξ. The global closed-S⁴ primitive is excluded by Vol(S⁴)>0. The worldline clock action remains [CONJECTURE].
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-26 — A.5 Euclidean Legendre term and saddle weight
 
 - Original location: A note 168–174, A script 209–222.
 - Audit: [A1 row 19](audit/A1_phase1_phase2.md#L31). The Einstein–Hilbert value −S follows from the round geometry. The code defines `I_HT_bulk` and `I_EH` by the same expression and inserts the candidate canceling term. It does not derive the Euclidean boundary ensemble or justify a smooth primitive on the closed manifold.
 - Correction: [DERIVED HERE] for the EH arithmetic. [CONJECTURE] for the HT ensemble argument pending a consistent action and flux treatment.
+- Resolution: P4-M1: the verifier now computes only I_EH=−S_dS and no longer asserts a canceling Legendre sum; the HT ensemble term is labelled [CONJECTURE] in the script. A consistent Euclidean action with flux patches or excision is still missing.
 - Status: **needs-new-work**. Date: 2026-12-07.
 
 ### E-27 — B.1 pure radiation apparent horizon causal character
@@ -242,7 +246,8 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: P2 18, 63, C note 87–110, C script 209–234.
 - Audit: [A1 row 30](audit/A1_phase1_phase2.md#L42). The code writes down a fixed Einstein coefficient and a matter-rescaling field, then prints vacuum cancellation. The cited local action instead has $\kappa^2(x)R/2$ and a second 4-form coupled to $\hat\sigma(\kappa^2)$. The local primary derives matter-loop stability given flux and boundary hypotheses. The script does not check graviton loops, equivalence of quantum algebras or a dS UOC state. Finite spacetime volume in global sequestering applies under the original massive-matter assumptions. [Local, Eq. 7](https://arxiv.org/html/1505.01492), [global](https://arxiv.org/abs/1309.6562)
 - Correction: Correct the action and restrict the loop statement to the primary's regime. Keep the relation to UOC as [CONJECTURE].
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: `trackC_verify.py` §4 now varies the sourced Eq. (7) density, recovers Eq. (8)–(9) symbolically and asserts that V_vac drops out of ρ_eff=ρ_b+V_vac at fixed κ² and fluxes. Graviton loops, quantum-algebra equivalence and the dS UOC state are not covered ([CONJECTURE]).
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-35 — D.1 full GSL, necessary hidden bath, automatic shutoff and effective $w$
 
@@ -270,14 +275,16 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: `A_theorem_proof.md:153–155`; Phase 1 report line 88.
 - Audit: [A3 row 3](audit/A3_citations_data.md#L18). [2601.07911 §§2, 4](https://arxiv.org/html/2601.07911) confirms the bulk conjugacy and phase-field boundary clock. The boundary theory uses a variational principle with mixed boundary conditions and boundary terms, followed by a field redefinition of a particle-on-`U(1)` action. Stokes' identity is insufficient to obtain that boundary dynamics.
 - Correction: Keep the JT precedent. Spell out the boundary assumptions and treat 4D as the repo's proposed extension.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: arXiv 2601.07911 verified through the arXiv API 2026-12-07 (Etkin and Rassouli, "Unimodular time in JT gravity: a holographic clock"; boundary Schwarzian plus a particle on U(1)). Track A §5 is retitled as a proposed 4D extension and states the JT boundary assumptions; the 4D worldline action stays [CONJECTURE].
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-39 — The Track C action is the manifestly local sequestering action and shields UOC from QFT loops.
 
 - Original location: `C_lambda_volume_pattern.md:94–109`; corrected in `G_biunimodular_sequestering.md:30–41,125`.
 - Audit: [A3 row 7](audit/A3_citations_data.md#L22). [1505.01492 Eq. (7), Eq. (8) and footnote 1](https://arxiv.org/html/1505.01492) have `κ²(x)R/2`, `σ̂(κ²/MPl²)`, and a separate bare vacuum-energy variable. Track C writes a fixed Planck coefficient and couples a matter-scale variable to the second form. The paper treats matter-loop sequestering and discusses the limitation with graviton loops.
 - Correction: Preserve the Track G correction and explicitly mark the superseded Track C formulas and broad protection claim. The UOC crossed product is a separate calculation.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: 1505.01492 verified via the arXiv API and PDF (Kaloper, Padilla, Stefanyszyn, Zahariade; Eq. (7)–(10), footnote 1 re-read). Track C's fixed-coefficient action is marked [RETRACTED] in the note; the verifier uses the Jordan-frame action. The surviving statement is the matter-vacuum-energy cancellation at fixed fluxes.
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-40 — The S1/S2 inputs are actual current-data survey forecasts.
 
@@ -377,14 +384,16 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: F 79–81, verifier 201–236.
 - Audit: [A2 row F5](audit/A2_phase3.md#L34). **[DERIVED HERE]** For the stated two-sided ±5 example and normalized truncated Gaussian, high-precision complementary error functions give **log₁₀(1−K)=−543.616885619824675**. The repo's direct float64 subtraction gives zero for the deficit and its quoted value comes from a tail approximation. This is a controlled pointwise example. Integrating a full correlator needs control of its high modular-energy spectral tail.
 - Correction: Replace the floated deficit check with stable tail probabilities. State the energy domain for the exponential estimate.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: `trackF_verify.py` §2 computes the two-sided tails with mpmath erfc (float64 log_ndtr cross-check): log₁₀(1−K)=−543.616885620 for the sharp state; the earlier −543.5795 came from a tail approximation. A full correlator still needs the modular-energy spectral tail ([CONJECTURE]).
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-53 — That Gaussian has finite minimum uncertainty and finite Λ spread
 
 - Original location: F 79–81, R 17, verifier 201–236.
 - Audit: [A2 row F6](audit/A2_phase3.md#L35). The wavefunction has jumps at the two walls after zero extension, yielding divergent clock-time second moment. The upper endpoint has positive probability density and Λ has a simple pole there, yielding divergent first and second Λ moments.
 - Correction: Use a smooth taper that vanishes at the walls, then rederive the moments and tail error for that state.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: the sharp state's divergent ⟨s²⟩ (∝1/ε) and Λ moments (ln 1/δ, 1/δ) are asserted with mpmath. The regulator ψ∝Gaussian·sin(π·π/S) gives Δs=5.005e-3, ΔπΔs=0.500000, σ_Λ/Λ_min=0.04003 and log₁₀(1−K)=−549.4936; finite moments hold only for the tapered state.
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-54 — Signed tetrad volume realizes the full doubled algebra and unique dressing
 
@@ -419,6 +428,7 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: G 116–126, R 46, verifier 191–206.
 - Audit: [A2 row G7](audit/A2_phase3.md#L43). Shifting bare parameters at fixed renormalized values leaves the geometric coordinates unchanged by substitution. The verifier's ratio test inserts the rate ratio from the same equations and recovers its input. An absolute ratio alone does not fix the dS sign. A magnitude lower bound also needs a uniform lower bound on `abs(σ̂′/σ′)`. The proposed cutoff can instead be expressed directly on renormalized geometric observables. A discrete flux lattice can constrain whether arbitrary compensating shifts exist.
 - Correction: Retain the conditional zero-mode flux identity. Treat radiative stability of the projected quantum measure, spectra and matter algebra as **[CONJECTURE]**.
+- Resolution: P4-M1: `trackG_verify.py` labels the ratio check as a consistency identity, asserts that |ratio| alone leaves the dS sign free and that tanh couplings have no uniform |σ̂'/σ'| lower bound. Radiative stability of the projected measure stays [CONJECTURE]; the discrete flux-lattice question is open.
 - Status: **needs-new-work**. Date: 2026-12-07.
 
 ### E-59 — Large-entropy widths follow from the selected trace
@@ -426,7 +436,8 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: G 102–103, verifier 237–293.
 - Audit: [A2 row G8](audit/A2_phase3.md#L44). The script computes the K marginal moments and obtains the leading exponential-boundary asymptotics. Its Λ quadrature at Smax=100 accepts absolute error **0.0005**, which also accepts the leading term alone and therefore cannot isolate the **3/Smax²=0.0003** correction. The logarithmic UV divergence of the mean follows directly at fixed K from the `dΛ/Λ` moment integrand even though the trace is finite.
 - Correction: Mark the K standard deviation formula as asymptotic. Use a multi-scale residual check for the subleading Λ coefficient and keep the finite UV assumption.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-M1: `trackG_verify.py` §3 replaces the 5e-4 tolerance by a multi-scale residual S²(mean−1/S)=3.126, 3.062, 3.030 at S=100,200,400 (→3, error halving), rejecting the leading term alone. K widths are marked asymptotic; the Λ mean diverges logarithmically if Λ_max=∞ (note edit by P4-M1 in the Track G note, requested in the task).
+- Status: **corrected-in-text**. Date: 2026-12-07.
 
 ### E-60 — K3 enhancement flips the sign of the effective cosmological term
 
@@ -506,11 +517,11 @@ All rows below are **needs-new-work** as of 2026-12-07. They record messages tha
 
 | Phase / verifier | Output needing correction | Errata |
 |---|---|---|
-| 2 / `trackA_verify.py` | The formal algebra and boundary calculation are presented as a physical clock construction. The flux sign, fixed-Λ action and “exact nonlinear” (1/S_{mathrm{dS}}) output need revision. | E-21–E-26 |
+| 2 / `trackA_verify.py` | The formal algebra and boundary calculation are presented as a physical clock construction. The flux sign, fixed-Λ action and “exact nonlinear” (1/S_{mathrm{dS}}) output need revision. P4-M1 (2026-12-07) corrected the flux sign/orientation (E-25) and the Λ width regulator (E-23) in the verifier; E-21, E-22, E-24, E-26 unchanged. | E-21–E-26 |
 | 2 / `trackB_verify.py` | “TCC-compatible 45 e-folds” lacks the assumptions needed for a TCC comparison. | E-29–E-30 |
-| 2 / `trackC_verify.py` | The local sequestering summary uses the unsupported simplified coefficient and action. | E-34, E-39 |
+| 2 / `trackC_verify.py` | The local sequestering summary uses the unsupported simplified coefficient and action. P4-M1 (2026-12-07) replaced it with the sourced Jordan-frame action check. | E-34, E-39 |
 | 2 / `trackD_verify.py` | The GSL and effective dark-energy interpretation exceed the area calculation. The significance outputs depend on synthetic survey inputs. | E-35–E-37, E-40 |
 | 3 / `trackE_verify.py`, `run_trackE_clean.py` | Growth and initial-condition checks and profile-likelihood summaries need the closure, data-product and likelihood qualifications. The verifier and optimizer result paths also need reconciliation. | E-43–E-49, E-67–E-68 |
-| 3 / `trackF_verify.py` | The recoil output points to Eq. (2.29) instead of Eq. (2.32), the truncated Gaussian output assigns a finite time resolution, and the matrix result assumes the matrix units and trace. | E-52–E-54, E-64 |
+| 3 / `trackF_verify.py` | The recoil output points to Eq. (2.29) instead of Eq. (2.32), the truncated Gaussian output assigns a finite time resolution (P4-M1: fixed for E-52, E-53 with a tapered regulator), and the matrix result assumes the matrix units and trace. | E-52–E-54, E-64 |
 | 3 / `trackG_verify.py` | The printed quantum constraint, factor type, flux selection and trace widths assume a physical representation and sector measure. | E-55–E-59 |
 | 3 / `trackH_verify.py` | “RUNAWAY INSTABILITY,” “exact Type II₁ width” and the Eöt-Wash sensitivity output overstate the conditional results. | E-60–E-63 |

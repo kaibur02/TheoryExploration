@@ -18,7 +18,7 @@
    $$e^{-X}\, dX = \frac{3\pi}{G\Lambda^2}\exp\!\left(\frac{3\pi}{G\Lambda}\right) d\Lambda$$
    On a positive interval the integral is
    $$\mathrm{Tr}\!\left(P_{[\Lambda_{\min},\Lambda_{\max}]}\right) = e^{S_{\mathrm{dS}}(\Lambda_{\min})} - e^{S_{\mathrm{dS}}(\Lambda_{\max})}.$$
-   The integral is UV-finite at fixed positive lower cutoff and diverges as that cutoff tends to zero. [RETRACTED: the UV-unbounded distribution has divergent Λ moments, 2026-12-07, see ERRATA E-23] The density decays as $\Lambda^{-2}$, giving a logarithmically divergent mean and a linearly divergent second raw moment. The $1/S_{\max}$ width is a local linear estimate with a controlled tail. For $S_{\max}=20$, $S_{\min}=1$, the audit obtained $\sigma_\Lambda/\Lambda_{\min}=0.06384414$.
+   The integral is UV-finite at fixed positive lower cutoff and diverges as that cutoff tends to zero. [RETRACTED: the UV-unbounded distribution has divergent Λ moments, 2026-12-07, see ERRATA E-23] The density decays as $\Lambda^{-2}$, giving a logarithmically divergent mean and a linearly divergent second raw moment. The $1/S_{\max}$ width is a local linear estimate with a controlled tail. For $S_{\max}=20$, $S_{\min}=1$, the audit obtained $\sigma_\Lambda/\Lambda_{\min}=0.06384414$. **[DERIVED HERE]** With the explicit regulator $\Lambda\le\Lambda_{\max}$, i.e. $S\ge S_{\min}=3\pi/(G\Lambda_{\max})>0$ (for example $S_{\min}=1$, $\Lambda_{\max}\sim$ Planck scale), `trackA_verify.py` §4 computes by quadrature and closed-form $\mathrm{Ei}$ integrals $\sigma_\Lambda/\Lambda_{\min}=0.06384414$ at $S_{\max}=20$ and $\sigma_\Lambda/\Lambda_{\min}=1/S_{\max}+4/S_{\max}^2+O(S_{\max}^{-3})$ at larger $S_{\max}$ (checked at $10^2$, $10^3$, $10^4$). The raw moments at $S_{\max}=20$ grow like $\ln(1/S_{\min})$ (mean) and $1/S_{\min}$ (second moment) as $S_{\min}\to0$, which the script also asserts. **Changed conclusion:** the observed-$\Lambda$ width $1/S_{\rm dS}\approx3\times10^{-123}$ holds only as the leading term with a finite UV cutoff, not for $\Lambda_{\max}=\infty$; the trace itself stays finite in both cases.
 3. **A.3 [CONJECTURE]:** Physical direct integral, sector trace and floor. [DERIVED HERE] The classical map pushes the assumed measure $e^{-X}dX$ to $3\pi e^{3\pi/(G\Lambda)}d\Lambda/(G\Lambda^2)$; its mass at fixed positive infrared cutoff is finite even without a UV cutoff. [CONJECTURE] This is the physical sector weight.
 4. **Theorem A.4 (Exact $O(G)$ Split Between Unimodular Clock and Point-Mass Observer) [DERIVED HERE]:** Under a finite Killing-energy shift $Q \mapsto Q + \omega$, the unimodular de Sitter entropy shift **terminates exactly at second order**:
    $$\Delta S_{\mathrm{UOC}}(\omega) = -\beta\omega + \pi G\omega^2 = -\beta\omega + \frac{(\beta\omega)^2}{4 S_{\mathrm{dS}}}.$$
@@ -149,7 +149,7 @@ Direct algebraic verification in `trackA_verify.py` §5. Physically, adding a lo
 
 ---
 
-## 5. 4D Analogue of Etkin–Rassouli (`2601.07911`): Stokes Reduction to the Observer Worldline
+## 5. Proposed 4D Extension of Etkin–Rassouli (`2601.07911`): Local Flux to the Observer Worldline
 
 [ESTABLISHED] Etkin–Rassouli obtain a boundary phase-field clock in 2D JT gravity with mixed boundary conditions, boundary terms and a field redefinition of a particle-on-$U(1)$ action (2601.07911, §§2 and 4). [CONJECTURE] A corresponding 4D observer action can be constructed.
 
@@ -162,7 +162,7 @@ Direct algebraic verification in `trackA_verify.py` §5. Physically, adding a lo
 **Euclidean ensemble.** The round Einstein–Hilbert value is $-S_{\rm dS}$. [CONJECTURE] The HT boundary Legendre term yields the proposed ensemble after specifying the flux patches or excision and boundary conditions.
 **4D boundary construction.** Unlike 2D (`2601.07911`), where $\partial\mathcal{M}_2$ is already 1-dimensional and $A_1$ pulls back natively to a $(0+1)$-d boundary action, in 4D $A_3$ is a **3-form** whose native charged defect is a **$(2+1)$-d membrane** (Brown–Teitelboim domain wall), not a $(0+1)$-d worldline. Obtaining a $(0+1)$-d worldline clock action in 4D could use a stretched worldline tube $\Gamma_{r_0} \cong \mathbb{R} \times S^2_{r_0}$ (matching Banihashemi–Jacobson–Svesko–Visser's shrinking York boundary, [arXiv:2208.11706](https://arxiv.org/abs/2208.11706)) and integrating $A_3$ over $S^2_{r_0}$ (s-wave reduction). The status of higher modes and their possible coupling to horizon edge modes requires a boundary constraint analysis ([Klinger, Kudler-Flam, Satishchandran, arXiv:2601.07910](https://arxiv.org/abs/2601.07910)).
 
-The verifier checks flux magnitudes for prescribed coefficients. The oriented local calculation is given above.
+**[DERIVED HERE]** `trackA_verify.py` §6 now computes the exterior derivative component by component (`d(A_3)=+ε` for the primitive above, `-ε` for the previous one), fixes the boundary orientation by explicit permutation parity (outer face $-dt\wedge d\Omega$, inner face $+dt\wedge d\Omega$) and checks that boundary flux equals the integral of $\epsilon$ over $\mathcal P$. The inner-tube rate as $r_0\to0$ equals $V_\xi$. Etkin–Rassouli (arXiv:2601.07911, verified via the arXiv API 2026-12-07: "Unimodular time in JT gravity: a holographic clock") is the 2D precedent only; the 4D worldline action is [CONJECTURE]. The Euclidean Legendre/ensemble term is not derived; the verifier computes only $I_{\rm EH}=-S_{\rm dS}$.
 
 ## 6. Summary Status & Open Questions Handed Forward
 
@@ -174,7 +174,8 @@ The verifier checks flux magnitudes for prescribed coefficients. The oriented lo
 | Conditional integral $\mathrm{Tr}(P_{[\Lambda_{\min},\Lambda_{\max}]}) = e^{S(\Lambda_{\min})} - e^{S(\Lambda_{\max})}$ (UV finite, IR divergent) | **[DERIVED HERE]** | `trackA_verify.py` §4 |
 | Physical direct integral, trace and positive floor | **[CONJECTURE]** | See §3 |
 | Exact $O(G)$ split: $\Delta S_{\mathrm{UOC}} - \Delta S_{\mathrm{SdS}} = +3\pi G m^2$ | **[DERIVED HERE — PROVED]** | `trackA_verify.py` §5 |
-| 4D boundary clock | **[CONJECTURE]** | Local flux and open action problem in §5 |
+| Oriented local flux $\int_{\mathcal P}\epsilon=\oint A_3$ (explicit orientation) | **[DERIVED HERE]** | `trackA_verify.py` §6 |
+| 4D boundary clock | **[CONJECTURE]** | Open action problem in §5 |
 | Full non-perturbative finite-$G$ factor algebra (with shockwaves / scrambling `2607.13665`) | **[OPEN]** | Beyond semiclassical $G \to 0$ |
 
 [DERIVED HERE] The classical map pushes the assumed measure $e^{-X}dX$ to $3\pi e^{3\pi/(G\Lambda)}d\Lambda/(G\Lambda^2)$; its mass at fixed positive infrared cutoff is finite even without a UV cutoff. [CONJECTURE] This is the physical sector weight. [DERIVED HERE] With the background volume held fixed in $H_U$, the linear de Sitter entropy variation matches the CLPW observer-energy coefficient. [CONJECTURE] The HT zero mode realizes the 4D observer representation, modular action and trace.

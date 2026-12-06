@@ -38,6 +38,12 @@ IR limit (Lmin -> 0+) : oo   (ESSENTIAL DIVERGENCE!)
 Exact <S_max - S> = -(S_max - exp(S_max) + 1)/(exp(S_max) - 1)
 Exact Var(S)      = (-S_max**2*exp(S_max) + exp(2*S_max) - 2*exp(S_max) + 1)/(exp(2*S_max) - 2*exp(S_max) + 1)
 Asymptotic S_max -> oo: <S_max - S> -> 1 , Var(S) -> 1
+Controlled UV (S_max=20, S_min=1): <L/Lmin>=1.05595583, sigma_L/Lmin=0.06384414 (linear estimate 1/S_max=0.0500)
+  S_max=     100: sigma*S_max = 1.04213405, (sigma*S_max-1)*S_max = 4.21341
+  S_max=    1000: sigma*S_max = 1.00402012, (sigma*S_max-1)*S_max = 4.02012
+  S_max=   10000: sigma*S_max = 1.00040022, (sigma*S_max-1)*S_max = 4.00219
+  S_min=1e-4: <L/Lmin>=1.05596, <(L/Lmin)^2>=1.12737;  S_min=1e-8: 1.05596, 83.5653
+  mean grows ~ ln(1/S_min); second raw moment grows ~ 1/S_min: no finite Lambda sigma on UV-unbounded support  : PASSED
 
 Measure exponents alpha in int Lambda^alpha exp(3*pi/(G*Lambda)) dLambda:
   dX (modular canonical)  : alpha = -2   -> IR (L->0+): DIVERGES; UV (L->oo): CONVERGES
@@ -55,19 +61,22 @@ Difference (UOC - SdS) at O(G)        : 3*pi*G*m**2
 CHECK UOC vs SdS O(G) split (+3*pi*G*m^2): PASSED!
 Maximum possible Killing energy injection before Lam -> oo: omega_max = ell/G = 2*S_dS/beta
 
---- 6. 4D Static-Patch Stokes Reduction of HT 3-form ---
-Flux on horizon r=ell (outward)  : 4*pi*(-C_gauge + sqrt(3)/Lambda**(3/2))
-Flux on worldline r=r0 (inward)  : -4*pi*(-C_gauge + r_0**3/3)
-Sum (gauge-invariant, r0 -> 0)   : 4*sqrt(3)*pi/Lambda**(3/2)  == V_xi = 4*sqrt(3)*pi/Lambda**(3/2)
-Horizon-regular gauge C_gauge    = sqrt(3)/Lambda**(3/2)
-Induced worldline clock rate     = 4*sqrt(3)*pi/Lambda**(3/2)  == V_xi (inward oriented)!
-I_E (EH bulk on S^4)             = -3*pi/(G*Lambda)  = -S_dS
-I_E (HT topological bulk)        = -3*pi/(G*Lambda)  = -S_dS (doubles to -2*S_dS unless Legendre bdy term fixes Lambda!)
-I_E (EH + HT_bulk + bdy Legendre)= -3*pi/(G*Lambda)  = -S_dS
+--- 6. Oriented HT 3-form flux on the static patch (explicit orientation) ---
+d(A3_new)_{t r th ph} / eps_{t r th ph} = 1
+d(A3_old)_{t r th ph} / eps_{t r th ph} = -1
+Flux through r=ell face (outer, outward normal) : 0
+Flux through r=r0 tube (inner, normal -d_r)     : 4*pi*(t_1 - t_2)*(Lambda**(3/2)*r_0**3 - 3*sqrt(3))/(3*Lambda**(3/2))
+Stokes: int_P dA3 = int_{dP} A3 = 4*pi*(t_1 - t_2)*(Lambda**(3/2)*r_0**3 - 3*sqrt(3))/(3*Lambda**(3/2)) : PASSED with orientation dt^dr^dOmega
+Worldline-tube rate (per unit t, r0 -> 0)       : 4*sqrt(3)*pi/Lambda**(3/2)  == V_xi = 4*sqrt(3)*pi/Lambda**(3/2)
+Previous primitive: boundary flux = -Vol(P) (sign error detected)  : PASSED
+Closed S^4: Vol(S^4) = 24*pi**2/Lambda**2 > 0, so no smooth global A3 exists (Stokes); only patched / excised local primitives.
+Scope: [DERIVED HERE] local oriented flux identity only. The 4D worldline clock action is [CONJECTURE]; Etkin-Rassouli (2601.07911) is the 2D JT precedent.
+I_E (EH bulk on S^4) = -3*pi/(G*Lambda)  = -S_dS
+HT boundary/Legendre ensemble for the Euclidean saddle weight: [CONJECTURE] (needs an action with flux patches or excision; not computed).
 
 --- 7. Numerical values for observed Lambda_obs = 1.0890e-52 m^-2 ---
 S_dS(Lambda_obs)       = 3.3130e+122
-1/S_dS                 = 3.0184e-123 (exact nonlinear sigma_Lambda/Lambda_min)
+1/S_dS                 = 3.0184e-123 (leading term of sigma_Lambda/Lambda_min = 1/S + 4/S^2 with a finite UV cutoff; diverges if Lambda_max = oo)
 ell_obs / l_P          = 1.0269e+61
 omega_max = ell/G      = 1.2538e+80 GeV  (note: = 2*M_dS_Nariai * 3*sqrt(3)/2)
 2nd-order correction to delta S for 1 GeV particle: (beta*omega)^2/(4*S_dS) ~ 2.108e-38

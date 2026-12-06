@@ -204,7 +204,17 @@ assert sp.diff(dot_s_mod, Vvac) == 0 and sp.diff(dot_eta, Vvac) == 0
 flux_ratio = sp.simplify(dot_T2 / dot_T1)
 Delta_Lam_check = sp.simplify(-(mu4 / 2) * (k2 * sp2 / (Mpl2 * sp1)) * flux_ratio)
 assert sp.simplify(Delta_Lam_check - rho) == 0
-print(f"Flux-ratio check: Delta_Lambda = {Delta_Lam_check} == rho_eff (V_vac cancels identically!)\n")
+print(f"Flux-ratio check: Delta_Lambda = {Delta_Lam_check} == rho_eff (V_vac cancels identically!)")
+print("  NOTE (E-58): this ratio check is a consistency identity of the same equations (the rate ratio is taken from them); it is the conditional zero-mode flux relation, not evidence of radiative stability.")
+# E-58 additional computed statements about what the flux ratio does and does not fix:
+q_abs, sgn_s = sp.symbols('q_abs sgn_s', real=True)
+Lam_of = lambda sgn: -(mu4 / 2) * (k2 * sp2 / (Mpl2 * sp1)) * sgn * q_abs        # Delta_Lambda for flux ratio sgn*|ratio|
+assert sp.simplify(Lam_of(1) + Lam_of(-1)) == 0                                    # |ratio| alone leaves the sign of Lambda free
+print("  |flux ratio| alone does not fix the dS sign: Delta_Lambda(+|r|) = -Delta_Lambda(-|r|)  [EXACT]")
+v_k = sp.symbols('v_k', positive=True)
+ratio_tanh = sp.simplify((1 - sp.tanh(v_k)**2) / (1 - sp.tanh(sp.Symbol('v_b', positive=True))**2))
+assert sp.limit(ratio_tanh, v_k, sp.oo) == 0                                         # |sigma_hat'/sigma'| has no uniform lower bound for tanh
+print("  For bounded odd tanh couplings |sigma_hat'/sigma'| -> 0 as kappa^2/M_Pl^2 -> oo: a magnitude floor on Lambda needs an extra uniform derivative bound  [EXACT]\n")
 
 # =============================================================================
 # 3. Exact Closed-Form 2D Takesaki Gravitational Trace & Weak-Gravity Bound
@@ -266,31 +276,37 @@ print(f"Numerical check at S_max=100: deficit={num_def:.8f} (1/S={1/S_test:.8f})
 # For ANY finite UV cutoff Lmax < oo (e.g. Lmax = M_Pl^2), the UV tail is suppressed by exp(-S_max)*ln(Lmax/Lmin),
 # giving exact <(Lam - Lmin)/Lmin> = 1/S_max + O(S_max^-2)!
 from scipy import integrate as sp_int
+lam_ratio_UV = 1e10  # finite UV cutoff Lmax / Lmin = 10^10 (explicit regulator; Lmax = oo has divergent <Lambda>)
+def mean_Lam_excess_2d(S_t):
+    """Exact 2D <(Lam-Lmin)/Lmin> over u = Pi/kmax2 in [0,1], s in [s_bot(u), s_top(u)], weight e^{s-S_t} ds du."""
+    def inner_num(u_val):
+        if u_val <= 1e-12:
+            return 0.0
+        s_top = S_t * u_val
+        s_bot = s_top / lam_ratio_UV
+        val, _ = sp_int.quad(lambda s: ((s_top - s) / s) * math.exp(s - S_t), s_bot, s_top, epsrel=1e-11)
+        return val
+    def inner_den(u_val):
+        s_top = S_t * u_val
+        s_bot = s_top / lam_ratio_UV
+        return math.exp(s_top - S_t) - math.exp(s_bot - S_t)
+    num, _ = sp_int.quad(inner_num, 0.0, 1.0, epsrel=1e-10)
+    den, _ = sp_int.quad(inner_den, 0.0, 1.0, epsrel=1e-10)
+    return num / den
+# E-59: a single tolerance (5e-4) at S_max=100 cannot separate 1/S (0.01) from 1/S + 3/S^2 (0.0103) -> use a multi-scale residual.
+# r(S) = S^2 * (mean - 1/S) must approach the claimed coefficient 3 with an error shrinking like 1/S.
+resid_scales = {}
+for S_t in (100.0, 200.0, 400.0):
+    mean_Lam_excess = mean_Lam_excess_2d(S_t)
+    resid_scales[S_t] = S_t**2 * (mean_Lam_excess - 1.0 / S_t)
+    print(f"2D <(Lam-Lmin)/Lmin> at S_max={S_t:.0f}, Lmax/Lmin=1e10: {mean_Lam_excess:.10f}; S^2*(mean-1/S) = {resid_scales[S_t]:.5f}")
+errs = [abs(resid_scales[x] - 3.0) for x in (100.0, 200.0, 400.0)]
+assert errs[0] > errs[1] > errs[2]                      # monotone convergence to the coefficient 3
+assert errs[2] < 0.1 and errs[2] / errs[0] < 0.55       # error roughly halves per doubling of S_max (O(1/S))
+assert abs(resid_scales[100.0] - 0.0) > 1.0             # the leading term alone (coefficient 0) is rejected
+print("Subleading Lambda coefficient 3/S_max^2 isolated by the multi-scale residual (leading term alone rejected). The K-width formulas 1/S_max are large-S_max asymptotics; the UV-unbounded Lambda mean/second moment diverge (log / linear).\n")
 S_t = 100.0
-lam_ratio_UV = 1e10  # finite UV cutoff Lmax / Lmin = 10^10
-# Change variable y = S_t * (1 - Lmin/Lam) = S_t - s in [0, S_t*(1 - 1/lam_ratio_UV)]:
-# (Lam - Lmin)/Lmin = y / (S_t - y), weight ~ exp(-y) dy (normalized by 1 - exp(-S_t*(1-1/lam_ratio_UV)))
-# In 2D over u = Pi/kmax2 in [0, 1], s_top(u) = S_t * u, s_bot(u) = S_t * u / lam_ratio_UV:
-# Evaluate exact 2D expectation <(Lam - Lmin)/Lmin> via adaptive quadrature:
-def inner_num(u_val):
-    if u_val <= 1e-12:
-        return 0.0
-    s_top = S_t * u_val
-    s_bot = s_top / lam_ratio_UV
-    # int_{s_bot}^{s_top} ((s_top - s)/s) * exp(s - S_t) ds
-    val, _ = sp_int.quad(lambda s: ((s_top - s) / s) * math.exp(s - S_t), s_bot, s_top, epsrel=1e-11)
-    return val
-def inner_den(u_val):
-    s_top = S_t * u_val
-    s_bot = s_top / lam_ratio_UV
-    return math.exp(s_top - S_t) - math.exp(s_bot - S_t)
-num_Lam, _ = sp_int.quad(inner_num, 0.0, 1.0, epsrel=1e-10)
-den_Lam, _ = sp_int.quad(inner_den, 0.0, 1.0, epsrel=1e-10)
-mean_Lam_excess = num_Lam / den_Lam
-# Leading asymptotic expansion for large S_max (finite Lmax): 1/S_max + 2/S_max^2 + ...
-# Wait: at fixed u, <(Lam-Lmin)/Lmin | u> = 1/(S*u) + 2/(S*u)^2 + ...; averaging 1/u with p(u) ~ e^{S*u} gives 1/S + 3/S^2!
-assert abs(mean_Lam_excess - (1.0 / S_t + 3.0 / S_t**2)) < 5e-4
-print(f"2D <(Lam-Lmin)/Lmin> at S_max=100, Lmax/Lmin=1e10: {mean_Lam_excess:.8f} (1/S + 3/S^2 = {1/S_t + 3/S_t**2:.8f}; diverges log-UV only if Lmax=oo!)\n")
+mean_Lam_excess = mean_Lam_excess_2d(S_t)
 
 # =============================================================================
 # 4. Bounded Odd sigma, sigma_hat (tanh) Jacobian & Convergence Test

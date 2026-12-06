@@ -5,6 +5,9 @@
   "exact_quadratic_dS_identity": "delta S_dS = -beta*omega + (beta*omega)^2 / (4*S_dS)",
   "trace_formula": "exp(3*pi/(G*Lambda_min)) - exp(3*pi/(G*Lambda_max))",
   "S_dS_obs": 3.313015532305162e+122,
-  "sigma_Lambda_over_Lambda_min": 3.01839816399596e-123,
+  "sigma_Lambda_over_Lambda_min_leading_1_over_S_requires_UV_cutoff": 3.01839816399596e-123,
+  "sigma_Lambda_over_Lambda_min_Smax20_Smin1": 0.06384414407809706,
+  "sigma_Lambda_unbounded_UV": "divergent (mean ~ ln(1/S_min), second moment ~ 1/S_min)",
+  "stokes_orientation": "dt^dr^dOmega, outward-normal-first; A3=(l^3-r^3)/3 sin(th) dt^dth^dph has dA3=+eps",
   "ell_obs_over_lP": 1.0269204433709492e+61
 }
