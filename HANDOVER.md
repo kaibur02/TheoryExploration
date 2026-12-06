@@ -15,7 +15,7 @@ Notes folder: `research_notes/Unimodular observer clock proofs/`
 
 | Track | File | Goal | State |
 |---|---|---|---|
-| A. Rigorous proof | `A_theorem_proof.md` | State and prove the clock identification beyond linear order in 4D. Handle the sum over Λ sectors and the ∫dΛ e^{3π/GΛ} divergence at Λ→0 | running |
+| A. Rigorous proof | `A_theorem_proof.md` (+ `trackA_verify.py`) | State and prove the clock identification beyond linear order in 4D. Handle the sum over Λ sectors and the ∫dΛ e^{3π/GΛ} divergence at Λ→0 | **done** (5 theorems proved & sympy-checked: exact nonlinear Killing & modular symplectomorphisms, exact Takesaki trace = $e^{S(\Lambda_{\min})}-e^{S(\Lambda_{\max})}$ UV-finite/IR-divergent, direct-integral correction, exact $+3\pi Gm^2$ split vs SdS, 4D Stokes reduction + obstruction) |
 | B. Cosmology (FRW) | `B_frw_inflation.md` | Extend to expanding / inflationary spacetimes (Chen–Penington inflaton clock, Speranza's cosmological observer). Look for derived bounds (e-folds, TCC, lower bound on Λ) | running |
 | C. Pattern: Λ ↔ volume | `C_lambda_volume_pattern.md` | Λ is paired with a volume in unimodular gravity (4-volume), black-hole chemistry (P = −Λ/8πG, thermodynamic volume), sequestering (4-volume average) and Jacobson. Is it one structure? | running |
 | D. Data / falsifiers | `D_data_falsifiers.md` | Check the "Λ can only decrease" prediction against unimodular dissipation and DESI-fitted models; build a forecast for DESI DR3 / Euclid | running |

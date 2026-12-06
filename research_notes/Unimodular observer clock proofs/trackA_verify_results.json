@@ -1,0 +1,10 @@
+{
+  "symplectic_check_killing": true,
+  "symplectic_check_modular": true,
+  "weyl_commutator_check": true,
+  "exact_quadratic_dS_identity": "delta S_dS = -beta*omega + (beta*omega)^2 / (4*S_dS)",
+  "trace_formula": "exp(3*pi/(G*Lambda_min)) - exp(3*pi/(G*Lambda_max))",
+  "S_dS_obs": 3.313015532305162e+122,
+  "sigma_Lambda_over_Lambda_min": 3.01839816399596e-123,
+  "ell_obs_over_lP": 1.0269204433709492e+61
+}

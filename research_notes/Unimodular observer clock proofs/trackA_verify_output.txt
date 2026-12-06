@@ -1,0 +1,75 @@
+=== TRACK A: SYMBOLIC & NUMERICAL VERIFICATION ===
+
+--- 1. Exact de Sitter background functions ---
+ell(Lambda)   = sqrt(3)/sqrt(Lambda)
+beta(Lambda)  = 2*sqrt(3)*pi/sqrt(Lambda)
+S_dS(Lambda)  = 3*pi/(G*Lambda)
+V_xi(Lambda)  = 4*sqrt(3)*pi/Lambda**(3/2)
+Vol(S^4)      = 24*pi**2/Lambda**2
+CHECK beta*V_xi == Vol(S^4): PASSED
+
+--- 2. Exact nonlinear Killing-time symplectomorphism (tau, Q) ---
+dQ/dLambda         = sqrt(3)/(2*G*Lambda**(3/2))  == V_xi/(8*pi*G)
+Q(Lambda)          = Q_star - sqrt(3)/(G*sqrt(Lambda))
+tau(T, Lambda)     = sqrt(3)*Lambda**(3/2)*T/(12*pi)
+{tau, Q}           = 1
+dS_dS / dQ         = -2*sqrt(3)*pi/sqrt(Lambda)  vs -beta = -2*sqrt(3)*pi/sqrt(Lambda)
+Q(Lam) - Q_star    = -sqrt(3)/(G*sqrt(Lambda))
+H_U^(lin)          = sqrt(3)/(2*G*sqrt(Lambda))   (note: Q - Q* = -2 * H_U^(lin) = -ell/G !)
+Limits of Q(Lambda):
+  Lambda -> 0+   : -oo
+  Lambda -> +oo  : Q_star
+CHECK nonlinear Killing symplectomorphism: PASSED
+
+Symplectic Jacobian det d(tau,Q)/d(T,p_T) = 1
+
+--- 3. Exact nonlinear modular-time symplectomorphism (s_tilde, X) ---
+X(Lambda)          = -3*pi/(G*Lambda)  = -S_dS(Lambda)
+s_tilde(T, Lambda) = Lambda**2*T/(24*pi**2)  = T / Vol(S^4(Lambda))
+{s_tilde, X}       = 1
+Jacobian det d(s_tilde,X)/d(T,p_T) = 1
+Weyl-ordered quantum commutator [s_tilde_hat, X_hat] f = I*f(Lambda)  == i*f : PASSED
+Weyl-ordered quantum commutator [tau_hat, Q_hat] f     = I*f(Lambda)  == i*f : PASSED
+
+--- 4. Exact Takesaki dual trace & nonlinear moments ---
+Tr(P_[Lmin, Lmax]) = int_{Xmin}^{Xmax} e^{-X} dX = -exp(3*pi/(G*Lambda_max)) + exp(3*pi/(G*Lambda_min))
+UV limit (Lmax -> +oo): exp(3*pi/(G*Lambda_min)) - 1   (FINITE!)
+IR limit (Lmin -> 0+) : oo   (ESSENTIAL DIVERGENCE!)
+Exact <S_max - S> = -(S_max - exp(S_max) + 1)/(exp(S_max) - 1)
+Exact Var(S)      = (-S_max**2*exp(S_max) + exp(2*S_max) - 2*exp(S_max) + 1)/(exp(2*S_max) - 2*exp(S_max) + 1)
+Asymptotic S_max -> oo: <S_max - S> -> 1 , Var(S) -> 1
+
+Measure exponents alpha in int Lambda^alpha exp(3*pi/(G*Lambda)) dLambda:
+  dX (modular canonical)  : alpha = -2   -> IR (L->0+): DIVERGES; UV (L->oo): CONVERGES
+  dQ (Killing canonical)  : alpha = -3/2 -> IR (L->0+): DIVERGES; UV (L->oo): CONVERGES
+  dp_T (HT raw momentum)  : alpha = 0    -> IR (L->0+): DIVERGES; UV (L->oo): DIVERGES
+
+--- 5. Exact nonlinear shift under finite Killing energy injection omega ---
+Exact S_dS(Lam_new) - S_dS(Lam) = pi*G*omega**2 - 2*sqrt(3)*pi*omega/sqrt(Lambda)
+Expansion in G: pi*G*omega**2 - 2*sqrt(3)*pi*omega/sqrt(Lambda)
+EXACT IDENTITY (terminates at 2nd order!): delta S_dS = -beta*omega + (beta*omega)^2 / (4*S_dS) : PASSED!
+SdS horizon r_c = ell + c1*G + c2*G^2 : -sqrt(3)*G**2*sqrt(Lambda)*m**2/2 - G*m + sqrt(3)/sqrt(Lambda)
+SdS delta S_hor (up to O(G))          : 2*pi*m*(-G*sqrt(Lambda)*m - sqrt(3))/sqrt(Lambda)
+UOC delta S_hor (exact)               : pi*G*m**2 - 2*sqrt(3)*pi*m/sqrt(Lambda)
+Difference (UOC - SdS) at O(G)        : 3*pi*G*m**2
+CHECK UOC vs SdS O(G) split (+3*pi*G*m^2): PASSED!
+Maximum possible Killing energy injection before Lam -> oo: omega_max = ell/G = 2*S_dS/beta
+
+--- 6. 4D Static-Patch Stokes Reduction of HT 3-form ---
+Flux on horizon r=ell (outward)  : 4*pi*(-C_gauge + sqrt(3)/Lambda**(3/2))
+Flux on worldline r=r0 (inward)  : -4*pi*(-C_gauge + r_0**3/3)
+Sum (gauge-invariant, r0 -> 0)   : 4*sqrt(3)*pi/Lambda**(3/2)  == V_xi = 4*sqrt(3)*pi/Lambda**(3/2)
+Horizon-regular gauge C_gauge    = sqrt(3)/Lambda**(3/2)
+Induced worldline clock rate     = 4*sqrt(3)*pi/Lambda**(3/2)  == V_xi (inward oriented)!
+I_E (EH bulk on S^4)             = -3*pi/(G*Lambda)  = -S_dS
+I_E (HT topological bulk)        = -3*pi/(G*Lambda)  = -S_dS (doubles to -2*S_dS unless Legendre bdy term fixes Lambda!)
+I_E (EH + HT_bulk + bdy Legendre)= -3*pi/(G*Lambda)  = -S_dS
+
+--- 7. Numerical values for observed Lambda_obs = 1.0890e-52 m^-2 ---
+S_dS(Lambda_obs)       = 3.3130e+122
+1/S_dS                 = 3.0184e-123 (exact nonlinear sigma_Lambda/Lambda_min)
+ell_obs / l_P          = 1.0269e+61
+omega_max = ell/G      = 1.2538e+80 GeV  (note: = 2*M_dS_Nariai * 3*sqrt(3)/2)
+2nd-order correction to delta S for 1 GeV particle: (beta*omega)^2/(4*S_dS) ~ 2.108e-38
+
+ALL TRACK A CHECKS PASSED.
