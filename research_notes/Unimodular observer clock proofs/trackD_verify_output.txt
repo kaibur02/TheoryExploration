@@ -1,0 +1,62 @@
+=== TRACK D: GSL RESOLUTION, UNIMODULAR DIFFUSION FIT & SURVEY FORECASTS ===
+
+--- 1. Symbolic GSL check for dissipative unimodular gravity ---
+dot(H)   = -4*pi*G*(p_m + rho_m)   (Q_diff / dot(Lambda) CANCELS IDENTICALLY!)
+dot(S_H) = 8*pi**2*(p_m + rho_m)/H**3  == beta_H * V_H * 3*H*(rho_m + p_m)
+CHECK dot(Lambda) cancellation in dot(H) and dot(S_H): PASSED
+1 + w_eff = -8*pi*G*Q_diff/(3*H*Lambda)   =>  dot(Lambda) > 0 gives w_eff < -1 (PHANTOM)!
+Exact analytic solution for Q = 3*gamma_d*H*rho_m verified (residual = 0 )
+
+--- 2. Calibrated DESI DR2 BAO + CMB prior pipeline & Unimodular Diffusion Fit ---
+Calibration (matching Phase 1): K*=1.00258, Kdrag=0.97465
+LCDM        : h=0.6854 wbc=0.13946 wb=0.02243 | chi2=17.08
+w0waCDM     : h=0.6371 w0=-0.442 wa=-1.627 | chi2=8.53 (dchi2=-8.56, dAIC=-4.56, dBIC=-3.01)
+UG-diffusion: h=0.6930 wbc=0.13934 gamma_d=0.00090 +- 0.00037 | chi2=11.34 (dchi2=-5.74, dAIC=-3.74, dBIC=-2.97)
+UG-late-diff (z<3): h=0.6918 gamma_late=0.0085 +- 0.0078 | chi2=15.89 (dchi2=-1.19, dAIC=0.81, dBIC=1.58)
+  -> Sign interpretation: gamma > 0 means matter -> Lambda (dot(Lambda) > 0, phantom-like, raises H0);
+     gamma < 0 means Lambda -> matter (dot(Lambda) < 0, thawing-like, obeys static-patch GSL).
+     Notice: 1-parameter monotonic diffusion prefers small gamma > 0 (matching 2607.09750 H0-pull),
+     while failing to match w0wa's full improvement (dchi2 = -8.56) because DESI prefers phantom crossing!
+
+--- 3. Quantitative Fisher Forecasts for Falsifying UOC (w0=-1, wa=0) ---
+
+[DESI DR2 + CMB (baseline)]
+  sigma_w0=0.169, sigma_wa=0.447, corr=-0.973, z_p=0.58, sigma_wp=0.0387, FoM=57.8
+    S1: DESI DR2+CMB central (-0.42, -1.75)      : dchi2=  18.08  =>   3.85 sigma (2 dof)
+    S2: DES-Dovekie+DESI+CMB (-0.803, -0.72)     : dchi2=   5.68  =>   1.89 sigma (2 dof)
+    S3: Modest thawing/diffusion (-0.88, -0.35)  : dchi2=   0.67  =>   0.36 sigma (2 dof)
+
+[DESI DR2 + CMB + Dovekie-like SNe]
+  sigma_w0=0.062, sigma_wa=0.223, corr=-0.923, z_p=0.34, sigma_wp=0.0238, FoM=188.2
+    S1: DESI DR2+CMB central (-0.42, -1.75)      : dchi2=  91.94  =>   9.33 sigma (2 dof)
+    S2: DES-Dovekie+DESI+CMB (-0.803, -0.72)     : dchi2=  10.69  =>   2.82 sigma (2 dof)
+    S3: Modest thawing/diffusion (-0.88, -0.35)  : dchi2=   4.08  =>   1.51 sigma (2 dof)
+
+[DESI DR3 + CMB + SNe]
+  sigma_w0=0.051, sigma_wa=0.191, corr=-0.922, z_p=0.33, sigma_wp=0.0197, FoM=266.1
+    S1: DESI DR2+CMB central (-0.42, -1.75)      : dchi2= 141.51  =>  11.67 sigma (2 dof)
+    S2: DES-Dovekie+DESI+CMB (-0.803, -0.72)     : dchi2=  15.25  =>   3.49 sigma (2 dof)
+    S3: Modest thawing/diffusion (-0.88, -0.35)  : dchi2=   6.32  =>   2.03 sigma (2 dof)
+
+[DESI 5yr + SO CMB + Rubin SNe]
+  sigma_w0=0.036, sigma_wa=0.142, corr=-0.923, z_p=0.31, sigma_wp=0.0140, FoM=505.1
+    S1: DESI DR2+CMB central (-0.42, -1.75)      : dchi2= 291.17  =>  16.88 sigma (2 dof)
+    S2: DES-Dovekie+DESI+CMB (-0.803, -0.72)     : dchi2=  29.32  =>   5.05 sigma (2 dof)
+    S3: Modest thawing/diffusion (-0.88, -0.35)  : dchi2=  13.08  =>   3.19 sigma (2 dof)
+
+[Euclid CLOE primary probes (FoM=400, 2510.09153)]
+  sigma_w0=0.036, sigma_wa=0.110, corr=-0.782, z_p=0.35, sigma_wp=0.0227, FoM=400.0
+    S1: DESI DR2+CMB central (-0.42, -1.75)      : dchi2= 283.98  =>  16.67 sigma (2 dof)
+    S2: DES-Dovekie+DESI+CMB (-0.803, -0.72)     : dchi2=  43.05  =>   6.24 sigma (2 dof)
+    S3: Modest thawing/diffusion (-0.88, -0.35)  : dchi2=  11.78  =>   2.99 sigma (2 dof)
+
+[Euclid (CLOE) + DESI 5yr + SO CMB + Rubin SNe]
+  sigma_w0=0.024, sigma_wa=0.087, corr=-0.871, z_p=0.32, sigma_wp=0.0119, FoM=969.2
+    S1: DESI DR2+CMB central (-0.42, -1.75)      : dchi2= 575.15  =>  23.84 sigma (2 dof)
+    S2: DES-Dovekie+DESI+CMB (-0.803, -0.72)     : dchi2=  72.36  =>   8.23 sigma (2 dof)
+    S3: Modest thawing/diffusion (-0.88, -0.35)  : dchi2=  24.86  =>   4.61 sigma (2 dof)
+
+5-sigma threshold for 2 dof (w0, wa): dchi2 = 28.74 (vs 25.0 for 1 dof)
+Minimum 5-sigma detectable |1 + w_p| with Euclid+DESI5+SO+Rubin (1 dof at pivot): 0.0595
+
+ALL TRACK D CHECKS PASSED.
