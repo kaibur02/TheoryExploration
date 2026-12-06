@@ -525,3 +525,79 @@ All rows below are **needs-new-work** as of 2026-12-07. They record messages tha
 | 3 / `trackF_verify.py` | The recoil output points to Eq. (2.29) instead of Eq. (2.32), the truncated Gaussian output assigns a finite time resolution (P4-M1: fixed for E-52, E-53 with a tapered regulator), and the matrix result assumes the matrix units and trace. | E-52–E-54, E-64 |
 | 3 / `trackG_verify.py` | The printed quantum constraint, factor type, flux selection and trace widths assume a physical representation and sector measure. | E-55–E-59 |
 | 3 / `trackH_verify.py` | “RUNAWAY INSTABILITY,” “exact Type II₁ width” and the Eöt-Wash sensitivity output overstate the conditional results. | E-60–E-63 |
+
+## Citation completion pass P4-C1 (2026-12-07)
+
+Merged from the record-update section of `audit/A3_citations_data.md` (Gemini P4-C1).
+
+### Proposed ERRATA updates (existing E-8, E-16) and new entries (E-70–E-80)
+
+- **E-8 (update):** P4-C1 (2026-12-07) audited all 470 previously `UNCHECKED` inventory rows (389 arXiv + 81 DOI/external): 367 OK, 12 MISMATCH, 10 OVERSTATED, 81 UNCHECKABLE (0 UNCHECKED remain). All 22 MISMATCH/OVERSTATED issues in Phase 1–3 files were fixed in text (E-70–E-80); remaining 81 `UNCHECKABLE` rows reflect body-only numbers, older DOIs lacking Crossref abstracts, or secondary press/talk URLs. Status: **done** (abstract/Crossref scope).
+- **E-16 (update):** P4-C1 (2026-12-07) scoped `fact_check_arxiv.md:86,97` to the listed arXiv API queries (matching `Bridging theories of cosmic origin.md:92`). Status: **corrected-in-text**.
+
+#### E-70 — Höhn–Smith–Lock trinity (`1912.00033`) restricted to "ideal" clocks
+- Original location: `reports/Bridging theories of cosmic origin.md:57`; `research_notes/Bridging theories of cosmic origin/problem_of_time_arrow.md:194`.
+- Audit: [A3 L203](audit/A3_citations_data.md). The abstract of `1912.00033` explicitly states the covariant-POVM trinity encompasses non-ideal clocks ("does not invoke approximations, ideal clocks or ancilla systems").
+- Correction: Replaced "ideal, non-interacting clocks" with "non-interacting (including non-ideal, covariant-POVM) clocks".
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-71 — Phase 1 report attribution tightenings (`1409.0917`, `1703.02076`, `2112.12828`)
+- Original location: `reports/Bridging theories of cosmic origin.md:34,60,65`.
+- Audit: [A3 L118, L149, L244](audit/A3_citations_data.md). `1409.0917` proves Janus-point splitting for typical E=0, J=0 Newtonian N-body solutions (not "every"); `1703.02076` treats the Lorentzian background while unsuppressed perturbations are in `1705.00192`; Witten `2112.12828` uses the ADM Hamiltonian in AdS/CFT rather than an observer clock.
+- Correction: Added `1705.00192` at L34, clarified ADM vs observer clock at L60, and qualified typical E=0, J=0 solutions at L65.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-72 — Vilenkin `1305.3836` misattributed to Boltzmann brains and vacuum decay
+- Original location: `research_notes/Bridging theories of cosmic origin/problem_of_time_arrow.md:156,212,376`.
+- Audit: [A3 L99](audit/A3_citations_data.md). `1305.3836` analyzes two-arrow bounce cosmologies (Aguirre–Gratton, Carroll–Chen) and singularity/compactness theorems, not Boltzmann brains or vacuum decay to AdS/Minkowski bubbles.
+- Correction: Marked the misattribution retracted at L156 and removed `1305.3836` from L212 and L376.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-73 — Omitted caveats for Boddy–Carroll–Pollack (`1405.0298`) and Albrecht–Sorbo (`hep-th/0405270`)
+- Original location: `research_notes/Bridging theories of cosmic origin/problem_of_time_arrow.md:158,160`.
+- Audit: [A3 L113, L468](audit/A3_citations_data.md). `1405.0298` requires an infinite-dimensional Hilbert space to avoid Boltzmann brains (explicitly noting finite-dimensional closed dS still has recurrences); `hep-th/0405270` presents an alternative semiclassical calculation favoring inflation.
+- Correction: Added both caveats in place.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-74 — Aalsma & Shiu (`2002.01326`) mislisted under de Sitter entanglement islands
+- Original location: `research_notes/Bridging theories of cosmic origin/emergent_spacetime_holography.md:121`.
+- Audit: [A3 L206](audit/A3_citations_data.md). `2002.01326` studies 3D de Sitter shockwaves, traversable wormholes, OTOCs, and complementarity, not entanglement islands.
+- Correction: Removed `2002.01326` from the de Sitter islands list with an explicit note.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-75 — Misattributed journal/loop citations in `emergent_spacetime_holography.md` (`2009.12464`, `2206.14821`, `10.1007/jhep09(2025)173`)
+- Original location: `research_notes/Bridging theories of cosmic origin/emergent_spacetime_holography.md:53,117,153`.
+- Audit: [A3 L221, L254, L494](audit/A3_citations_data.md). `2009.12464` computes one-loop dS entropy generally (all-loop only in 3D higher-spin CS); `2206.14821` is PRL 130, 221601 (2023), distinct from the JHEP (2023) 203 Waddell paper; `JHEP 09 (2025) 173` belongs to Botta-Cantcheff et al., not Cotler & Jensen (`2506.20547`).
+- Correction: Fixed all three attributions in place.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-76 — Finke & Razzaque (`2210.11261`) LIV claim misattributed to 18 TeV LHAASO photon
+- Original location: `research_notes/Bridging theories of cosmic origin/quantum_gravity_programs.md:89`; `fact_check_arxiv.md:199`.
+- Audit: [A3 L262](audit/A3_citations_data.md). `2210.11261` finds the 18 TeV LHAASO photon consistent with standard EBL; their LIV claim ($E_{\rm QG} < 49\,E_{\rm Pl}$) comes from the preliminary 251 TeV Carpet-2 event.
+- Correction: Corrected both files to name the 251 TeV Carpet-2 event.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-77 — `arXiv:2409.14990v2` mislabeled as JCAP 2025 hilltop-quintessence paper
+- Original location: `research_notes/Bridging theories of cosmic origin/cosmological_constant_dark_energy.md:29`.
+- Audit: [A3 L314](audit/A3_citations_data.md). `2409.14990v2` is Arjona & Nesseris, "Reconstruction of the swampland conjectures with DESI DR1 BAO data".
+- Correction: Corrected the paper attribution in place.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-78 — Attribution and scope errors in `quantum_gravity_programs.md` (`2511.00622`, `2604.09141`, `10.1088/1361-6382/ad2cec`, `2507.08116`)
+- Original location: `research_notes/Bridging theories of cosmic origin/quantum_gravity_programs.md:16,19,25,29,159`.
+- Audit: [A3 L356, L371, L388, L503, L550](audit/A3_citations_data.md). `2511.00622` is by Bin Chen & Jie Xu and states "type II" (not "Xu" / "Type II_∞"); `2604.09141` bounds axion thawing quintessence rather than dark-dimension variants; `10.1088/1361-6382/ad2cec` (Sahlmann & Seeger) treats classical self-dual GR rather than BH entropy counting; `2507.08116` (Bojowald, Diaz & Duque) summary was garbled.
+- Correction: Fixed all four attributions in place.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-79 — Misattached PRD DOI (`10.1103/gbv2-n513`) and `bridge_candidates.md` overstatements (`2305.09380`, `10.3847/2041-8213/ade1cc`)
+- Original location: `research_notes/Bridging theories of cosmic origin/problem_of_time_arrow.md:308`; `bridge_candidates.md:15,87`.
+- Audit: [A3 L276, L508, L517](audit/A3_citations_data.md). `10.1103/gbv2-n513` is Kudler-Flam et al. (2026), not Chen & Penington (`2406.02116`); `2305.09380` focuses on breaking U(1) via a Proca mass term; `10.3847/2041-8213/ade1cc` (Choudhury) finds dynamical DE inconclusive rather than 2.8–3.8σ.
+- Correction: Fixed all three locations in place.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+
+#### E-80 — False-positive regex row `1009.2631` in A3 citation inventory
+- Original location: `audit/A3_citations_data.md` (`bridge_calc_output.txt:57`).
+- Audit: [A3 L78](audit/A3_citations_data.md). `1009.2631` is a numeric `chi2_bao` output value, not a citation to Abel & Shepelyansky (`arXiv:1009.2631`).
+- Correction: Marked `MISMATCH` (false-positive regex match) in `audit/A3_citations_data.md`.
+- Status: **corrected-in-text**. Date: 2026-12-07.
+

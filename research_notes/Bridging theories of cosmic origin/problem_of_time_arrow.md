@@ -153,11 +153,11 @@ No proposal derives time's direction from first principles alone. The operator-a
   - Carroll and Chen are "skeptical that any theory of fluctuations around equilibrium would be able to resolve" the Boltzmann-brain problem.
   - Source: [hep-th/0410270](https://arxiv.org/abs/hep-th/0410270).
 - Aguirre–Carroll–Johnson on how evolution to lower-entropy states can occur: [arXiv:1108.0417](https://ar5iv.arxiv.org/html/1108.0417).
-- Review: the Boltzmann-brain problem is serious for a stable positive-energy true vacuum. The scenario survives if the low-energy vacuum decays (to AdS or Minkowski bubbles) fast enough. [arXiv:1305.3836](https://arxiv.org/pdf/1305.3836).
+- Note: the Boltzmann-brain problem is serious for a stable positive-energy true vacuum, and scenarios survive if the low-energy vacuum decays fast enough (standard literature; [RETRACTED: `arXiv:1305.3836` was misattributed here — Vilenkin `1305.3836` analyzes two-arrow bounce cosmologies and singularity/compactness theorems, not Boltzmann brains or vacuum decay, 2026-12-07]).
 - Boltzmann brains **[CONJECTURE/PHILOSOPHICAL]**:
-  - With Λ > 0 and a finite-dimensional dS Hilbert space (dim ~ e^{S_dS}, S_dS ~ 10^{122}), Poincaré recurrences and thermal fluctuations make freak observers dominate. [Dyson, Kleban, Susskind, hep-th/0208013](https://arxiv.org/abs/hep-th/0208013); [Albrecht & Sorbo, hep-th/0405270](https://arxiv.org/abs/hep-th/0405270).
+  - With Λ > 0 and a finite-dimensional dS Hilbert space (dim ~ e^{S_dS}, S_dS ~ 10^{122}), Poincaré recurrences and thermal fluctuations make freak observers dominate ([Dyson, Kleban, Susskind, hep-th/0208013](https://arxiv.org/abs/hep-th/0208013)); Albrecht & Sorbo analyze this freak-observer / inflation-likelihood problem and present an alternative semiclassical calculation in which inflation is exponentially favored ([Albrecht & Sorbo, hep-th/0405270](https://arxiv.org/abs/hep-th/0405270)).
   - Carroll argues such theories are "cognitively unstable" (self-undermining): [arXiv:1702.00850](https://arxiv.org/abs/1702.00850).
-  - Boddy–Carroll–Pollack argue that in the Everett picture the stationary Bunch–Davies vacuum has no dynamical fluctuations, so no Boltzmann brains: [arXiv:1405.0298](https://arxiv.org/abs/1405.0298).
+  - Boddy–Carroll–Pollack argue that in the Everett picture the stationary Bunch–Davies vacuum has no dynamical fluctuations and escapes Boltzmann brains *when embedded in a larger theory with an infinite-dimensional Hilbert space*, while noting that a closed finite-dimensional dS patch still has Poincaré recurrences and Boltzmann fluctuations: [arXiv:1405.0298](https://arxiv.org/abs/1405.0298).
   - These four sources were not re-verified this session.
 
 **9. Time from entanglement and decoherence**
@@ -191,7 +191,7 @@ The trinity and QRF work have largely tamed the technical objections to relation
 - **Multiple-choice problem** (Kuchař): different choices of internal time can give unitarily inequivalent quantum theories.
   - **Global time problem**: generic GR has no globally monotonic clock function.
   - [Kuchař 1992/2011](https://doi.org/10.1142/S0218271811019347); [Isham gr-qc/9210011](https://arxiv.org/abs/gr-qc/9210011); [Anderson 2017](https://link.springer.com/chapter/10.1007/978-3-319-58848-3_46) (Anderson splits the problem into ~8 facets).
-  - The trinity defuses this partly: changes between clock perspectives are unitary *within* the perspective-neutral framework, but only for ideal, non-interacting clocks. [Höhn–Smith–Lock arXiv:1912.00033](https://arxiv.org/pdf/1912.00033).
+  - The trinity defuses this partly: changes between clock perspectives are unitary *within* the perspective-neutral framework for non-interacting (including non-ideal, covariant-POVM) clocks. [Höhn–Smith–Lock arXiv:1912.00033](https://arxiv.org/pdf/1912.00033).
 - **Clock ambiguity** (Albrecht–Iglesias 2008): for a timeless |Ψ⟩⟩, different factorizations into clock ⊗ system can produce different effective Hamiltonians, i.e. different "laws". [arXiv:0708.2743](https://arxiv.org/abs/0708.2743) (not re-verified this session).
 - **Non-ideal clocks**: interacting or bounded-spectrum clocks give time-nonlocal effective Schrödinger equations. [Smith & Ahmadi, "Quantizing time", Quantum 3, 160 (2019), arXiv:1712.00081](https://arxiv.org/abs/1712.00081) (not re-verified).
   - Gravitationally interacting quasi-ideal clocks in PW: [Universe 2025](https://repositorio.usp.br/bitstreams/ab7286e4-2eaf-4708-8372-331dcbd9d7e5).
@@ -209,7 +209,7 @@ The trinity and QRF work have largely tamed the technical objections to relation
   - CET entropy is zero for FLRW and increases with structure. It can *describe* but not *explain* the WCH, and it is unique only for Petrov D/N. [arXiv:1303.5612](https://pdf.arxiv.org/pdf/1303.5612)
   - Zeh: the Janus point is equivalent to an entropy minimum, so it does not remove the need for a special condition. [Zeh](https://www.thp.uni-koeln.de/gravitation/zeh/JanusPoint.pdf)
   - BKM claim it is generic. [arXiv:1409.0917](https://web3.arxiv.org/pdf/1409.0917)
-- **Boltzmann brains** remain a live constraint on any Λ > 0 cosmology with long-lived vacua. [arXiv:1305.3836](https://arxiv.org/pdf/1305.3836); [hep-th/0410270](https://arxiv.org/abs/hep-th/0410270)
+- **Boltzmann brains** remain a live constraint on any Λ > 0 cosmology with long-lived vacua. [Dyson–Kleban–Susskind hep-th/0208013](https://arxiv.org/abs/hep-th/0208013); [Carroll–Chen hep-th/0410270](https://arxiv.org/abs/hep-th/0410270)
 - **Observer dependence of entropy** (new, see Q3): the gravitational entropy defined by crossed products depends on which observer/QRF is used. [De Vuyst, Eccles, Höhn and Kirklin, arXiv:2405.00114](https://arxiv.org/pdf/2405.00114)
 - **Closed-universe triviality**: gravitational path-integral and quantum-extremal-surface arguments suggest the Hilbert space of a closed universe is one-dimensional. Harlow–Usatyuk–Zhao propose that an observer inside nonetheless experiences an effective Hilbert space of dimension ≈ e^{S_Ob}. [arXiv:2501.02359](https://arxiv.org/html/2501.02359v2); [JHEP 02 (2026) 108](https://link.springer.com/article/10.1007/JHEP02(2026)108); [Quanta coverage, Nov 2025](https://www.quantamagazine.org/cosmic-paradox-reveals-the-awful-consequence-of-an-observer-free-universe-20251119/)
   - Quanta notes the framework's limitation regarding the "anti-de Sitter" setting.
@@ -305,7 +305,7 @@ So an observer's clock is what makes gravitational entropy well defined, and the
   - In slow-roll inflation the inflaton serves as the clock; for evaporating Schwarzschild–de Sitter black holes, the evaporating black hole does. No separate observer system is needed.
   - There is a nontrivial algebra of diffeomorphism-invariant observables without an explicit clock or asymptotic charges.
   - The algebras are type II (II_∞ per summaries) and not manifestly crossed products. The type II entropy matches S_gen for appropriate states.
-  - [arXiv:2406.02116](https://www.arxiv.org/abs/2406.02116); published in [PRD](https://journals.aps.org/prd/abstract/10.1103/gbv2-n513)
+  - [arXiv:2406.02116](https://www.arxiv.org/abs/2406.02116) (note: PRD DOI `10.1103/gbv2-n513` previously linked here belongs to Kudler-Flam, Leutheusser & Satishchandran 2026, not Chen & Penington)
 - Speranza, "An intrinsic cosmological observer" (Apr 2025): the crossed product is type II_∞. Type II_1 cases are read as non-ideal clocks. [arXiv:2504.07630](https://arxiv.org/pdf/2504.07630)
 - Covariant observers in dS (Nov 2025):
   - a type II algebra with an explicit faithful normal trace;
@@ -373,7 +373,7 @@ Thermodynamic clock experiments supply a real, measured link between timekeeping
   - [Pikovski et al., Nat. Phys. 11, 668 (2015), arXiv:1311.1095](https://arxiv.org/abs/1311.1095)
   - Not re-verified this session.
 - **WKB quantum-gravity corrections**: Kiefer & Krämer (PRL 108, 021301, 2012) computed O(m_P^{−2}) corrections to the primordial power spectrum. They give a large-scale suppression too small to detect currently. [arXiv:1103.4967](https://arxiv.org/abs/1103.4967) (not re-verified)
-- **Cosmological numbers**: S_dS ~ 10^{122} sets the Hilbert-space dimension, recurrence times and Boltzmann-brain rates. [Dyson–Kleban–Susskind hep-th/0208013](https://arxiv.org/abs/hep-th/0208013); [arXiv:1305.3836](https://arxiv.org/pdf/1305.3836)
+- **Cosmological numbers**: S_dS ~ 10^{122} sets the Hilbert-space dimension, recurrence times and Boltzmann-brain rates. [Dyson–Kleban–Susskind hep-th/0208013](https://arxiv.org/abs/hep-th/0208013)
 - **Gravitational entropy**: CET entropy can be evaluated on perturbed FLRW and on black holes, reproducing Bekenstein–Hawking. This gives a computable "gravitational arrow" diagnostic for structure formation. [arXiv:1303.5612](https://pdf.arxiv.org/pdf/1303.5612); [arXiv:1912.01414](https://arxiv.org/pdf/1912.01414)
 
 ### Inferences

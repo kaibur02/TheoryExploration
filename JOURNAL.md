@@ -49,3 +49,8 @@ Three phases in one day of agent time means much of this has not been independen
 ## 2026-12-07 — P4-E2 Closure 1/2 refit on the fixed pipeline (Sonnet)
 - Re-ran Closure 1/2 global fits and gamma profiles on the P4-E1 pipeline (planck-lite + SimAll lowE + PR4 lensing + DESI DR2, ± DES SNe). Closure 1 remains excluded (gamma < ~4.3e-7 at 95%). Closure 2 gave Delta chi^2 = -6.45 (CMB+PR4+DESI) and -4.51 (+SNe), below 3 sigma, with Delta BIC ≈ 0 and +3.3.
 - Manager review found the LCDM baseline in this refit 2.45 in chi^2 worse than the converged P4-E1 LCDM fit (optimizer evaluation caps; linear vs Halofit matter). The Closure 2 numbers are therefore provisional; a converged multi-start rerun (P4-E3) is queued. Files: `research_notes/Phase 4/E2_closure_refit.md`, `tools/cosmo_boltzmann/trackE_refit_2026-12-07.json`.
+
+## 2026-12-07 — P4-C1, citation audit completion (Gemini) (E-8, E-16, A3 inventory)
+- Base commit `a7c3f5b`. Audited all 470 previously `UNCHECKED` rows of `audit/A3_citations_data.md` (389 arXiv abstracts via Atom API, 81 DOI/external records via Crossref/NTRS): **367 OK, 12 MISMATCH, 10 OVERSTATED, 81 UNCHECKABLE** (0 UNCHECKED remain).
+- Applied 25 surgical text fixes across `reports/Bridging theories of cosmic origin.md` and six Phase 1 research notes (closing E-16 and abstract-level E-8, with proposed ERRATA E-70–E-80 queued in `audit/A3_citations_data.md`).
+- Files touched: `audit/A3_citations_data.md`, `reports/Bridging theories of cosmic origin.md`, and six Phase 1 notes in `research_notes/Bridging theories of cosmic origin/`.
