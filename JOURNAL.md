@@ -60,3 +60,9 @@ Three phases in one day of agent time means much of this has not been independen
 - **[DERIVED HERE]** Plain MC (2·10⁵–10⁶ seeds per α, 11 α values): no history with Δχ² < +69. Seed-marginalised likelihood by subset simulation (checked against brute force down to P ≈ 10⁻⁵): α-marginal Bayes factor B ≈ 4·10⁻¹¹–1.2·10⁻¹⁰; α ≤ 0.003 excluded; least disfavoured α = 0.0075–0.01 (B ≈ 10⁻¹⁰–5·10⁻¹⁰). Model 2 (smooth GP, definition from a secondary source) B ≈ 10⁻⁴. Closes ERRATA E-6: the Phase 1 "Δχ² ≥ 87" was a best-of-N number, not a bound.
 - Manager review: the test asks the right question (marginal likelihood, so no look-elsewhere selection) and the likelihood reproduces published DESI numbers. Weak point, stated in the note: below P ≈ 10⁻⁹ subset-simulation replicates disagree by many orders of magnitude, so B is an order-of-magnitude statement; α ≥ 0.02 is set negligible by argument, not computed. Background-only: the CMB enters as a compressed prior.
 - Files: `research_notes/Phase 4/EV1_everpresent_lambda.md`, `tools/everpresent/`.
+
+## 2026-12-07 — P4-EV1b, Model 2 checked against its primary source (Gemini)
+- Base `8e8f44c`. Read Zwane–Afshordi–Sorkin `1703.06265v4` §2.2 (eqs. 2.9–2.10). The GP kernel on ln a, the α̃ normalisation and Ω_Λ = tanh(Ω̂) match `model2.py`; they are now [ESTABLISHED] in EV1 §8a.
+- One mismatch: μ is a free parameter in the source (best fit 0.9804) but EV1 fixes it at 1.108, following Das. The GP domain and a_start are not stated in the source.
+- [DERIVED HERE] Single-replicate checks at α̃ = 1 (μ = 0.9804: B = 1.4·10⁻⁴; a_start = 10⁻⁶: B = 3.0·10⁻⁵) fall inside the baseline replicate range, so the headline numbers are unchanged. A μ-marginalised Bayes factor was not computed.
+- Files: EV1 note §8/§8a/§10, `tools/everpresent/model2.py` (docstring, `--astart`), `tools/everpresent/raw/ss/m2sens_*.json`.

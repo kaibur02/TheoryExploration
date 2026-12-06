@@ -135,7 +135,22 @@ None moves B within many orders of magnitude of 1. A finer grid (12600 nodes) wa
 
 ## 8. Model 2 (optional; `model2.py`)
 
-Ω_Λ = tanh(Ω̂), ⟨Ω̂Ω̂⟩ = α̃² exp(−μΔλ²/2), μ = 1.108, GP on ln a ∈ [ln 10⁻⁴, 0] (Ω_Λ = 0 before), 24 Karhunen–Loève modes, same likelihood, nuisance box and subset simulation (N = 2500). Single/double replicates:
+**[ESTABLISHED]** Core Model 2 definition verified directly against the primary source N. Zwane, N. Afshordi, R. D. Sorkin, *Cosmological Tests of Everpresent Λ*, [arXiv:1703.06265v4](https://arxiv.org/abs/1703.06265) (DOI `10.1088/1361-6382/aadc36`, §2.2, eqs. 2.9–2.10; audited 2026-12-07 in task P4-EV1b): $\hat{\Omega}_{de}(\lambda)$ is a zero-mean Gaussian random process in $\lambda = \ln a$ with kernel $\langle\hat{\Omega}_{de}(\lambda_1)\hat{\Omega}_{de}(\lambda_2)\rangle = \alpha^2 \exp[-\mu(\lambda_1-\lambda_2)^2/2]$ (eq. 2.9; Das `2304.03819` eq. 5.8 renames $\alpha \to \tilde{\alpha}$) and $\Omega_{de}(\lambda) = \tanh[\hat{\Omega}_{de}(\lambda)]$ (eq. 2.10) in flat FRW ($E^2 = (\text{matter}+\text{radiation})/(1-\Omega_\Lambda)$).
+
+### 8a. Primary-source audit (`1703.06265v4` vs `model2.py` and §8)
+
+| Item | Primary source (`1703.06265v4`) | `model2.py` / EV1 §8 | Status |
+|---|---|---|---|
+| GP kernel & coordinate | Zero-mean GP on $\lambda = \log(a)$ (natural log; correlation time $\text{Hubble Time}/\sqrt{\mu}$), $\langle\hat{\Omega}_{de}(\lambda_1)\hat{\Omega}_{de}(\lambda_2)\rangle = \alpha^2 e^{-\mu(\lambda_1-\lambda_2)^2/2}$ (§2.2, eq. 2.9) | Zero-mean GP on $\lambda = \ln a$, $K = \tilde{\alpha}^2 \exp(-\tfrac{1}{2}\mu(\lambda_1-\lambda_2)^2)$ (`model2.py` L22, L36) | **MATCH** |
+| Normalisation of $\tilde{\alpha}$ | $\langle\hat{\Omega}_{de}(\lambda)^2\rangle = \alpha^2$ (eq. 2.9; prose after eq. 2.10 slips "variance $\alpha$", but eq. 2.9 and §3's check at $\alpha=0.8824$ — typical $|\Omega_{de}|\approx\tanh(0.8824)=0.71$ and $P(|\Omega_{de}|<0.25)=\operatorname{erf}(\operatorname{atanh}(0.25)/(\alpha\sqrt{2}))=22.8\%\approx 23\%$ — confirm $\sigma=\alpha$). Renamed $\tilde{\alpha}$ in Das `2304.03819` eq. 5.8. | $\langle\hat{\Omega}^2\rangle = \tilde{\alpha}^2$ (`model2.py` L36) | **MATCH** ($\tilde{\alpha}\equiv\alpha_{\rm ZAS}$) |
+| Mapping to $\Omega_\Lambda$ & FRW | $\Omega_{de}(\lambda) = \tanh[\hat{\Omega}_{de}(\lambda)] \in (-1,1)$ (§2.2, eq. 2.10), flat FRW with $\Omega_{de}=\rho_{de}/\rho_c < 1$ | $\Omega_\Lambda = \tanh(\hat{\Omega})$, $\hat{\Lambda} = 3B\Omega_\Lambda/(1-\Omega_\Lambda)$, $E^2 = B/(1-\Omega_\Lambda)$ (`evlib.py:m2_arrays`) | **MATCH** |
+| Coherence parameter $\mu$ | Second independent **free** $\mathcal{O}(1)$ parameter varied in CosmoMC (§2.2, §3 Table 1 best fit $\mu=0.9804$ at $\alpha=0.8824$). The value `1.108` does not appear in `1703.06265v4` (it is from Das `2304.03819` Fig. 9). | **Fixed** to $\mu = 1.108$; only $\tilde{\alpha}$ is scanned and marginalised (`model2.py` default `--mu 1.108`) | **MISMATCH** (free vs fixed slice; no prior on $\mu$ stated in source) |
+| GP domain, $a_{\rm start}$, discretisation | No $a_{\rm start}$ cutoff or $[\lambda_{\min}, 0]$ domain stated; §2.2 eq. (2.11) Fourier-samples "a set of frequencies" (Fig. 3 caption: "1000 $\omega$'s sampled", no $\omega_{\min},\omega_{\max}$). Fig. 1 plots to $z=10^4$; §7 also applies Model 2 at BBN ($z\sim 10^9$). Note: eq. (2.11) prints $e^{-\omega^2/(4\mu)}\sqrt{\pi/\mu}$, off by a factor of 2 in $\mu$ from the exact FT of eq. (2.9) ($e^{-\omega^2/(2\mu)}\sqrt{2\pi/\mu}$). | $a_{\rm start}=10^{-4}$ ($\Omega_\Lambda=0$ for $a<10^{-4}$, which freezes 16.9% of $r_*$ and 16.6% of $r_d$), GP on $[\ln 10^{-4}, 0]$, 80-point KL decomposition (eigenvalues $>10^{-9}w_{\max}$, rank 24 at $\mu=1.108$), cubic spline. Samples eq. (2.9) directly in real space. | **NOT-STATED-IN-SOURCE** |
+| Priors & perturbations | No prior bounds stated for $(\alpha,\mu)$; §2.3/§3 use CAMB quintessence perturbations ($c_s^2=1$) for full CMB + BAO | Log-uniform $\tilde{\alpha}\in[0.03, 3]$, background-only likelihood (explicit EV1 scope, §10) | **NOT-STATED-IN-SOURCE** (priors) / EV1 scope (background-only) |
+
+### 8b. Subset-simulation results (fixed $\mu = 1.108$, $a_{\rm start} = 10^{-4}$, $N = 2500$, 24 KL modes)
+
+Same likelihood, nuisance box and subset simulation as Model 1. Single/double replicates:
 
 
 | α̃ | replicates | L [min, max] | B = L/Z_ΛCDM | P(Δχ²<4) | P(Δχ²<0) | final threshold c |
@@ -151,7 +166,11 @@ None moves B within many orders of magnitude of 1. A finer grid (12600 nodes) wa
 | 2.0 | 1 | 7.7e-09 [7.7e-09, 7.7e-09] | 1.3e-04 | 1.4e-09 | 7.0e-10 | -7.6 |
 | 3.0 | 2 | 3.6e-10 [1.6e-10, 5.6e-10] | 6.1e-06 | 1.7e-10 | 5.5e-11 | -7.1, -7.1 |
 
-α̃-marginal (log-uniform [0.03, 3]): L = 5.6·10⁻⁹, **B ≈ 9.5·10⁻⁵** (ln B ≈ −9.3). The tail reaches Δχ² < 0 with probability ≈ 10⁻⁹ (F0 ≈ 1.3–3.6·10⁻⁹ at α̃ = 0.5–1): Model 2 histories can mimic the evolving-dark-energy preference of DESI (Δχ²_{w₀w_a} = −10.6 here), but only for a ~10⁻⁹ fraction of draws; α̃ ≲ 0.3 and α̃ ≳ 3 are strongly suppressed. These B values depend on the unverified Model 2 definition (§1), a_start and the GP domain.
+α̃-marginal (log-uniform [0.03, 3] at fixed $\mu = 1.108$): L = 5.6·10⁻⁹, **B ≈ 9.5·10⁻⁵** (ln B ≈ −9.3). The tail reaches Δχ² < 0 with probability ≈ 10⁻⁹ (F0 ≈ 1.3–3.6·10⁻⁹ at α̃ = 0.5–1): Model 2 histories can mimic the evolving-dark-energy preference of DESI (Δχ²_{w₀w_a} = −10.6 here), but only for a ~10⁻⁹ fraction of draws; α̃ ≲ 0.3 and α̃ ≳ 3 are strongly suppressed.
+
+**Sensitivity checks at $\tilde{\alpha} = 1.0$ [DERIVED HERE]** (single replicate each, $N = 2500$, `nmcmc = 8`; baseline $\mu = 1.108, a_{\rm start} = 10^{-4}$ has 2 replicates $L \in [1.4\times 10^{-9}, 2.7\times 10^{-8}]$, mean $1.4\times 10^{-8}$, $B = 2.4\times 10^{-4}$):
+- ZAS Table 1 $\mu = 0.9804$ (`a_start = 1e-4`, KL rank 23, `m2sens_mu0.9804_a1.0_r0.json`): $L = 8.34\times 10^{-9}$, $B = 1.4\times 10^{-4}$, $P(\Delta\chi^2<4) = 1.9\times 10^{-9}$, $P(\Delta\chi^2<0) = 8.8\times 10^{-10}$, $c_{\rm last} = -7.45$. Squarely inside the baseline replicate range, so fixing $\mu = 1.108$ vs $\mu = 0.9804$ does not change the conclusion; the table above is not re-run (a full 2D $(\tilde{\alpha},\mu)$ marginalisation has no source-specified prior on $\mu$).
+- Earlier GP start $a_{\rm start} = 10^{-6}$ (`mu = 1.108`, KL rank 34, `m2sens_astart1e-6_a1.0_r0.json`, freezing $<0.2\%$ of $r_*$): $L = 1.75\times 10^{-9}$, $B = 3.0\times 10^{-5}$, $P(\Delta\chi^2<4) = 6.8\times 10^{-10}$, $P(\Delta\chi^2<0) = 2.1\times 10^{-10}$, $c_{\rm last} = -7.24$. Still within the baseline replicate range (at the lower end, consistent with releasing early-time modes during $r_*, r_d$).
 
 
 ## 9. Comparison with the Phase 1 claim
@@ -172,7 +191,7 @@ The Phase 1 number happens to be the right order of magnitude for the *best of a
 - **Model-specific choices** (§2): a_start, S₀ = 0, step size, crash treatment, α-convention, the box prior on (ω_bc, ω_b) and the h-prior of ΛCDM. Variation of those moves log₁₀B by a few orders (§6), never by the ~10 needed to rescue the model.
 - **Tail estimation.** Beyond F ≈ 10⁻⁹ the subset-simulation estimates carry replicate-to-replicate scatter of many orders of magnitude (§5); the quoted B is the model-favourable end (largest replicate). A [CONJECTURE]-level cross-check: the replicate-consistent tail F(Δχ²<60) ≈ (0.3–3)·10⁻¹⁰ combined with a tail exponent F ∝ c^s, s ≥ 5 (≥ 10 independent constraints) gives L ≲ F(60) Γ(s+1) 30⁻ˢ ≲ 2·10⁻¹⁵, i.e. B ≲ 3·10⁻¹¹.
 - **α ≥ 0.02** is not resolved by subset simulation: completion requires the walk to stay positive (probability 10⁻⁶–10⁻³, increasing again for α ≳ 0.05 because the crash criterion degenerates to sign(S) when Λ ≫ H²), and those completed histories are Λ-dominated at all epochs (all completed histories found by plain MC at α ≥ 0.03 have χ²_BAO(x₀) > 1.3·10⁵, refined Δχ² ≥ 10¹¹). No finite upper bound on L at α ≥ 0.02 is derived here; negligible weight is **[CONJECTURE]**, supported by the monotone fall of L from α ≈ 0.0075 to 0.015 (≳ 8 orders) and by the MC minima.
-- **Model 2** is an effective model whose definition (GP domain, a_start, μ) is only as specified in the secondary source; it is smooth, has no crashes and about 24 effective degrees of freedom, and is a much weaker-prior alternative.
+- **Model 2** is an effective model. Its core equations are now checked against 1703.06265v4 (§8a, P4-EV1b). μ is fixed at 1.108 rather than marginalised, and the GP domain and a_start are not stated in the source; single-replicate checks of both fall inside the replicate range; it is smooth, has no crashes and about 24 effective degrees of freedom, and is a much weaker-prior alternative.
 - Not run: `bash tools/run_all_verify.sh` (no existing file was changed; the new tools are outside that suite).
 
 ## 11. Reproduction
@@ -216,3 +235,12 @@ Nothing in `JOURNAL.md`, `ERRATA.md`, `HANDOVER.md`, `README.md`, reports or oth
 - **README.md / `tools/README.md`**: add a §3 "Everpresent-Λ pipeline" listing the scripts of §12 and the reproduction block of §11.
 - **L1_literature_position.md** P1 row: "DESI test apparently new" can be updated to "first seed-marginalised real-likelihood test: this note (EV1)".
 - Suggested follow-ups: (i) full-CMB (CLASS/CAMB with Λ(a) tabulated) check of the few histories with Δχ² < 10 from subset-simulation populations (Das II found > 150 in χ² for the best full-CMB Model 1 histories); (ii) longer MCMC / more replicates (or an annealed-importance-sampling cross-check) to remove the deep-tail scatter; (iii) Model 2 definition against 1703.06265 itself.
+
+## Record updates EV1b (for manager to merge)
+
+Nothing in `JOURNAL.md`, `HANDOVER.md`, or `ERRATA.md` was edited.
+
+- **JOURNAL.md** (2026-12-07, base `8e8f44c`): *P4-EV1b, Model 2 primary-source audit against Zwane–Afshordi–Sorkin (`1703.06265v4`).* Verified `1703.06265v4` via `export.arxiv.org` API and read the LaTeX/PDF source (§2.2, eqs. 2.9–2.11; §3 Table 1). Core Model 2 equations — zero-mean GP kernel on $\lambda=\ln a$ with $\langle\hat{\Omega}_{de}(\lambda_1)\hat{\Omega}_{de}(\lambda_2)\rangle = \alpha^2 e^{-\mu(\lambda_1-\lambda_2)^2/2}$ (eq. 2.9), $\tilde{\alpha}\equiv\alpha_{\rm ZAS}$ normalisation, and $\Omega_{de}=\tanh(\hat{\Omega}_{de})$ (eq. 2.10) — **MATCH** `model2.py` and are relabelled **[ESTABLISHED]** in EV1 §8. Found one **MISMATCH** in parameter status ($\mu$ is a free $\mathcal{O}(1)$ parameter in `1703.06265v4` with Table 1 best fit $\mu=0.9804$, whereas EV1 §8 fixes $\mu=1.108$ from Das `2304.03819` Fig. 9 with no prior on $\mu$ stated in the primary source) and **NOT-STATED-IN-SOURCE** items ($a_{\rm start}=10^{-4}$, GP domain $[\ln 10^{-4}, 0]$, discretisation, and parameter priors). Single-replicate sensitivity checks at $\tilde{\alpha}=1.0$ (`mu=0.9804`: $B=1.4\times 10^{-4}$; `a_start=1e-6`: $B=3.0\times 10^{-5}$) fall inside the baseline replicate range $[2.4\times 10^{-5}, 4.6\times 10^{-4}]$, so the main §8 table was not re-run. Fixed the `arXiv:1704.?` docstring typo and added `--astart` to `tools/everpresent/model2.py`. Files: `research_notes/Phase 4/EV1_everpresent_lambda.md` (§8 + this block), `tools/everpresent/model2.py`, `tools/everpresent/raw/ss/m2sens_*.json`.
+- **HANDOVER.md**: under P4-EV1 (or follow-ups), note that the Model 2 definition is now verified against `1703.06265v4` (P4-EV1b done: eqs. 2.9–2.10 **[ESTABLISHED]**; fixed $\mu=1.108$ slice and $a_{\rm start}=10^{-4}$ sensitivity checked).
+- **ERRATA.md**: no erratum needed (no Model 2 formula error or headline number change; EV1 §1's "content was not read" note can be updated by the manager if desired).
+

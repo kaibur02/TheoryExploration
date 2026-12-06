@@ -38,7 +38,7 @@ The audit (R1, `ERRATA.md`) and the literature check (L1) changed direction:
 | **P4-E1 Track E pipeline validation** | `tools/cosmo_boltzmann/`, `tools/README.md` §2 | **done.** ΛCDM reproduces DESI DR2 Table 5 to within 0.73σ. |
 | **P4-E2/E3 Closure 1/2 refit** | `research_notes/Phase 4/E2_closure_refit.md` | **partial.** Closure 1 is excluded. Closure 2's Δχ² = −6.45 is provisional because the LCDM baseline was not converged. P4-E3 is the converged multi-start rerun. |
 | **P4-T1 4D zero-mode clock no-go** | `research_notes/Phase 4/T1_zero_mode_no_go.md` | **partial.** This is a draft with five theorems; adversarial review P4-T1R is pending. ERRATA closures are on hold until the review is done. |
-| **P4-EV1 everpresent Λ vs DESI DR2 + SNe + CMB prior** | `research_notes/Phase 4/EV1_everpresent_lambda.md`, `tools/everpresent/` | **done.** It is decisively disfavoured but not a hard exclusion: the α-marginal Bayes factor is B ≈ 10⁻¹⁰, with large deep-tail estimator scatter. Closes E-6. |
+| **P4-EV1 everpresent Λ vs DESI DR2 + SNe + CMB prior** | `research_notes/Phase 4/EV1_everpresent_lambda.md`, `tools/everpresent/` | **done.** It is decisively disfavoured but not a hard exclusion: the α-marginal Bayes factor is B ≈ 10⁻¹⁰, with large deep-tail estimator scatter. Closes E-6. P4-EV1b checked Model 2's core equations against 1703.06265v4: they match (μ is a fixed slice; sensitivity checked). |
 
 Open follow-ups:
 - **EV1:** run a full-CMB check of the best everpresent histories, and remove the deep-tail scatter (more replicates or annealed importance sampling).
