@@ -1,0 +1,60 @@
+{
+  "reproduction": {
+    "binomial_thinning_exact": true,
+    "BD_norm": 15.390597961942367,
+    "master_prefactor": 438.34090965301095,
+    "S1_ab1": 285.95105929116687,
+    "S1_cell_ab1": 278.3689188635561,
+    "f_cell_GeV": 3.3661016619360452e+16,
+    "ldef_over_rhoL_scale": 1.8827925275534296,
+    "ldef_mm": 0.16582923502789446,
+    "table": [
+      {
+        "alpha_bar": 0.0001,
+        "S1": 276.7407189191907,
+        "f_GeV": 3.385906071493472e+16,
+        "a0_lP": 6.114430712440192
+      },
+      {
+        "alpha_bar": 0.01,
+        "S1": 281.3458891051788,
+        "f_GeV": 3.330484349347148e+16,
+        "a0_lP": 6.1650951327661465
+      },
+      {
+        "alpha_bar": 1.0,
+        "S1": 285.95105929116687,
+        "f_GeV": 3.276847733107527e+16,
+        "a0_lP": 6.215346575604757
+      },
+      {
+        "alpha_bar": 100.0,
+        "S1": 290.556229477155,
+        "f_GeV": 3.2249113436806536e+16,
+        "a0_lP": 6.265194978107764
+      },
+      {
+        "alpha_bar": 10000.0,
+        "S1": 295.1613996631431,
+        "f_GeV": 3.1745955991784184e+16,
+        "a0_lP": 6.3146498851901285
+      }
+    ]
+  },
+  "audit_flaw_5_GB_self_weight": {
+    "branch_A_K3_enhancement_ab1": 1.0778530848874654e+60,
+    "branch_A_K3_vs_wormhole_ab1": 3.0907578745987757e+65,
+    "branch_A_S2S2_vs_wormhole_ab1": 82226315585.59491,
+    "branch_B_runaway_ab_crit": 22.755262284276426
+  },
+  "audit_flaw_6_variance_and_lab": {
+    "poisson_fluct_L_ell": 1.0000599545245879e-60,
+    "poisson_fluct_VolS4": 1.9493588689617928e-61,
+    "theorem_A2_width": 3.023943918746011e-123,
+    "ratio_poisson_to_ThmA2_ell": 3.307137901351356e+62,
+    "ratio_poisson_to_ThmA2_S4": 6.446412107305765e+61,
+    "rho_Lambda_SI": 5.845489970457522e-27,
+    "accel_ratio_Lambda_to_W": 3.028751280029804e-31,
+    "orders_below_eotwash": 26.51873638931015
+  }
+}
