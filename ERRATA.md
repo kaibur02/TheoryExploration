@@ -10,13 +10,15 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Audit: [A1 row 1](audit/A1_phase1_phase2.md#L13). The script prints the canonical normalization in SI. In HT, the multiplier momentum is proportional to Λ and variation of its conjugate form implies $d\Lambda=0$. Commutation with one constraint establishes conservation under that constraint. Centrality requires commutation with the entire specified observable algebra, and the extended clock algebra explicitly includes a conjugate with nonzero bracket. The conditioning and physical-algebra step is absent. [Henneaux–Teitelboim](https://doi.org/10.1016/0370-2693(89)91251-3)
 - Correction: [ESTABLISHED] for HT conservation and conjugacy. [CONJECTURE] for the proposed physical center and clock identification.
 - Status: **needs-new-work**. Date: 2026-12-07.
+- Status note (P4-T1F, 2026-12-07): **needs-new-work**. **[ESTABLISHED]** HT conservation and the closed-slice background singlet survive. **[DERIVED HERE]** Explicit multiplier cancellation in the classical Taub charge at fixed background and a gauge-dependent fixed-slice clock example. **[CONJECTURE]** Physical centrality of $\Lambda$ and the reduced status of its global conjugate await a reduced symplectic calculation.
 
 ### E-2 — The coefficient match and a lower bound on Λ produce CLPW Type Ⅱ₁
 
 - Original location: P1 123–134, 142–145, P2 12, 25.
 - Audit: [A1 row 4](audit/A1_phase1_phase2.md#L16). CLPW construct a fixed-background algebra and project onto a positive observer-energy spectral corner. The equality in row 3 supplies one scalar relation. The scripts supply no map of the gauge-invariant observables, modular flow, or trace. [CLPW, arXiv:2206.10780, Eqs. 2, 23–25 and 56–58](https://arxiv.org/html/2206.10780)
 - Correction: [CONJECTURE] for the UOC realization. Cite the CLPW result with its hypotheses.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-T1F **[DERIVED HERE]**. In the stipulated pure-global HT spectator model the order-$\kappa^2$ global boost has no explicit additive HT clock term, and with the stipulated trivial HT boost action the CLPW boost fixed point contains only the spectator algebra. The coefficient match and lower bound therefore fail to produce a dressed patch matter algebra in this model. Subregion or coupled constructions and larger observable algebras remain open.
+- Status: **done (scoped negative)**. Date: 2026-12-07.
 
 ### E-3 — Linear thermal width $\sigma_\Lambda/\Lambda_0=1/S_0$ and causal-set comparison
 
@@ -67,7 +69,8 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Audit: [A3 row 2](audit/A3_citations_data.md#L17). HT and CLPW establish the two ingredients in row 1. The first law matches an entropy variation. CLPW additionally require the operator constraint, the dressing and the positive-energy representation. The variation alone does not establish those ingredients for the HT zero mode.
 - Correction: Cite the ingredients separately. Call the physical identification a project postulate unless its representation and dynamical action are established independently.
 - Resolution: P4-M1: Track A §5 now separates the ingredients and labels the 4D clock a proposed extension. The physical identification still needs an independent representation and dynamical action (Phase 1 note text is outside the P4-M1 scope and already carries the postulate label).
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-T1F **[ESTABLISHED]** for the single-patch extended first-law coefficient and **[DERIVED HERE]** for its cancellation between the two signed terms of the pure-global boost. The entropy variation alone does not identify a CLPW clock in four dimensions. A new local variational principle and quantum representation would be a separate construction. This closure uses the global cancellation.
+- Status: **done (scoped negative)**. Date: 2026-12-07.
 
 ### E-10 — The inverted-ordering neutrino mass floor is 0.059 eV.
 
@@ -153,7 +156,8 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Original location: P2 41, A note 93–96, A script 92–109.
 - Audit: [A1 row 12](audit/A1_phase1_phase2.md#L24). The script differentiates a test function to verify a formal commutator on compactly supported functions. A self-adjoint clock obeying the full Weyl translation law would translate the spectrum of $X$ or $Q$ by every real amount. Both proposed momenta are bounded above. The differential identity supplies no self-adjoint generator of the asserted translations.
 - Correction: State the formal commutator and common test domain. A Weyl representation or a different quantum clock requires a separate construction.
-- Status: **needs-new-work**. Date: 2026-12-07.
+- Resolution: P4-T1F **[DERIVED HERE]** for the HT Jacobian transformation, preserving the formal commutators on the common compactly supported smooth test domain. **[ESTABLISHED]** Weyl translation requires real-line spectrum, and the transformed minimal operator $i\,d/dy$ on each left half-line has deficiency indices $(1,0)$ and no self-adjoint extension. Finite-interval extensions have indices $(1,1)$ and wrap instead of implementing the Weyl law. The auxiliary finite-band CLPW corner is compatible with these results.
+- Status: **done**. Date: 2026-12-07.
 
 ### E-22 — A.2–A.3 unique gravitational trace, actual direct integral and forced IR floor
 
@@ -409,6 +413,7 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Audit: [A2 row G4](audit/A2_phase3.md#L40). The rates follow by substituting the four-form zero-mode equations. Across both pairs in Killing time, `i_vω` is proportional to `β⁻¹ dX`. Since `∂K β⁻¹=β⁻¹/(2K)≠0` at fixed X, this one-form is not closed. The stated vector cannot have a single Killing-time Hamiltonian for the full written two-form. The rescaled sectorwise modular-time field removes this obstruction. It does not fix the QFT constraint or identify a single matter algebra over the family of geometries. The test supplies those ingredients as assumptions.
 - Correction: Explain the sector-dependent lapse. Derive the full constraints and boundary symplectic structure before quantizing.
 - Status: **needs-new-work**. Date: 2026-12-07.
+- Status note (P4-T1F, 2026-12-07): **needs-new-work**. **[DERIVED HERE]** On the assumed two-pair chart with independent $X,K$ and frozen $\eta$, the unit Killing lapse is non-Hamiltonian and the admissible lapses are $N=\beta f(X)$, extending the classification of the non-closure recorded by Track G and E-55. The full quantum modular constraint, boundary symplectic structure and common matter algebra remain open.
 
 ### E-56 — Type II∞ and a universal weak-gravity floor follow from the two-form theory
 

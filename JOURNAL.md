@@ -73,3 +73,22 @@ Three phases in one day of agent time means much of this has not been independen
   - B1: the first real-data and perturbation test of Hallam–Magueijo bimodular gravity (`2511.13562`). It is a unimodular model with a frame-dependent phantom crossing, the feature DESI DR2 hints at.
 - Others ranked: quantised 4-form fluxes in sequestering; everpresent-Λ full-CMB and AIS hardening; unimodular quantum cosmology; δQ=0 diffusion with free Σm_ν.
 - Manager decision: run B1 in stages. First a background fit with the validated EV1 likelihood; then linear stability by a different model, only if the fit is competitive; then CLASS. T2 waits for the T1R verdict.
+
+## 2026-12-07 — P4-E3, matched and converged Closure 2 comparison
+
+- Base `87f9fdb`. Matched the matter treatment at linear order, verified the original E1 Halofit reference directly, and reoptimized all ΛCDM controls before varying γ.
+- [DERIVED HERE] Halofit ΛCDM reached χ² = 1004.077. Refitting with linear matter increased total χ² by 2.448 and PR4 lensing χ² by 0.615. At the E1 cosmology before refitting, the increases were 2.533 and 0.969. The new matched linear ΛCDM baselines improve on E2 by 0.0013 without SNe and 0.0053 with SNe.
+- [DERIVED HERE] All 12 grid points per dataset and both free fits passed the 0.1 best-two criterion. Δχ² is −6.506 (CMB+PR4+DESI, γ = 0.0009991) and −4.628 (+DES-Dovekie, γ = 0.0007692), close to E2. Both profiles have closed 68% and 95% intervals. ΔAIC is −4.51 and −2.63 and nominal ΔBIC is −0.01 and +3.19 with N = 663 and 2483. The 4 GiB runs completed in about 57 minutes without reducing the grid.
+- Checked the sign and factor of three against both Li et al. papers, and recorded the per-probe differences, comparisons and replay commands in `research_notes/Phase 4/E2_closure_refit.md`. Saved the checkpoint and reproducibility sources in `tools/cosmo_boltzmann/trackE_converged_2026-12-07.json` and updated `HANDOVER.md` and this journal.
+- Manager review: the test is valid; both models use the same linear-matter treatment, and every fit passed the best-two agreement check. My E2 caveat was only half right. E2's ΛCDM baseline was already converged for linear matter (1006.525 vs 1006.527). The 2.45 gap to P4-E1 came from Halofit vs linear matter, not from the optimizer. The E2 Δχ² stands. This is a reproduction of published IΛCDM (Q ∝ Hρ_c), below 3σ, with ΔBIC ≈ 0 to +3. Open: nonlinear corrections for the interacting model.
+
+## 2026-12-07 — P4-T1R, referee review of the T1 no-go theorems (Codex)
+- Base `87f9fdb`. Verdicts: T1 and T2 NEEDS-FIX, T3 SOUND-BUT-KNOWN (established operator theory), T4 WRONG as stated (its singular primitive omits an inner-boundary flux that cancels the claimed monopole term), T5 SOUND for the stated frozen-coordinate flow. **[DERIVED HERE]** The explicit second-order Λ terms cancel from the closed-slice Taub charges. All six load-bearing citations were checked. File: `audit/T1R_review.md`.
+
+## 2026-12-07 — P4-T1F, T1 referee fixes applied (Codex)
+- Base `1d35d20`. Separated the global Taub and spectator claims and narrowed their scope. Corrected the orbit and Weyl arguments and credited T3 to the literature. Replaced T4's singular primitive with a smooth representative: **[DERIVED HERE]** the linear pairing selects the monopole for the prescribed extension, and the old pairing cancels against its inner flux. Stated T5's assumptions. Physical HT centrality and tensor splitting are now [CONJECTURE].
+- ERRATA merged: E-21 closed; E-2 and E-9 closed as scoped negatives (pure-global spectator model only); E-1 and E-55 stay open with status notes. `T1_verify.py` passes all seven sections.
+
+## 2026-12-07 — P4-B1a, bimodular gravity background test (Gemini)
+- Base `87f9fdb`. Verified Hallam–Magueijo `2511.13562v2` and derived the matter-frame FLRW equations for the BUG and BHT variants. **[DERIVED HERE]** Reproduced the paper's Fig. 1 crossing (a* = 0.58481 vs 0.585 printed) and the EV1 ΛCDM/w₀w_a references.
+- Variants with non-standard early-time physics were fitted without the compressed CMB prior. **[DERIVED HERE]** No variant beats ΛCDM by both AIC and BIC (best: BUG-E ΔAIC = −0.09, ΔBIC = +10.9, ln B = −1.4). The apparently better unrestricted fits are pathological (ν² → 0 or ρ_DE → 0 near today). Verdict: NO-GO for Stage 2. Files: `research_notes/Phase 4/B1_*`, `tools/bimodular/`.
