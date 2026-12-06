@@ -1,0 +1,26 @@
+# HANDOVER: read this first if you are continuing the work
+
+## Standing objective (from the project owner)
+Find answers about the origin of time, space and the universe that can be **proved or heavily supported**. Use other researchers' findings and theories to look for patterns and connections between them, and work toward a solution. Save progress often so another worker can continue at any point.
+
+## Where things stand
+- Phase 1 (done, merged to main): survey, arXiv fact-check, and the first bridge test.
+  Report: `reports/Bridging theories of cosmic origin.md`
+  Notes: `research_notes/Bridging theories of cosmic origin/` (`fact_check_arxiv.md` overrides the survey notes)
+- Phase 1 result: the unimodular 4-volume clock (whose conjugate is Λ) works as the Chandrasekaran–Longo–Penington–Witten (CLPW) de Sitter observer clock at LINEAR order: δ(A/4G) = −β⟨H_U⟩. The observer algebra is type II₁ ⇔ Λ is bounded below. Everpresent Λ fails DESI DR2 + CMB. The surviving candidate is "Λ is a conserved quantum number conjugate to the observer clock" (expansion exactly ΛCDM; refuted if evolving dark energy reaches 5σ).
+
+## Phase 2 (in progress): turn the candidate into proved or heavily supported results
+Working branch: `claude/phase2-proofs`. It is fast-forwarded into `main` at each milestone.
+Notes folder: `research_notes/Unimodular observer clock proofs/`
+
+| Track | File | Goal | State |
+|---|---|---|---|
+| A. Rigorous proof | `A_theorem_proof.md` | State and prove the clock identification beyond linear order in 4D. Handle the sum over Λ sectors and the ∫dΛ e^{3π/GΛ} divergence at Λ→0 | running |
+| B. Cosmology (FRW) | `B_frw_inflation.md` | Extend to expanding / inflationary spacetimes (Chen–Penington inflaton clock, Speranza's cosmological observer). Look for derived bounds (e-folds, TCC, lower bound on Λ) | running |
+| C. Pattern: Λ ↔ volume | `C_lambda_volume_pattern.md` | Λ is paired with a volume in unimodular gravity (4-volume), black-hole chemistry (P = −Λ/8πG, thermodynamic volume), sequestering (4-volume average) and Jacobson. Is it one structure? | running |
+| D. Data / falsifiers | `D_data_falsifiers.md` | Check the "Λ can only decrease" prediction against unimodular dissipation and DESI-fitted models; build a forecast for DESI DR3 / Euclid | running |
+
+## How to continue if this stops mid-phase
+1. `git log` and this file's table show what finished. Any track file present but marked incomplete has a "Status / next step" line at its top.
+2. Re-run unfinished tracks, then write `reports/Unimodular observer clock proofs.md`, which synthesises A–D with the phase 1 report.
+3. Commit and push after every completed file.
