@@ -1,0 +1,29 @@
+=== TRACK E: FULL CMB PERTURBATION LIKELIHOOD FOR UNIMODULAR DIFFUSION ===
+
+--- 1. Symbolic proofs for exact curl-free Closures 1 & 2 ---
+Closure 1 exact barotropic equivalence: w_eff = gamma_d, c_s,eff^2 = gamma_d  [EXACT]
+Closure 2 exact contracted Bianchi identity: d(a^3 rho_c delta_c)/dtau + (1/2) a^3 rho_c h' = 0  [EXACT]
+Closure 2 exact matter-era growth exponents: p_+ = 3*gamma_d + 1, p_- = 3*gamma_d/2 - 3/2
+Closure 2 matter-era Newtonian potential exponent: Phi ~ a^(0) = CONST  [EXACT]
+Closure 2 exact radiation-era adiabatic IC: delta_c / (3/4 delta_g) = -2/(3*gamma_d - 2)  [EXACT]
+
+--- 2. Phase 2 Track D baryon-scaling erratum & consistent CDM-only background refit ---
+Total-matter diffusion at Track D gd=+0.00090 shifts omega_b(z_BBN)/omega_b(z_*):
+  z_BBN = 4e8 (D/H freezeout): +3.52%  |  z_BBN = 1e9: +3.78% (violates baryon conservation!)
+Consistent CDM-only background refit (Track D compressed pipeline):
+  LCDM: chi2=17.08, h=0.6854
+  CDM-only diffusion: gd^CDM = +0.00107 +- 0.00044, h=0.6930, chi2=11.34 (dchi2=-5.74)
+
+--- 3. Live Modified-CLASS / CAMB validation & full-perturbation likelihood verification ---
+Solver cross-check (modified CLASS gd=0 vs CAMB 2.0.5): max rel diff TT (l=30..2000) = 0.0015 (<0.2%!)
+Closure 2 modified-CLASS matter-era growth test: p(+0.01)-p(0) = +0.029981 (exact +0.030000, err=1.91e-05), p(-0.01)-p(0) = -0.029973 (err=2.75e-05)
+Live re-verification of Closure 2 CMB+Lensing+DESI best-fit: chi2_pl=588.51, chi2_lens=8.93 [EXACT MATCH TO SAVED FIT!]
+
+=== CONSERVATIVE FULL-PERTURBATION SUMMARY ===
+  Closure2_CMB_Lensing: {'N_data': 625, 'chi2_LCDM': 595.8456052797213, 'chi2_best': 595.5311083577511, 'dchi2': -0.3144969219702034, 'dAIC': 1.6855030780297966, 'dBIC': 6.123254727766198, 'gamma_d_mean': -0.000380992933380474, 'sigma_gamma_d': 0.0006785277333968748}
+  Closure2_CMB_Lensing_DESI_DR2: {'N_data': 638, 'chi2_LCDM': 614.9171778023642, 'chi2_best': 608.3114575992505, 'dchi2': -6.605720203113719, 'dAIC': -4.605720203113719, 'dBIC': -0.14738191976892967, 'gamma_d_mean': 0.0007672887261717202, 'sigma_gamma_d': 0.00028502533693711927, 'H0_LCDM': 68.1013772093426, 'H0_C2': 68.90475417858167, 'sigma8_LCDM': 0.8041522920570543, 'sigma8_C2': 0.82329331820723}
+  Closure2_CMB_Lensing_DESI_DR2_DES_Dovekie: {'N_data': 2458, 'chi2_LCDM': 2249.0725636598686, 'chi2_best': 2245.1171845103468, 'dchi2': -3.955379149521832, 'dAIC': -1.955379149521832, 'dBIC': 3.851724140604148, 'gamma_d_mean': 0.0005564995331219778, 'sigma_gamma_d': 0.00027667973280779193, 'H0_LCDM': 68.03857414438488, 'H0_C2': 68.65636653412658, 'sigma8_LCDM': 0.8056776066377984, 'sigma8_C2': 0.8170870351647286}
+  Closure1_CMB_Lensing: {'gd_95_1sided': 4.6000467997063567e-07, 'gd_95_dchi2_3p84': 6.51795713526633e-07, 'dchi2_at_TrackD_0p00107': 1693.1145973878126}
+  Closure1_CMB_Lensing_DESI_DR2_DES_Dovekie: {'gd_95_1sided': 3.5939626609427494e-07, 'gd_95_dchi2_3p84': 4.612681373334692e-07, 'dchi2_at_TrackD_0p00107': 1691.3813881462893}
+
+ALL TRACK E CHECKS PASSED.
