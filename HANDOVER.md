@@ -13,6 +13,7 @@ Find answers about the origin of time, space and the universe that can be **prov
 - **Phase 3 (done, merged to `main`):** Full CMB+lensing+BAO+SNe perturbation likelihoods, shockwave scrambling & heavy-clock algebra, bi-unimodular local sequestering crossed product, and causal-set Gauss–Bonnet audit.
   - Report: `reports/Phase 3 extensions.md`
   - Notes & code: `research_notes/Phase 3 extensions/` (`E_cmb_perturbation_likelihood.md`–`H_causal_set_gb_audit.md`, `track{E,F,G,H}_verify.py`).
+  - Tools & solver patches: `tools/README.md` (`tools/cosmo_boltzmann/class_unimodular_diffusion.patch`, `setup_cosmo_tools.sh`, `run_trackE_clean.py`, `trackE_clean_fits.json`, and `CLASS`/`CAMB`/PR4 validation harnesses).
 
 | Track | File | Goal | State |
 |---|---|---|---|
@@ -34,5 +35,5 @@ Create a new branch (e.g. `phase4-extensions`) from `main`, create `research_not
 - Label every claim: **[ESTABLISHED]** (verified primary arXiv source), **[DERIVED HERE]** (proved & script-checked), or **[CONJECTURE]**.
 - Never cite an arXiv ID without verifying it via `export.arxiv.org` API or HTML.
 - Keep a reproducible verification script (`*_verify.py`) plus its saved printed output and JSON results alongside every derivation note.
-- Keep external cosmological tools/data (`class_public`, `planck-lite-py`, `planck_PR4_lensing`, `DES-SN5YR`, etc.) outside the git repo (e.g., `/tmp/cosmo_tools/`), never committed into `TheoryExploration`.
+- Keep third-party upstream repositories, compiled binaries, and virtualenvs (`class_public`, `planck-lite-py`, `planck_PR4_lensing`, `DES-SN5YR`, `venv`) outside the git repo (e.g. `/tmp/cosmo_tools/`), **but commit all project-authored patches, simulation/optimizer scripts, bootstrap scripts, and a catalog in `tools/`** so the evolution of our computational tooling is preserved in git history and immediately reproducible by future workers (`bash tools/cosmo_boltzmann/setup_cosmo_tools.sh`).
 - Update this `HANDOVER.md`, commit cleanly, fast-forward `main`, and push after every completed track.

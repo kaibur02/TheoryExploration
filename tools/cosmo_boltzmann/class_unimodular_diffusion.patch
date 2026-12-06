@@ -1,0 +1,163 @@
+diff --git i/include/background.h w/include/background.h
+index ab1b19c..ad74e21 100644
+--- i/include/background.h
++++ w/include/background.h
+@@ -69,6 +69,8 @@ struct background
+   double Omega0_ur; /**< \f$ \Omega_{0 \nu r} \f$: ultra-relativistic neutrinos */
+ 
+   double Omega0_cdm;      /**< \f$ \Omega_{0 cdm} \f$: cold dark matter */
++  double gamma_udiff;     /**< Unimodular CDM->Lambda diffusion coupling Q = 3*gamma_udiff*H*rho_cdm */
++  int udiff_closure;      /**< 1 = covariant local scalar (w=cs2=gamma_d, Newtonian); 2 = sync-homogeneous (delta_rho_L=0, sync) */
+ 
+   double Omega0_idm; /**< \f$ \Omega_{0 idm} \f$: interacting dark matter with photons, baryons, and idr */
+ 
+diff --git i/python/classy/cclassy_auto.pxd w/python/classy/cclassy_auto.pxd
+index b476324..12a2737 100644
+--- i/python/classy/cclassy_auto.pxd
++++ w/python/classy/cclassy_auto.pxd
+@@ -336,6 +336,8 @@ cdef extern from 'class.h':
+         double Omega0_b
+         double Omega0_ur
+         double Omega0_cdm
++        double gamma_udiff
++        int udiff_closure
+         double Omega0_idm
+         double Omega0_idr
+         double T_idr
+diff --git i/python/classy/classy_auto.pyx w/python/classy/classy_auto.pyx
+index dc1602e..0723ef1 100644
+--- i/python/classy/classy_auto.pyx
++++ w/python/classy/classy_auto.pyx
+@@ -660,6 +660,12 @@ cdef class Ba:
+     def Omega0_cdm(self):
+         return self._internal_struct.Omega0_cdm
+     @property
++    def gamma_udiff(self):
++        return self._internal_struct.gamma_udiff
++    @property
++    def udiff_closure(self):
++        return self._internal_struct.udiff_closure
++    @property
+     def Omega0_idm(self):
+         return self._internal_struct.Omega0_idm
+     @property
+diff --git i/source/background.c w/source/background.c
+index d4e99d1..25430e2 100644
+--- i/source/background.c
++++ w/source/background.c
+@@ -455,7 +455,7 @@ int background_functions(
+ 
+   /* cdm */
+   if (pba->has_cdm == _TRUE_) {
+-    pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) / pow(a,3);
++    pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) * pow(a, -3. * (1. + pba->gamma_udiff));
+     rho_tot += pvecback[pba->index_bg_rho_cdm];
+     p_tot += 0.;
+     rho_m += pvecback[pba->index_bg_rho_cdm];
+@@ -551,6 +551,11 @@ int background_functions(
+   /* Lambda */
+   if (pba->has_lambda == _TRUE_) {
+     pvecback[pba->index_bg_rho_lambda] = pba->Omega0_lambda * pow(pba->H0,2);
++    if ((pba->gamma_udiff != 0.) && (pba->has_cdm == _TRUE_)) {
++      pvecback[pba->index_bg_rho_lambda] += (pba->gamma_udiff / (1. + pba->gamma_udiff))
++        * pba->Omega0_cdm * pow(pba->H0,2) * (1. - pow(a, -3. * (1. + pba->gamma_udiff)));
++      dp_dloga += -3. * pba->gamma_udiff * pvecback[pba->index_bg_rho_cdm];
++    }
+     rho_tot += pvecback[pba->index_bg_rho_lambda];
+     p_tot -= pvecback[pba->index_bg_rho_lambda];
+   }
+diff --git i/source/input.c w/source/input.c
+index 5a44148..51b8483 100644
+--- i/source/input.c
++++ w/source/input.c
+@@ -2624,6 +2624,10 @@ int input_read_parameters_species(struct file_content * pfc,
+   }
+   class_test(pba->Omega0_cdm<0,errmsg, "You cannot set the cold dark matter density to negative values.");
+ 
++  /** 4.u) Unimodular diffusion coupling gamma_udiff and closure selector (1 or 2) */
++  class_read_double("gamma_udiff", pba->gamma_udiff);
++  class_read_int("udiff_closure", pba->udiff_closure);
++
+   /** 4) (Second part) Omega_0_m (total non-relativistic) */
+   class_call(parser_read_double(pfc,"Omega_m",&param1,&flag1,errmsg),
+              errmsg,
+@@ -6128,6 +6132,8 @@ int input_default_params(struct background *pba,
+ 
+   /** 4) CDM density */
+   pba->Omega0_cdm = 0.1201075/pow(pba->h,2);
++  pba->gamma_udiff = 0.;
++  pba->udiff_closure = 2;
+ 
+   /** 5) ncdm sector */
+   /** 5.a) Number of distinct species */
+diff --git i/source/perturbations.c w/source/perturbations.c
+index 53a0d43..0079c7c 100644
+--- i/source/perturbations.c
++++ w/source/perturbations.c
+@@ -6255,7 +6255,10 @@ int perturbations_initial_conditions(struct precision * ppr,
+       ppw->pv->y[ppw->pv->index_pt_theta_b] = ppw->pv->y[ppw->pv->index_pt_theta_g]; /* baryon velocity */
+ 
+       if (pba->has_cdm == _TRUE_) {
+-        ppw->pv->y[ppw->pv->index_pt_delta_cdm] = 3./4.*ppw->pv->y[ppw->pv->index_pt_delta_g]; /* cdm density */
++        if (pba->udiff_closure == 1)
++          ppw->pv->y[ppw->pv->index_pt_delta_cdm] = (3./4.)*(1. + pba->gamma_udiff)*ppw->pv->y[ppw->pv->index_pt_delta_g];
++        else
++          ppw->pv->y[ppw->pv->index_pt_delta_cdm] = (3./4.)/(1. - 1.5*pba->gamma_udiff)*ppw->pv->y[ppw->pv->index_pt_delta_g]; /* cdm density */
+         /* cdm velocity vanishes in the synchronous gauge */
+       }
+ 
+@@ -6550,7 +6553,10 @@ int perturbations_initial_conditions(struct precision * ppr,
+       ppw->pv->y[ppw->pv->index_pt_theta_b] += k*k*alpha;
+ 
+       if (pba->has_cdm == _TRUE_) {
+-        ppw->pv->y[ppw->pv->index_pt_delta_cdm] -= 3.*a_prime_over_a*alpha;
++        if (pba->udiff_closure == 1)
++          ppw->pv->y[ppw->pv->index_pt_delta_cdm] -= 3.*(1. + pba->gamma_udiff)*a_prime_over_a*alpha;
++        else
++          ppw->pv->y[ppw->pv->index_pt_delta_cdm] -= 3.*a_prime_over_a*alpha;
+         ppw->pv->y[ppw->pv->index_pt_theta_cdm] = k*k*alpha;
+       }
+ 
+@@ -7988,7 +7994,12 @@ int perturbations_total_stress_energy(
+ 
+     /* cdm contribution */
+     if (pba->has_cdm == _TRUE_) {
+-      ppw->delta_rho += ppw->pvecback[pba->index_bg_rho_cdm]*y[ppw->pv->index_pt_delta_cdm]; // contribution to total perturbed stress-energy
++      if ((pba->udiff_closure == 1) && (pba->gamma_udiff != 0.)) {
++        ppw->delta_rho += (ppw->pvecback[pba->index_bg_rho_cdm]/(1. + pba->gamma_udiff))*y[ppw->pv->index_pt_delta_cdm];
++        ppw->delta_p   += (pba->gamma_udiff*ppw->pvecback[pba->index_bg_rho_cdm]/(1. + pba->gamma_udiff))*y[ppw->pv->index_pt_delta_cdm];
++      } else {
++        ppw->delta_rho += ppw->pvecback[pba->index_bg_rho_cdm]*y[ppw->pv->index_pt_delta_cdm]; // contribution to total perturbed stress-energy
++      }
+       if (ppt->gauge == newtonian)
+         ppw->rho_plus_p_theta = ppw->rho_plus_p_theta + ppw->pvecback[pba->index_bg_rho_cdm]*y[ppw->pv->index_pt_theta_cdm]; // contribution to total perturbed stress-energy
+ 
+@@ -11016,15 +11027,24 @@ int perturbations_derivs(double tau,
+       /** - ----> newtonian gauge: cdm density and velocity */
+ 
+       if (ppt->gauge == newtonian) {
+-        dy[pv->index_pt_delta_cdm] = -(y[pv->index_pt_theta_cdm]+metric_continuity); /* cdm density */
+-
+-        dy[pv->index_pt_theta_cdm] = - a_prime_over_a*y[pv->index_pt_theta_cdm] + metric_euler; /* cdm velocity */
++        if ((pba->udiff_closure == 1) && (pba->gamma_udiff != 0.)) {
++          dy[pv->index_pt_delta_cdm] = -(1. + pba->gamma_udiff)*(y[pv->index_pt_theta_cdm]+metric_continuity);
++          dy[pv->index_pt_theta_cdm] = -(1. - 3.*pba->gamma_udiff)*a_prime_over_a*y[pv->index_pt_theta_cdm]
++                                       + (pba->gamma_udiff/(1. + pba->gamma_udiff))*k2*y[pv->index_pt_delta_cdm]
++                                       + metric_euler;
++        } else {
++          dy[pv->index_pt_delta_cdm] = -(y[pv->index_pt_theta_cdm]+metric_continuity); /* cdm density */
++          dy[pv->index_pt_theta_cdm] = - a_prime_over_a*y[pv->index_pt_theta_cdm] + metric_euler; /* cdm velocity */
++        }
+       }
+ 
+       /** - ----> synchronous gauge: cdm density only (velocity set to zero by definition of the gauge) */
+ 
+       if (ppt->gauge == synchronous) {
+-        dy[pv->index_pt_delta_cdm] = -metric_continuity; /* cdm density */
++        if ((pba->udiff_closure == 2) && (pba->gamma_udiff != 0.))
++          dy[pv->index_pt_delta_cdm] = -metric_continuity + 3. * pba->gamma_udiff * a_prime_over_a * y[pv->index_pt_delta_cdm];
++        else
++          dy[pv->index_pt_delta_cdm] = -metric_continuity; /* cdm density */
+       }
+     }
+ 

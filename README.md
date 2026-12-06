@@ -10,7 +10,7 @@ Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to co
 |---|---|---|---|
 | **Phase 1: Bridging theories of cosmic origin** | [`reports/Bridging theories of cosmic origin.md`](reports/Bridging%20theories%20of%20cosmic%20origin.md) | `research_notes/Bridging theories of cosmic origin/` (`bridge_calc.py`, `fact_check_arxiv.md`, 6 survey notes) | **done** |
 | **Phase 2: Unimodular observer clock proofs** | [`reports/Unimodular observer clock proofs.md`](reports/Unimodular%20observer%20clock%20proofs.md) | `research_notes/Unimodular observer clock proofs/` (`A_theorem_proof.md`–`D_data_falsifiers.md`, `track{A,B,C,D}_verify.py`) | **done** |
-| **Phase 3: Perturbation likelihoods, scrambling, bi-unimodular algebra & GB audit** | [`reports/Phase 3 extensions.md`](reports/Phase%203%20extensions.md) | `research_notes/Phase 3 extensions/` (`E_cmb_perturbation_likelihood.md`–`H_causal_set_gb_audit.md`, `track{E,F,G,H}_verify.py`) | **done** |
+| **Phase 3: Perturbation likelihoods, scrambling, bi-unimodular algebra & GB audit** | [`reports/Phase 3 extensions.md`](reports/Phase%203%20extensions.md) | `research_notes/Phase 3 extensions/` (`E_cmb_perturbation_likelihood.md`–`H_causal_set_gb_audit.md`, `track{E,F,G,H}_verify.py`) + [`tools/`](tools/README.md) | **done** |
 | **Phase 4: $f\sigma_8$/$S_8$ growth tests, dual IR/weak-gravity bounds & 4D multi-wave scrambling** | Planned | See [`HANDOVER.md`](HANDOVER.md) Tracks I–L | **ready to start** |
 
 ## Summary of Results
@@ -43,4 +43,4 @@ Surveying quantum gravity, early-universe cosmology, emergent spacetime, the pro
     uv run --with numpy --with scipy --with sympy python3 "research_notes/Phase 3 extensions/track${t}_verify.py"
   done
   ```
-  *(For Track E's live modified-`CLASS` + `CAMB` + Planck/PR4/DESI/Dovekie check, run `trackE_verify.py` with the external Boltzmann venv described in its header.)*
+  *(For Track E's live modified-`CLASS` + `CAMB` + Planck/PR4/DESI/Dovekie check, rebuild the patched Boltzmann environment via `bash tools/cosmo_boltzmann/setup_cosmo_tools.sh` — see [`tools/README.md`](tools/README.md) for the full tool catalog and exact pinned upstream commits.)*
