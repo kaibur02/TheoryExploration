@@ -1,14 +1,14 @@
 # Λ's four-volume clock bridges entropy, not origins
 
-The best current account of where time, space and the universe came from is still a patchwork. Hot-Big-Bang ΛCDM, fed by inflation-like initial perturbations, fits the data. Several quantum-gravity programs each tame one piece of the deep physics: the singularity, spacetime discreteness, or black-hole and horizon entropy. Relational and operator-algebra ideas explain how time can emerge in a universe with no external clock. No single framework covers all of it. The missing pieces are specific. They include: the past-incompleteness and initial conditions of inflation; the absence of any undisputed quantum description of a universe with positive cosmological constant Λ; Λ itself, which is about 10⁻¹²² in Planck units and unexplained; the low-entropy beginning that fixes time's arrow; and the lack of a computed link from any quantum-gravity program to the measured tilt n_s and to DESI's roughly 3σ hint that dark energy evolves. The best-developed *unbuilt* link runs through one variable. In unimodular gravity, Λ is the momentum conjugate to elapsed 4-volume. In the 2022 de Sitter algebra of Chandrasekaran–Longo–Penington–Witten (CLPW), an observer's clock is what makes horizon entropy well defined. We found no paper that identifies these two clocks in four dimensions. This project derived the identification and then tested it. **At linear order the unimodular 4-volume clock works exactly as a CLPW observer clock**: δ(A/4G) = −β⟨H_U⟩, and the algebra is type II₁ precisely when Λ is bounded below. The tempting extension fails, though. The bridge does not produce Sorkin's "everpresent" fluctuating Λ: the maximum-entropy state spreads Λ by only 1/S_dS ≈ 3×10⁻¹²³. The standard everpresent-Λ model is excluded by DESI DR2 BAO and the CMB at the background level. The famous "√(4-volume) ≈ horizon entropy" coincidence is four-dimensional dimensional analysis. What survives is a modest, falsifiable candidate. Λ is a conserved quantum number whose conjugate is the observer's clock, the background expansion is exactly ΛCDM, and the candidate dies if evolving dark energy reaches 5σ.
+The best current account of where time, space and the universe came from is still a patchwork. Hot-Big-Bang ΛCDM, fed by inflation-like initial perturbations, fits the data. Several quantum-gravity programs each tame one piece of the deep physics: the singularity, spacetime discreteness, or black-hole and horizon entropy. Relational and operator-algebra ideas explain how time can emerge in a universe with no external clock. No single framework covers all of it. The missing pieces are specific. They include: the past-incompleteness and initial conditions of inflation; the absence of any undisputed quantum description of a universe with positive cosmological constant Λ; Λ itself, which is about 10⁻¹²² in Planck units and unexplained; the low-entropy beginning that fixes time's arrow; and the lack of a computed link from any quantum-gravity program to the measured tilt n_s and to DESI's roughly 3σ hint that dark energy evolves. The bridge tested here uses the canonical conjugacy between Λ and elapsed 4-volume. [DERIVED HERE] In linearized de Sitter the extended first-law area shift has the CLPW observer-energy coefficient. [CONJECTURE] Realizing a physical CLPW-type algebra with the unimodular clock and a finite trace requires further work. An assumed linear thermal state gives a relative width of about 3×10⁻¹²³. The sampled everpresent-Λ histories fit DESI DR2 BAO and the compressed CMB input poorly under the tested settings. The square-root-of-volume scaling with horizon area follows from four-dimensional dimensional analysis. A conserved Λ gives the ΛCDM background.
 
 ## The short version for non-specialists
 
 Physics has good theories of how the universe *evolved* from a hot, dense state 13.8 billion years ago. It has no accepted theory of how that state, or time and space themselves, *began*. Researchers attack the problem from several directions at once. Cosmologists measure the faint ripples left in the microwave background and the expansion history traced by millions of galaxies. Quantum-gravity theorists try to describe spacetime at the smallest scales, where Einstein's theory breaks down. Some find a "bounce" instead of a beginning; others find that space has a grainy, atom-like structure. A third group studies the strange fact that quantum gravity's master equation contains no time at all, and asks how clocks and the arrow of time emerge from a "frozen" description. A fourth puzzles over dark energy: why empty space appears to carry a tiny, positive energy density that is speeding up cosmic expansion, and whether that energy is truly constant.
 
-These communities speak different mathematical languages. Our question was whether a short "bridge" connects at least two of them, using standard physics and checkable numbers. The strongest candidate turned out to be a single idea that appears independently in several programs. The cosmological constant (the number that sets dark energy) can be treated as the "momentum" belonging to a cosmic clock that measures elapsed four-dimensional spacetime volume. Separately, the newest mathematics of de Sitter space (an empty universe dominated by dark energy) shows that horizon entropy only makes sense once you include an observer carrying a clock. We showed that the spacetime-volume clock can play the role of that observer's clock, and that the books balance exactly at first order.
+These communities speak different mathematical languages. Our question was whether a short "bridge" connects at least two of them, using standard physics and checkable numbers. The strongest candidate turned out to be a single idea that appears independently in several programs. The cosmological constant (the number that sets dark energy) can be treated as the "momentum" belonging to a cosmic clock that measures elapsed four-dimensional spacetime volume. Separately, the newest mathematics of de Sitter space (an empty universe dominated by dark energy) shows that horizon entropy only makes sense once you include an observer carrying a clock. We checked that the spacetime-volume term matches the observer-energy term at first order. The proposed four-dimensional clock algebra remains conjectural.
 
-The hope was bigger. A theory proposed by Rafael Sorkin, based on the idea that spacetime is made of discrete "atoms", says dark energy should fluctuate by about its own size every cosmic epoch. That would naturally explain why dark energy is tiny today and might explain DESI's hint that it changes over time. We tested whether the clock bridge produces this. It does not. The clock bridge predicts fluctuations 10¹²² times too small. When we ran the fluctuating-dark-energy model against the latest DESI galaxy-survey data, it failed badly. What remains is a cleaner but humbler statement: dark energy is a true constant, tied to the observer's clock, and the theory would be refuted if evolving dark energy is confirmed beyond reasonable doubt. Several of its ingredients were published before, and this report says so explicitly.
+The hope was bigger. A theory proposed by Rafael Sorkin, based on the idea that spacetime is made of discrete "atoms", says dark energy should fluctuate by about its own size every cosmic epoch. That would naturally explain why dark energy is tiny today and might explain DESI's hint that it changes over time. The assumed linear thermal state gives a Λ width about 10¹²² times smaller. The sampled fluctuating histories fit poorly under the DESI DR2 BAO and compressed-CMB settings used here. A conserved Λ recovers the ΛCDM background and shares its observational tests. Several ingredients were published before, and this report states the attributions below.
 
 ## Five frameworks each own one piece of the origin story
 
@@ -74,7 +74,7 @@ Surveying the programs side by side turns up about ten proposed bridges. Most sh
 
 | Bridge | Shared object | Status (Dec 2026) |
 |---|---|---|
-| A. Unimodular gravity ↔ problem of time ↔ causal sets | Λ conjugate to 4-volume time | Conjugacy established; everpresent-Λ phenomenology fails (below) |
+| A. Unimodular gravity ↔ problem of time ↔ causal sets | Λ conjugate to 4-volume time | Conjugacy established; poor fits for the sampled everpresent-Λ histories (below) |
 | B. Thermal time ↔ dS temperature ↔ CLPW observer algebra | Modular flow = static-patch boost | Rigorous in dS at O(G⁰); FRW versions partial ([Chen & Penington](https://arxiv.org/abs/2406.02116)) |
 | C. Jacobson thermodynamics ↔ unimodular structure ↔ holographic DE | Λ as integration constant | Established for the trace-free equations; nothing fixes Λ |
 | D. Padmanabhan's holographic equipartition / "CosMIn" | N_sur vs N_bulk | Rests on a postulated 4π ([Padmanabhan](https://arxiv.org/abs/1302.3226)) |
@@ -85,11 +85,11 @@ Surveying the programs side by side turns up about ten proposed bridges. Most sh
 | I. Verlinde emergent gravity ↔ dark energy | Volume-law entanglement | No covariant cosmology |
 | J. Weyl curvature hypothesis ↔ complexity | Low initial "structure" | Conceptual only |
 
-Bridges A and B share the most structure, and they have not been joined. In Henneaux–Teitelboim (HT) unimodular gravity, Λ is a canonical momentum, and its conjugate "unimodular time" measures elapsed 4-volume. That conjugacy is now used as a physical clock in quantum cosmology ([Alexandre, Etkin, Rassouli](https://arxiv.org/abs/2501.17213); [Magueijo](https://arxiv.org/abs/2104.11529); [Sahota, Mukherjee, Shankaranarayanan](https://arxiv.org/abs/2505.16863)). In CLPW, a clock with Hamiltonian bounded below is the ingredient that makes horizon entropy finite. Abstract-field searches of the arXiv API turned up nothing on unimodular gravity combined with crossed products, von Neumann algebras or type II structure. The closest prior art is two-dimensional. Etkin and Rassouli show that in JT gravity the cosmological constant becomes "a top form degree of freedom conjugate to spacetime volume" and that the boundary theory "can itself be rewritten as an observer action, equivalently a (0+1)-dimensional HT theory" ([Etkin & Rassouli](https://arxiv.org/abs/2601.07911)). Witten's background-independent algebra already sums over de Sitter sectors with different Λ, weighted by e^{A/4G}. In his treatment Λ labels superselection sectors, not a canonical variable with a clock ([Witten 2023](https://arxiv.org/abs/2308.03663)).
+[DERIVED HERE] With the background volume held fixed in $H_U$, the linear de Sitter entropy variation matches the CLPW observer-energy coefficient. [CONJECTURE] The HT zero mode realizes the 4D observer representation, modular action and trace. [ESTABLISHED] Etkin–Rassouli obtain a boundary phase-field clock in 2D JT gravity with mixed boundary conditions, boundary terms and a field redefinition of a particle-on-$U(1)$ action (2601.07911, §§2 and 4). [CONJECTURE] A corresponding 4D observer action can be constructed.
 
 The minimal bridge is therefore "observer clock = unimodular clock". A larger version was hoped for: that this identification produces Sorkin's everpresent Λ, Λ ~ ±1/√V, which would explain Λ's size and possibly DESI's signal. Much of that larger chain is prior art. Ng and van Dam combined HT conjugacy, Baum–Hawking weighting and causal-set Poisson noise to reach Λ ~ H² in 1990/2001, and noted that a holographic-foam argument agrees ([Ng 2017 summary](https://arxiv.org/abs/1706.04287); [Arzano, Kephart, Ng](https://arxiv.org/abs/gr-qc/0605117)). Das, Nasiri and Yazdi derived δΛ = 4π(ℓ_P/ℓ_cs)²/√V from a minimum-uncertainty unimodular wavefunction. They state that a canonical [Λ, V] commutator for the light-cone volume is unproven, and call the result "a well motivated conjecture" ([DNY I](https://arxiv.org/abs/2304.03819)). The first law with varying Λ is known from black-hole chemistry ([Kastor, Ray, Traschen](https://arxiv.org/abs/0904.2765); [Chernyavsky & Hajian](https://arxiv.org/abs/1710.07904)).
 
-Two corrections to the earlier literature summaries matter for judging the bridge. First, Zwane, Afshordi and Sorkin's "2.5σ" is **ΛCDM's** tension with BOSS Lyα BAO, a tension that everpresent Λ *removes*. It is not a tension of everpresent Λ ([Zwane, Afshordi, Sorkin](https://arxiv.org/abs/1703.06265)). Second, the only careful CMB test of the phenomenological everpresent model ("Model 1") failed badly. Its best χ² was 2495.56 against about 2339 for ΛCDM, so **Δχ² ≈ +157**, with best-fit H₀ of 40–51 km/s/Mpc. Even ad hoc suppression of Λ at last scattering left it about 20 worse ([DNY II](https://arxiv.org/abs/2307.13743)). As of December 2026 no everpresent-Λ fit to DESI existed in the arXiv record.
+Two corrections to the earlier literature summaries matter for judging the bridge. First, Zwane, Afshordi and Sorkin's "2.5σ" is **ΛCDM's** tension with BOSS Lyα BAO, a tension that everpresent Λ *removes*. It is not a tension of everpresent Λ ([Zwane, Afshordi, Sorkin](https://arxiv.org/abs/1703.06265)). Second, Das, Nasiri and Yazdi’s CMB test of the phenomenological everpresent model ("Model 1") failed badly. Its best χ² was 2495.56 against about 2339 for ΛCDM, so **Δχ² ≈ +157**, with best-fit H₀ of 40–51 km/s/Mpc. Even ad hoc suppression of Λ at last scattering left it about 20 worse ([DNY II](https://arxiv.org/abs/2307.13743)). The audit’s literature search found no such DESI fit (see ERRATA E-16).
 
 ## The candidate theory: postulates, equations and derived identities
 
@@ -103,23 +103,23 @@ Varying Λ gives ∂_μT^μ = √−g. Varying T^μ gives ∂_μΛ = 0. Varying 
 
 $$[\hat T,\hat\Lambda]=8\pi i\,\ell_P^2 ,\qquad \Delta T\,\Delta\Lambda\ \ge\ 4\pi\ell_P^2 .$$
 
-Numerically 8πℓ_P² = 6.57×10⁻⁶⁹ m². In the canonical theory, Λ̂ commutes with the Hamiltonian constraint. So Page–Wootters conditioning on T gives a Schrödinger evolution with Λ as "energy", and **a static spread of Λ, never a time-dependent Λ** (derived here).
+[ESTABLISHED] HT gives the stated canonical normalization and $d\Lambda=0$. [CONJECTURE] Page–Wootters conditioning yields the proposed physical clock evolution.
 
 **Postulate 2: the observer's clock is the unimodular clock.** In the de Sitter static patch, ds² = −f dt² + dr²/f + r²dΩ² with f = 1 − r²/ℓ² and ℓ² = 3/Λ, unimodular time runs linearly in Killing time:
 
 $$T_{\rm patch}=V_\xi\,t,\qquad V_\xi=\int_0^\ell 4\pi r^2\,dr=\tfrac{4\pi}{3}\ell^3 .$$
 
-V_ξ is the patch's thermodynamic volume. Write Λ̂ = Λ₀ + δΛ̂. The boost constraint of CLPW then becomes
+V_ξ is the patch’s thermodynamic volume. Write Λ̂ = Λ₀ + δΛ̂. [CONJECTURE] A UOC construction might use the following constraint and linear energy with V_ξ evaluated at Λ₀:
 
 $$\hat H_{\rm total}=H+H_{\rm obs}+\hat H_U\approx 0,\qquad \hat H_U=\frac{V_\xi\,\delta\hat\Lambda}{8\pi G},$$
 
-with clock variable T/V_ξ ≈ static time. This has exactly the form of CLPW's observer (q, p ≈ −t).
+The proposed clock variable $T/V_\xi$ is static time on the reference background.
 
-**Postulate 3: the clock energy is bounded below.** spec(Λ̂) ≥ Λ_min. This projects the crossed product of the type III₁ static-patch algebra by its modular flow from II_∞ to **II₁**.
+**Postulate 3 [CONJECTURE]:** Impose spec(Λ̂) ≥ Λ_min and seek an analogue of the Type II₁ positive-energy corner that CLPW construct in their fixed-background algebra.
 
-**Postulate 4: the physical state is the maximum-entropy state.** The state is CLPW's Ψ_max, with the clock thermally populated at the Gibbons–Hawking temperature, p(H_U) ∝ e^{−βH_U}.
+**Postulate 4 [CONJECTURE]:** Use a thermal half-line clock distribution, $p(H_U)\propto e^{-\beta H_U}$ for $H_U\ge0$.
 
-**Interpretive choice: Λ is conserved and central.** Λ is drawn once and never wanders. This is what Postulate 1 forces, because ∂_μΛ = 0 and [Λ̂, Ĉ] = 0.
+**Conservation [ESTABLISHED]; physical centrality [CONJECTURE].** HT gives $d\Lambda=0$. Centrality depends on the observable algebra, and Λ has a nonzero bracket with its conjugate on the extended phase space.
 
 From these postulates the following identities hold exactly in the de Sitter background, at linear order in δΛ (all derived here and checked symbolically):
 
@@ -127,11 +127,11 @@ $$\beta V_\xi=2\pi\ell\cdot\tfrac{4\pi}{3}\ell^3=\tfrac{8\pi^2}{3}\ell^4={\rm Vo
 
 $$\frac{dS_{dS}}{d\Lambda}=-\frac{3\pi}{G\Lambda^2}=-\frac{\beta V_\xi}{8\pi G}\quad\Longrightarrow\quad \delta\!\left(\frac{A}{4G}\right)=-\beta\,\langle \hat H_U\rangle .$$
 
-This is CLPW's eq. 3.27, the condition that makes algebraic entropy equal S_gen, now satisfied by the unimodular clock. In entropy terms, a small unimodular δΛ cannot be distinguished from an observer's energy. On the background, the clock energy equals Gibbons–Hawking temperature times entropy, Λ₀V_ξ/8πG = T_GH S_dS = √3/(2G√Λ). The thermal state then fixes the spread of Λ:
+CLPW Eq. (57) relates the linearized perturbation to observer energy, Eq. (58) gives the Schwarzschild–de Sitter metric, and Eq. (60) gives the entropy shift. The match is for the linear energy at fixed reference volume. The background identity Λ₀V_ξ/8πG = T_GH S_dS = √3/(2G√Λ) is a separate equality. Under the assumed thermal half-line state, the linear conversion gives:
 
 $$p(\delta\Lambda)\propto\exp\!\Big(-\frac{\beta V_\xi\,\delta\Lambda}{8\pi G}\Big)=e^{\delta S_{dS}},\qquad \frac{\sigma_\Lambda}{\Lambda}=\frac{G\Lambda}{3\pi}=\frac{1}{S_{dS}}\approx 3.0\times10^{-123}.$$
 
-This is the linearization of Witten's sector weight e^{A/4G}. Extended to a continuum of sectors, the trace is tr 1 = ∫dΛ μ(Λ) e^{3π/(GΛ)}. That integral diverges as Λ → 0⁺ unless Λ_min > 0 or the measure vanishes faster than e^{−3π/GΛ}. A continuous dynamical Λ reaching zero would leave only a semifinite algebra with no normalizable maximum-entropy state (heuristic, derived here). Finally, because δS_gen = −βV_ξδΛ/8πG, **the generalized second law in this algebra favours Λ decreasing**, the Baum–Hawking/Brown–Teitelboim direction.
+[CONJECTURE] The variable-background theory realizes a direct integral with this physical sector weight. For a flat sector measure $d\Lambda$, an $e^{-S}$ weight cancels $e^S$ and gives a locally finite integral. For $dX\propto\Lambda^{-2}d\Lambda$, cancellation also needs an integrable prefactor, for example $\Lambda^p$ with $p>1$.
 
 ## What the bridge earned when tested against mathematics and data
 
@@ -139,11 +139,11 @@ The table scores each component at the strength the evidence supports.
 
 | Claim | Verdict | Evidence |
 |---|---|---|
-| The unimodular clock is a valid CLPW observer clock in 4D de Sitter | **Survives (linear order)** | First-law identity exact; no prior 4D statement found. The 2D analogue is [Etkin & Rassouli](https://arxiv.org/abs/2601.07911) |
-| Type II₁ ⇔ Λ bounded below | **Survives** | The CLPW/Witten projection applied to Ĥ_U. Λ > 0 is a *precondition* (a horizon must exist; with no horizon Witten expects type I), not a prediction |
+| Linear de Sitter entropy coefficient | **[DERIVED HERE]** | Match at fixed reference volume. A 4D observer representation remains **[CONJECTURE]**. |
+| Type II₁ UOC realization | **[CONJECTURE]** | CLPW use a positive-energy spectral corner of their fixed-background crossed product. |
 | The conserved-Λ reading reproduces observations | **Survives, trivially** | It is ΛCDM at the background level. On DESI DR2 BAO + (θ*, ω_b, ω_bc) it gives χ² = 17.1, identical to ΛCDM and 8.6 worse than the best w₀w_a fit |
-| The bridge produces everpresent Λ (δΛ/Λ ~ 1) | **Fails** | The max-entropy state gives δΛ/Λ = 1/S_dS. The everpresent spread on S⁴ is √6/3 ≈ 0.82, a ratio of about **2.7×10¹²²** |
-| Everpresent Λ (Model 1) fits current data | **Fails** | Best DESI-BAO-only χ² is 97 versus 10.5 for ΛCDM (**Δχ² ≥ 87**); with θ* the best is 771 versus 17.1; CMB Δχ² ≈ +157 ([DNY II](https://arxiv.org/abs/2307.13743)) |
+| Linear thermal Λ width | **[DERIVED HERE], conditional** | The assumed half-line state gives δΛ/Λ = 1/S_dS, versus √(2/3) for the separate causal-set model on S⁴ with Planck discreteness. |
+| Sampled everpresent-Λ Model 1 fits | **[DERIVED HERE]** | Quick/full BAO penalties +79.39615/+86.58095; joint +559.40335/+753.44571. |
 | √N₄ ~ S_horizon is a deep identity | **Fails** | 4D dimensional analysis: Λ²Vol(S⁴) = 24π², with no G. For the real causal past √N₄/S_dS = 0.076, against √(8/3) = 1.63 for Euclidean dS |
 | Novelty of the chain Λ–V conjugacy → Poisson noise → Λ ~ H² | **Prior art** | [Ng–van Dam via Ng](https://arxiv.org/abs/1706.04287); [DNY I](https://arxiv.org/abs/2304.03819); Λ-summed observer algebra in [Witten 2023](https://arxiv.org/abs/2308.03663) |
 
@@ -151,13 +151,13 @@ The table scores each component at the strength the evidence supports.
 
 The data test used DESI DR2's 13 BAO numbers plus the compressed CMB prior on (θ*, ω_b, ω_bc) that DESI itself uses ([DESI DR2](https://arxiv.org/abs/2503.14738)). The pipeline was validated against DESI's published fits. It reproduces the ΛCDM BAO-only Ω_m = 0.2972 (DESI: 0.2975) and a w₀w_a improvement of Δχ² = −8.56 at w₀ = −0.442, w_a = −1.627 (DESI: −8.0, with w₀ = −0.43, w_a = −1.72).
 
-Model 1 assigns each point a Λ drawn from its past light cone, Λ ~ 𝒩(0, 8πα/√V), with α = ½(ℓ_P/ℓ_cs)². It was integrated from a = 10⁻⁸ and from a = 10⁻⁴ for α between 0.0005 and 0.02. Only **2.5×10⁻⁵ to 5.2×10⁻³** of realizations resemble our universe today (0.64 < h < 0.72 and 0.62 < Ω_Λ0 < 0.76). For α = 0.01 started at a = 10⁻⁸, 99.8% "crash" with H² < 0, which reproduces DNY's own warning. Of the 327 universe-like realizations across all settings, **none comes within Δχ² = 87 of ΛCDM on BAO alone**, and none within about 750 once θ* is included.
+[RETRACTED: finite sampled minima were stated as a universal bound, 2026-12-07, see ERRATA E-6] [DERIVED HERE] Minimum sampled BAO penalties were Δχ² = +79.39615 in quick mode (1,600 grid points, 96,000 conditional histories, 80 after cuts) and +86.58095 in full mode (2,400 points, 480,000 histories, 327 after cuts). The joint BAO plus compressed-CMB penalties were +559.40335 and +753.44571, respectively. The 12 cells used two starts ($a_s=10^{-8},10^{-4}$) and six amplitudes (0.0005–0.02) at fixed physical densities. The present-day cuts were $0.64<h<0.72$ and $0.62<\Omega_{\Lambda0}<0.76$. The best cells came from $a_s=10^{-4}$, $\alpha=0.0075$. The results depend on the sampled histories and numerical settings.
 
-The physical reason is simple. Ω_Λ decorrelates over Δln a ≈ 1/3, so across DESI's redshift range 0.3 < z < 2.3 the dark-energy fraction wanders by 0.3–0.5. BAO distances are measured to 0.5–1%.
+[CONJECTURE] Redshift decorrelation may help explain the poor sampled fits.
 
-Fitting CPL to each realization shows why the model looked superficially promising. Between 50% and 65% land in DESI's w₀ > −1, w_a < 0 quadrant. But CPL never describes the realizations (residual χ² > 4 in every case), and the amplitude is about ten times too large.
+[DERIVED HERE] CPL projections were run on subsets of accepted histories, up to 120 per cell in full mode or 30 in quick mode, omitting cells with fewer than five accepted histories.
 
-This test covers the background only: no perturbations, ISW or supernovae. Adding supernovae would only tighten the exclusion, and DNY II already covers the CMB perturbation side.
+The screen uses background distances and a compressed CMB prior. DNY II separately report a CMB penalty of about +156.6 for their seed-selected Model 1 analysis. [CONJECTURE] Adding SNe could change the relative penalty in either direction.
 
 ### The magnitude of Λ: an O(1) coincidence with one free coefficient
 
@@ -165,9 +165,9 @@ For Planck 2018 ΛCDM, the 4-volume of the causal past of here-and-now is V₄ =
 
 The observed Λ satisfies **Λ_obs·√V₄ = 0.72**. "Λ ~ 1/√V" therefore holds to better than a factor of two. But this is the same statement as "Ω_Λ ~ 1 today": ħG cancels between the uncertainty relation and the Poisson width. The Planck scale enters only through α. Making the observed value a 1σ draw requires α = 0.0286, i.e. a discreteness scale ℓ_cs ≈ 4.2 ℓ_P, and nothing in the theory fixes it. The choice of "V" also matters. Using H₀⁻⁴, or the Hubble volume times the age, gives Λ√V = 2.05 or 4.10.
 
-In the conserved-Λ reading, σ(Ω_Λ0) = 23.9α:
+Holding $H_0$ and $V_4$ at fiducial values, σ(Ω_Λ0) = 23.9α. [RETRACTED: the printed probability refers to the two-sided magnitude, 2026-12-07, see ERRATA E-4]
 
-| α | Probability that Λ is at least as large as observed |
+| α | Probability that abs(Λ) is at least the observed magnitude |
 |---|---|
 | 0.002 | 1.6×10⁻⁴⁶ |
 | 0.005 | 1.0×10⁻⁸ |
@@ -180,11 +180,11 @@ The same four-dimensional dimensional analysis explains why holographic dark ene
 
 ### Why the observer framing cannot rescue the fluctuations
 
-Three ways of "letting the observer suppress early fluctuations" were checked:
+The following observations distinguish the models and the proposed weighting:
 
 1. Restricting fluctuations to the observer's causal past changes nothing, because Model 1 already uses the past light cone.
-2. Making Λ "relative to the clock" removes all time dependence, because Λ̂ commutes with the constraint.
-3. Weighting by e^{S_gen} suppresses upward O(Λ) fluctuations by e^{−10¹²²}.
+2. In unmodified HT the classical Λ is conserved. The conditioning interpretation remains [CONJECTURE].
+3. [CONJECTURE] In the assumed static-sector weighting, increasing Λ by order Λ reduces the factor $e^{S}$ exponentially.
 
 The formalism offers no principled middle ground, so DNY's last-scattering suppression remains ad hoc.
 
@@ -199,17 +199,17 @@ There are also structural mismatches:
 
 The UOC candidate makes four commitments that data or mathematics can break.
 
-**Commitment 1: dark energy is a true constant, w = −1 at all epochs.** This follows because Λ̂ is a constant of motion. It also means no early dark energy and no Λ near last scattering. The decisive falsifier is evolving dark energy confirmed at **≥ 5σ** by DESI's later releases, Euclid, Rubin supernovae or recalibrated compilations. The current trajectory (3.1σ in DR2, then 3.2σ, 2.7σ and 3.0σ in 2025–2026 analyses, with Bayesian evidence mildly favouring ΛCDM) keeps the candidate alive but untested. The prediction is shared with ΛCDM, so confirming it would not single out UOC.
+**Commitment 1: a conserved Λ gives w = −1 at the background level.** A test of this background is evolving dark energy confirmed at **≥ 5σ** by DESI's later releases, Euclid, Rubin supernovae or recalibrated compilations. The current trajectory (3.1σ in DR2, then 3.2σ, 2.7σ and 3.0σ in 2025–2026 analyses, with Bayesian evidence mildly favouring ΛCDM) keeps the candidate alive but untested. The prediction is shared with ΛCDM, so confirming it would not single out UOC.
 
-**Commitment 2: Λ > 0 with a horizon.** The construction requires a horizon, and II₁ requires a spectrum bounded below. This is consistent with two independent quantum-unimodular results. Yamashita finds that self-adjointness is incompatible with Λ < 0 in a minimal model ([Yamashita](https://arxiv.org/abs/2602.19704)). Afshordi and Magueijo find that a universe with Λ fixed at *any* value is perennially quantum, and that classicality for the observed Λ emerges near 7×10¹¹ GeV ([Afshordi & Magueijo](https://arxiv.org/abs/2209.07914)). A robust observational preference for Λ ≤ 0, or a negative-Λ phase in our past light cone, would remove the bridge's domain of validity.
+**Commitment 2: Λ > 0 with a horizon.** Positive Λ sets the domain of the de Sitter patch. A physical finite II₁ corner for the proposed clock remains [CONJECTURE]. This is consistent with two independent quantum-unimodular results. Yamashita finds that self-adjointness is incompatible with Λ < 0 in a minimal model ([Yamashita](https://arxiv.org/abs/2602.19704)). Afshordi and Magueijo find that a universe with Λ fixed at *any* value is perennially quantum, and that classicality for the observed Λ emerges near 7×10¹¹ GeV ([Afshordi & Magueijo](https://arxiv.org/abs/2209.07914)). A robust observational preference for Λ ≤ 0, or a negative-Λ phase in our past light cone, would remove the bridge's domain of validity.
 
-**Commitment 3: any Λ-changing process must lower Λ.** Since δS_gen = −βV_ξδΛ/8πG, a process obeying the GSL relaxes Λ downward. This creates a concrete check against 2026 unimodular-dissipation work. Pellecchia, Perez and Ribisi find that hidden-sector dissipation can generate "a small positive cosmological constant" starting from none ([Pellecchia, Perez, Ribisi](https://arxiv.org/abs/2607.03272)). Unimodular-diffusion models have been fit to DESI DR2 ([2609.10574](https://arxiv.org/abs/2609.10574); [2607.09750](https://arxiv.org/abs/2607.09750)). Either those models evade the static-patch GSL (for example because they are posed on FRW rather than de Sitter), or one side needs revising. We have not computed this, and it is the sharpest theoretical test available.
+[RETRACTED: the static entropy slope was applied to general dynamics, 2026-12-07, see ERRATA E-5] **Commitment 3, restricted to static vacuum or fixed matter:** increasing Λ reduces the horizon area entropy. In expanding FRW, matter-to-vacuum transfer can increase Λ while area entropy also grows (Track D).
 
-**Commitment 4: everpresent-type fluctuations need new physics outside the bridge.** A stochastic Λ can only coexist with UOC through an independent discreteness postulate, and the data set targets for it. Relative to Model 1, its late-time amplitude must drop by about an order of magnitude while keeping Ω_Λ0 ~ 0.7, and its amplitude near recombination must be suppressed. A causal-set law that meets both targets, for instance one driven by the Benincasa–Dowker action or by the fluctuation tools of [Moradi, Yazdi, Zilhão](https://arxiv.org/abs/2407.03395), would be a real advance. Its absence leaves everpresent Λ excluded in its standard form. The claim that only one sign of Λ survives in causal sets ([Tsilioukas](https://arxiv.org/abs/2611.06102)) is a single-author preprint and has not been checked.
+**Commitment 4 [CONJECTURE]:** Connecting the proposed clock to stochastic Λ requires additional physics. The finite Model 1 screen and the separate DNY CMB result motivate testing other amplitude and time-dependence prescriptions.
 
 The calculations that would most change the picture, in order of leverage:
 
-1. **A rigorous direct-integral version of the CLPW algebra over a range of Λ.** V_ξ, β and the background all depend on Λ, so beyond linear order the object is a direct integral of different backgrounds, not one crossed product. This would test the claimed trace divergence at Λ → 0⁺ and decide whether a normalizable state forces Λ_min > 0.
+1. **Construct a 4D observable algebra across Λ sectors.** A direct integral is one candidate. It requires a choice of sector measure and trace normalization.
 2. **A 4D analogue of the Etkin–Rassouli result.** Showing that a 4D boundary or observer action *is* an HT clock would turn Postulate 2 from an identification into a derivation.
 3. **An FRW version.** Following Chen–Penington's intrinsic clocks ([Chen & Penington](https://arxiv.org/abs/2406.02116)) and Speranza's intrinsic observer ([Speranza](https://arxiv.org/abs/2504.07630)), check whether unimodular time can serve as the clock when the background is not de Sitter. This is what DESI-era cosmology needs.
 4. **A full likelihood for any revised stochastic-Λ model** on DESI DR2 BAO, Pantheon+/Union3/DES-Dovekie supernovae and full CMB perturbations, with seeds marginalized. The background screen here is not a Bayesian evidence.
@@ -218,11 +218,11 @@ On the early-universe side, the bridges that compete with this one are in worse 
 
 ## Conclusion
 
-The search for a minimal bridge produced a sharper map more than a new cosmology. The one structural link that closes is real: the variable conjugate to Λ can serve as the clock that makes de Sitter entropy well defined, and the first law balances exactly. But it does not explain where the universe, its low-entropy start, or the value of Λ came from. Its natural fluctuations are smaller than everpresent Λ needs by a factor equal to the de Sitter entropy itself, about 10¹²². That factor is the most informative result of the exercise. It measures exactly how far a semiclassical observer-algebra description sits from any mechanism in which spacetime discreteness sets Λ. It also shows that "Λ ~ 1/√V", "S_dS ~ 10¹²²" and "Ω_Λ ~ 1 today" are one coincidence written three ways, not three clues.
+[DERIVED HERE] With the background volume held fixed in $H_U$, the linear de Sitter entropy variation matches the CLPW observer-energy coefficient. [CONJECTURE] The HT zero mode realizes the 4D observer representation, modular action and trace. The screened stochastic Model 1 histories give large conditional fit penalties.
 
-The practical consequence is a clear division of labour. The conserved-Λ reading is now a falsifiable statement tied to an operational quantity: it stands or falls with whether DESI-type evolution reaches 5σ. The open theoretical question has moved. It is no longer whether observers and unimodular clocks can be identified (at linear order they can). It is whether any consistent quantum dynamics lets Λ vary by order one per Hubble time while respecting a generalized second law that, in this algebra, pushes Λ only downward. A dissipative unimodular model that generates positive Λ and also obeys that law would be the first genuinely new bridge between the origin of time and the dark energy we observe.
+The conserved-Λ background can be tested through evolving-dark-energy fits. Its observational predictions in that regime coincide with the ΛCDM baseline.
 
-*Note on sources and corrections.* The six survey notes behind this report were written while arXiv was unreachable. Every arXiv citation was later checked against the arXiv API and full texts, and corrected values were used throughout. Five citations had wrong IDs or authors:
+*Note on sources and corrections.* The citation audit verified selected attributions and inventoried the remaining references. See [ERRATA](../ERRATA.md) and the [audit](../audit/).
 
 - The 2D closed-universe paper is [2402.00098](https://arxiv.org/abs/2402.00098), not 2402.00274.
 - The Gautason et al. Page-curve paper is [2004.00598](https://arxiv.org/abs/2004.00598), not 2004.14944.
@@ -230,4 +230,4 @@ The practical consequence is a clear division of labour. The conserved-Λ readin
 - [2306.01837](https://arxiv.org/abs/2306.01837) is by Jensen, Sorce and Speranza.
 - [2405.00114](https://arxiv.org/abs/2405.00114) is by De Vuyst, Eccles, Höhn and Kirklin.
 
-The bridge derivations and the DESI test in this report are this project's own calculations. They have not been independently reproduced or peer reviewed. The novelty searches covered arXiv abstracts only.
+The audit independently reproduced the linear coefficient and sampled numerical penalties. Earlier novelty searches covered arXiv abstracts.

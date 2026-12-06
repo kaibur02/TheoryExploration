@@ -1,4 +1,4 @@
-# Track B: Extension to Expanding FRW and Inflationary Spacetimes — Intrinsic Clocks, Type $\mathrm{II}_\infty \to \mathrm{II}_1$ Transition, and Derived Bounds
+# Track B: FRW Horizon Identities, Inflationary Clock Estimates, and Conditional Bounds
 
 **Status:** Complete (2026-12-06). Symbolic and numerical verification: [`trackB_verify.py`](trackB_verify.py), printed log [`trackB_verify_output.txt`](trackB_verify_output.txt), machine-readable summary [`trackB_verify_results.json`](trackB_verify_results.json).  
 **Conventions:** $\hbar = c = 1$, $\ell_P^2 = G$ (non-reduced Planck mass $M_P = G^{-1/2} = 1.2209 \times 10^{19}\text{ GeV}$, reduced Planck mass $M_{\mathrm{Pl}} = (8\pi G)^{-1/2} = 2.4353 \times 10^{18}\text{ GeV}$). Epistemic labels: **[ESTABLISHED]**, **[DERIVED HERE]**, **[CONJECTURE]**.
@@ -12,20 +12,20 @@ Phase 1 and Track A operated in exact static-patch de Sitter space. Track B exte
 1. **Theorem B.1 (Exact FRW Extended Apparent-Horizon First Law & Hayward Identity) [DERIVED HERE]:** For *any* spatially flat FRW spacetime containing matter $(\rho_m, p_m)$ and unimodular $\Lambda$, the apparent-horizon entropy $S_H = \pi/(GH^2)$ obeys the exact simultaneous first law
    $$\delta S_H = -\beta_H V_H\!\left(\delta\rho_m + \frac{\delta\Lambda}{8\pi G}\right) = -\beta_H\left(\delta E_m + \delta H_U^{\mathrm{FRW}}\right),$$
    where $\beta_H = 2\pi/H$ and $V_H = \frac{4\pi}{3H^3}$ is the proper 3-volume swept per unit cosmic time by the Hubble sphere ($dT_H/dt = V_H$). Along dynamical evolution with arbitrary $\varepsilon(t) \equiv -\dot H/H^2$, the Misner–Sharp energy $E_{\mathrm{MS}} = (2GH)^{-1}$ obeys Hayward's unified first law $dE_{\mathrm{MS}} = W\,dV_H - T_{\mathrm{Hay}}\,dS_H$ with $T_{\mathrm{Hay}} = \frac{H}{2\pi}(1 - \varepsilon/2)$ and $W = (\rho_{\mathrm{tot}} - p_{\mathrm{tot}})/2$ **identically for all $\varepsilon(t)$** ($\varepsilon^2$ terms cancel identically).
-2. **Theorem B.2 (Why the Unimodular Clock Cannot Replace the Inflaton Clock During Inflation — Two-Clock Transition) [DERIVED HERE]:** If $\Lambda$ is localized to within $\Delta\Lambda \le \Lambda_{\mathrm{obs}}$, HT conjugacy $[T,\Lambda] = 8\pi i G$ enforces $\Delta T_{\min} = 4\pi G/\Lambda_{\mathrm{obs}}$. For a single inflationary Hubble patch ($H \sim 1.4 \times 10^{13}\text{ GeV}$, Starobinsky), $\Delta T_{\min}/\mathrm{Vol}_4(H) \approx 1.8 \times 10^{98} \gg 1$, so the unimodular clock is completely smeared across a single Hubble volume. By contrast, Chen–Penington's rolling inflaton clock achieves $\delta t_\phi H = \sqrt{\mathcal{P}_\zeta} \approx 4.6 \times 10^{-5} \ll 1$. Thus **a realistic universe requires a two-clock handover**: the rolling inflaton clock (`2406.02116`, `2504.07630`) governs the early universe (Type $\mathrm{II}_\infty$ centralizer during slow roll); once the inflaton settles into $V(\phi_{\min}) = 0$ and matter dilutes, the unimodular floor $\Lambda \ge \Lambda_{\min} > 0$ **caps** the unbounded entropy growth ($S_H \le S_{\mathrm{dS}}(\Lambda_{\min})$) and converts the asymptotic late-time algebra from Type $\mathrm{II}_\infty$ to **Type $\mathrm{II}_1$**.
+2. **Result B.2 (Inflationary Clock Resolution):** [DERIVED HERE] The assumed shared HT packet with $\Delta\Lambda\le\Lambda_{\rm obs}$ gives patch-volume smearing $1.8\times10^{98}$ in the stated inflation benchmark. [CONJECTURE] An inflaton-to-HT clock handover and a final Type $\mathrm{II}_1$ algebra require separate physical constructions.
 3. **Theorem B.3 (Derived $e$-Fold Ceiling vs. TCC and Scrambling Time) [DERIVED HERE]:**
-   - Requiring non-eternal slow roll ($\mathcal{P}_\zeta = \frac{GH^2}{\pi\varepsilon} < 1$) implies $\frac{dS_H}{dN} = 2\varepsilon S_H = \frac{2}{\mathcal{P}_\zeta} > 2$ nats per $e$-fold. Combined with the Type $\mathrm{II}_1$ ceiling $S_H \le S_{\mathrm{dS}}(\Lambda_{\min})$, this proves the exact bound
+   - [DERIVED HERE] At leading single-field slow roll, $dS_H/dN=2\varepsilon S_H\simeq2/\mathcal P_\zeta$. If $\mathcal P_\zeta<1$ throughout and an independent geometric ceiling $S_f\le S_{\max}$ is assumed, $N<(S_f-S_i)/2<S_{\max}/2$ recovers the earlier de Sitter entropy bound (0704.1814).
      $$N_{\mathrm{tot}} < \frac{1}{2}\big(S_H(t_f) - S_H(t_i)\big) < \frac{1}{2}\, S_{\mathrm{dS}}(\Lambda_{\min})$$
-     (recovering the de Sitter entropy bound on inflation from the Type $\mathrm{II}_1$ trace ceiling).
-   - **Sharp negative result on TCC:** The Type $\mathrm{II}_1$ trace bound scales **linearly** with $S_H$ ($\sim 10^{12}$ for Starobinsky; $\sim 1.66 \times 10^{122}$ for $\Lambda_{\mathrm{obs}}$) and therefore **does not derive** the Trans-Planckian Censorship Conjecture (TCC, [Bedroya & Vafa, arXiv:1909.11063](https://arxiv.org/abs/1909.11063)), which is **logarithmic** in $S_H$:
+   The last inequality assumes the geometric entropy ceiling.
+   - The fixed-H TCC benchmark has logarithmic scaling:
      $$N_{\mathrm{TCC}} = \ln\!\left(\frac{M_{\mathrm{Pl}}}{H}\right) = \frac{1}{2}\ln S_H - \frac{1}{2}\ln(8\pi^2).$$
-   - **Exact algebraic connection to scrambling breakdown:** The de Sitter scrambling time $N_{\mathrm{scr}} = \ln S_H$, at which Cui & Kolchmeyer ([arXiv:2607.13665](https://arxiv.org/abs/2607.13665)) show the static-patch KMS / crossed-product tracial description breaks down via shockwave scattering, obeys the **exact identity**
+   - [DERIVED HERE] Defining $N_{\rm scr}=\ln S_H$ and $N_{\rm TCC}=\ln(\bar M_P/H)$ gives $N_{\rm scr}=2N_{\rm TCC}+\ln(8\pi^2)$. [CONJECTURE] A dynamical identification with 4D scrambling requires a separate calculation.
      $$N_{\mathrm{scr}} = 2\,N_{\mathrm{TCC}} + \ln(8\pi^2) \approx 2\,N_{\mathrm{TCC}} + 4.37.$$
-     Thus TCC-like logarithmic $e$-fold ceilings come from **scrambling / KMS breakdown** of a single static patch, *not* from Type $\mathrm{II}_1$ trace finiteness.
+   For $H=10^9$ GeV, $N_{\rm TCC}=21.61$. A 45-e-fold benchmark requires $H\lesssim0.070$ GeV in the same convention.
 4. **Theorem B.4 (Quantitative Lower Bound on $\Lambda$ from Comoving Classicality) [DERIVED HERE]:** Integrating the comoving 4-volume $T_{\mathrm{com}}(a)$ of our present Hubble sphere through the radiation era yields $T_{\mathrm{com}}(a) = \frac{4\pi}{15}\frac{a^5}{H_0^4\sqrt{\Omega_r}}$ (verified to $10^{-6}$ against full Planck 2018 numerical integration). Enforcing $T_{\mathrm{com}}(a_{\mathrm{cl}}) \ge \Delta T_{\min} = 4\pi G/\Lambda$ gives the exact lower bound
    $$\Lambda\ell_P^2 \ge \frac{15\sqrt{\Omega_r}\,(H_0/M_P)^4}{a_{\mathrm{cl}}^5}.$$
    - Requiring unimodular classicality at BBN ($1\text{ MeV}$) or the electroweak scale ($100\text{ GeV}$) gives only $\Lambda\ell_P^2 \ge 2.1 \times 10^{-196}$ or $9.5 \times 10^{-170}$ (trivially satisfied by $\Lambda_{\mathrm{obs}}\ell_P^2 = 2.845 \times 10^{-122}$).
-   - Inverting at $\Lambda = \Lambda_{\mathrm{obs}}$ gives $T_{\mathrm{cl}} = 3.13 \times 10^{11}\text{ GeV}$ (with SM $g_{*s} = 106.75$, or $4.32 \times 10^{11}\text{ GeV}$ using 1-Hubble-time $V_3/H$, reproducing Afshordi & Magueijo's $\sim 7 \times 10^{11}\text{ GeV}$ in [arXiv:2209.07914](https://arxiv.org/abs/2209.07914)). Conversely, demanding unimodular classicality at the GUT scale ($10^{16}\text{ GeV}$) would require $\Lambda \ge 3.3 \times 10^{22}\,\Lambda_{\mathrm{obs}}$, which is observationally excluded.
+   - Inverting at $\Lambda = \Lambda_{\mathrm{obs}}$ gives $T_{\mathrm{cl}} = 3.13 \times 10^{11}\text{ GeV}$ (with SM $g_{*s} = 106.75$, or $4.32 \times 10^{11}\text{ GeV}$ using 1-Hubble-time $V_3/H$, reproducing Afshordi & Magueijo's $\sim 7 \times 10^{11}\text{ GeV}$ in [arXiv:2209.07914](https://arxiv.org/abs/2209.07914)). Conversely, demanding unimodular classicality at the GUT scale ($10^{16}\text{ GeV}$) would require $\Lambda \ge 3.3 \times 10^{22}\,\Lambda_{\mathrm{obs}}$, which is observationally excluded. The benchmark corrects entropy degrees of freedom in $T(a)$ but keeps the idealized radiation $H(a)$, and assumes the chosen present-Hubble comoving sphere.
 
 ---
 
@@ -50,7 +50,7 @@ For the dynamical identity, $\dot E_{\mathrm{MS}} = \frac{\varepsilon}{2G}$, whi
 
 **Obstruction in general FRW vs. static de Sitter:** Notice the crucial difference between static de Sitter ($\varepsilon = 0$) and general FRW ($\varepsilon > 0$):
 - In static de Sitter ($\varepsilon = 0$), $T_{\mathrm{Hay}} = H/(2\pi) = \beta^{-1}$ is an exact KMS temperature and the boost generator $\xi = \partial_t$ is an exact Killing vector, so the static-patch algebra is a crossed product by exact modular flow.
-- In radiation ($\varepsilon = 2$) or matter ($\varepsilon = 3/2$) domination, $T_{\mathrm{Hay}}$ changes sign or vanishes ($\varepsilon = 2 \implies T_{\mathrm{Hay}} = 0$!), the apparent horizon is timelike/spacelike rather than null, and there is no Killing vector generating a KMS thermal state. Consequently, **the CLPW crossed-product construction only applies directly in quasi-de Sitter regimes ($\varepsilon \ll 1$):** early slow-roll inflation and late dark-energy domination.
+- In radiation ($\varepsilon = 2$) or matter ($\varepsilon = 3/2$) domination, $T_{\mathrm{Hay}}$ changes sign or vanishes ($\varepsilon = 2 \implies T_{\mathrm{Hay}} = 0$!), the apparent horizon is null in pure radiation and timelike in matter domination. The FRW apparent-horizon calculation supplies no static Killing flow. [CONJECTURE] A construction in quasi-de Sitter regimes would require a separate modular-flow argument.
 
 ---
 
@@ -61,7 +61,7 @@ In slow-roll inflation ($\varepsilon \ll 1$), Chen & Penington ([arXiv:2406.0211
 - Imposing the gravitational boost constraint restricts the static-patch Type $\mathrm{III}_1$ algebra $\mathcal{A}$ to the **centralizer** $\widetilde{\mathcal{A}} = \mathcal{A}^{\sigma^{\mathrm{BD}}}$, which is a **Type $\mathrm{II}_\infty$ factor** (`2406.02116` §2.3).
 - Speranza (`2504.07630` §4) proves via Connes–Takesaki flow-of-weights theory that the inflaton shift symmetry $\Pi$ generates a one-parameter group of **trace-scaling automorphisms** $\theta_s$ ($\tau \circ \theta_s = e^{-s}\tau$, since $e^{-is\Pi}\Psi_{\mathrm{BD}} = e^{-s/2}\Psi_{\mathrm{BD}}$), allowing $\widetilde{\mathcal{A}}$ to be canonically written as a **crossed product** with the rolling inflaton zero mode acting as an intrinsic observer clock.
 
-### Theorem B.2 (Clock Dominance & Two-Clock Transition from Type $\mathrm{II}_\infty$ to Type $\mathrm{II}_1$) [DERIVED HERE]
+### B.2 Inflationary Resolution Estimate and Proposed Handover
 
 *Consider slow-roll inflation coupled to HT unimodular gravity with $\Lambda \in [\Lambda_{\min}, \infty)$ and a bounded-below inflaton potential $V(\phi) \ge 0$ (with $V(\phi_{\min}) = 0$).*
 
@@ -70,11 +70,11 @@ In slow-roll inflation ($\varepsilon \ll 1$), Chen & Penington ([arXiv:2406.0211
      $$\delta t_\phi \cdot H = \frac{H}{2\pi|\dot\phi|}\cdot H = \sqrt{\mathcal{P}_\zeta} \approx 4.58 \times 10^{-5} \ll 1 \qquad (\text{at CMB scales, } \mathcal{P}_\zeta \approx 2.1 \times 10^{-9}).$$
    - By contrast, the HT uncertainty relation $\Delta T \cdot \Delta\Lambda \ge 4\pi G$ requires any wavepacket with $\Delta\Lambda \le \Lambda_{\mathrm{obs}}$ to have 4-volume spread $\Delta T_{\min} = 4\pi G/\Lambda_{\mathrm{obs}}$. Relative to the 4-volume $\mathrm{Vol}_4(H) = \frac{4\pi}{3H^4}$ of a single Hubble patch:
      $$\frac{\Delta T_{\min}}{\mathrm{Vol}_4(H)} = \frac{3 G H^4}{\Lambda_{\mathrm{obs}}} = \frac{3 (H/M_P)^4}{\Lambda_{\mathrm{obs}}\ell_P^2} = \begin{cases} 1.78 \times 10^{100} & (H = 4.4\times 10^{13}\text{ GeV},\; r\approx 0.03), \\ 1.82 \times 10^{98} & (H = 1.4\times 10^{13}\text{ GeV},\; \text{Starobinsky}), \\ 4.75 \times 10^{-11} & (H_{\mathrm{EW}} = 10^{-14}\text{ GeV}), \\ 9.48 \times 10^{-123} & (H_{\mathrm{dS}} = 1.19\times 10^{-42}\text{ GeV}). \end{cases}$$
-   - **Consequence:** During inflation, the unimodular clock is completely useless inside a single Hubble patch (its quantum uncertainty exceeds the Hubble 4-volume by $\sim 10^{98}$–$10^{100}$). The rolling inflaton **must** act as the intrinsic clock in the inflationary epoch, while $\Lambda$ sits inertly at $\Omega_\Lambda \sim S_H / S_{\mathrm{dS}} \sim 10^{-110}$.
-2. **(Closure of Chen–Penington's Type $\mathrm{II}_\infty$ algebra into Type $\mathrm{II}_1$):**
-   - In Chen–Penington & Speranza, the algebra is Type $\mathrm{II}_\infty$ *precisely because* the linear potential $V(\phi) = V_0 + V'\phi$ has no lower bound, so $H(\phi) \to 0$ and $S_H(\phi) \to \infty$ as $\phi \to -\infty$.
-   - Replacing the linear potential by any physical bounded-below potential $V(\phi) \ge 0$ plus HT unimodular $\Lambda \ge \Lambda_{\min} > 0$ bounds the effective cosmological constant below by $\Lambda_{\mathrm{eff}} = 8\pi G V(\phi) + \Lambda \ge \Lambda_{\min} > 0$.
-   - Once the inflaton reaches $\phi_{\min}$ ($\dot\phi = 0$, turning off the inflaton clock) and reheated matter dilutes ($\rho_m \propto a^{-3}, a^{-4} \to 0$), the total horizon entropy is bounded above by $S_{\max} = S_{\mathrm{dS}}(\Lambda_{\min}) = 3\pi/(G\Lambda_{\min}) < \infty$. By Theorem A.2–A.3, the asymptotic late-time algebra is **Type $\mathrm{II}_1$** with the unimodular clock $(\tilde s, X = -S_{\mathrm{dS}})$ serving as the sole surviving asymptotic clock.
+   - [DERIVED HERE] The assumed shared HT packet with $\Delta\Lambda\le\Lambda_{\rm obs}$ gives patch-volume smearing $1.8\times10^{98}$ in the stated inflation benchmark. [CONJECTURE] An inflaton-to-HT clock handover and a final Type $\mathrm{II}_1$ algebra require separate physical constructions.
+2. **Proposed handover [CONJECTURE]:**
+   - Chen–Penington construct a Type II∞ rolling-scalar algebra in their specified model.
+   - A bounded potential and imposed $\Lambda_{\min}>0$ can give a geometric horizon entropy ceiling.
+   - The physical algebra and evolution through reheating remain open.
 
 **Verification:** All numbers and ratios computed in `trackB_verify.py` §4.
 
@@ -82,17 +82,17 @@ In slow-roll inflation ($\varepsilon \ll 1$), Chen & Penington ([arXiv:2406.0211
 
 ## 3. Derived Bounds on $e$-Folds, TCC, and Scrambling Breakdown
 
-Can the Type $\mathrm{II}_1$ ceiling $S_H \le S_{\mathrm{dS}}(\Lambda_{\min})$ derive nontrivial bounds on inflation — in particular, the number of $e$-folds $N_{\mathrm{tot}}$ or the Trans-Planckian Censorship Conjecture (TCC)?
+[DERIVED HERE] At leading single-field slow roll, $dS_H/dN=2\varepsilon S_H\simeq2/\mathcal P_\zeta$. If $\mathcal P_\zeta<1$ throughout and an independent geometric ceiling $S_f\le S_{\max}$ is assumed, $N<(S_f-S_i)/2<S_{\max}/2$ recovers the earlier de Sitter entropy bound (0704.1814).
 
 ### Theorem B.3 (Non-Eternal $e$-Fold Ceiling vs. TCC & Scrambling Identity) [DERIVED HERE]
 
-1. *(Exact slow-roll entropy production):* During slow-roll inflation ($N = \ln a$, $\varepsilon = -\dot H/H^2$, $\mathcal{P}_\zeta = \frac{GH^2}{\pi\varepsilon}$), the apparent-horizon entropy grows monotonically at the exact rate (`trackB_verify.py` §2):
-   $$\frac{dS_H}{dN} = 2\varepsilon\,S_H = \frac{2}{\mathcal{P}_\zeta(N)}.$$
+1. *Use the leading single-field slow-roll power spectrum and the exact geometric entropy derivative:*
+   $$\frac{dS_H}{dN}=2\varepsilon S_H\simeq\frac{2}{\mathcal P_\zeta(N)}.$$
    At CMB scales ($\mathcal{P}_\zeta \approx 2.1 \times 10^{-9}$), $\frac{dS_H}{dN} \approx 9.52 \times 10^8$ nats per $e$-fold.
-2. *(Type $\mathrm{II}_1$ non-eternal $e$-fold ceiling):* Requiring non-eternal slow roll ($\mathcal{P}_\zeta(N) < 1$, so classical rolling beats quantum diffusion) yields $\frac{dS_H}{dN} > 2$ everywhere during inflation. Integrating from $N = 0$ to $N_{\mathrm{tot}}$ and applying the Type $\mathrm{II}_1$ entropy ceiling $S_H(t_f) \le S_{\mathrm{dS}}(\Lambda_{\min})$ proves:
+2. *Assume non-eternal slow roll throughout and a geometric upper bound on final entropy:*
    $$N_{\mathrm{tot}} = \frac{1}{2}\int_{S_H(t_i)}^{S_H(t_f)} \mathcal{P}_\zeta(S)\, dS < \frac{1}{2}\big(S_H(t_f) - S_H(t_i)\big) < \frac{1}{2}\,S_{\mathrm{dS}}(\Lambda_{\min}).$$
-   *(This recovers the Arkani-Hamed et al. de Sitter entropy bound on non-eternal inflation directly from the finite Type $\mathrm{II}_1$ trace ceiling.)*
-3. *(Sharp negative result — Type $\mathrm{II}_1$ does NOT imply TCC):* The TCC bound ([Bedroya & Vafa, arXiv:1909.11063](https://arxiv.org/abs/1909.11063)) is $e^{N_{\mathrm{TCC}}} \le M_{\mathrm{Pl}}/H$, i.e. $N_{\mathrm{TCC}} = \ln(M_{\mathrm{Pl}}/H)$. Rewriting $S_H = \pi/(GH^2) = 8\pi^2 M_{\mathrm{Pl}}^2/H^2$ gives the **exact identity** (`trackB_verify.py` §2):
+   This is a conditional recovery of the earlier entropy bound.
+3. [DERIVED HERE] Defining $N_{\rm scr}=\ln S_H$ and $N_{\rm TCC}=\ln(\bar M_P/H)$ gives $N_{\rm scr}=2N_{\rm TCC}+\ln(8\pi^2)$. [CONJECTURE] A dynamical identification with 4D scrambling requires a separate calculation.
    $$N_{\mathrm{scr}} \equiv \ln S_H = 2\,N_{\mathrm{TCC}} + \ln(8\pi^2) \approx 2\,N_{\mathrm{TCC}} + 4.369.$$
    Comparing the three scales across cosmic epochs (`trackB_verify.py` §4):
 
@@ -106,7 +106,7 @@ Can the Type $\mathrm{II}_1$ ceiling $S_H \le S_{\mathrm{dS}}(\Lambda_{\min})$ d
 
 **Key Insight:**
 - Type $\mathrm{II}_1$ finiteness ($S_H \le S_{\mathrm{dS}}(\Lambda_{\min})$) only enforces a **linear-in-$S_H$** ceiling on non-eternal inflation, which is exponentially weaker than TCC and places no practical constraint on standard 50–60 $e$-fold inflation.
-- Conversely, **scrambling breakdown of the static-patch KMS/crossed-product algebra** (Cui & Kolchmeyer, [arXiv:2607.13665](https://arxiv.org/abs/2607.13665)) occurs at $t_{\mathrm{scr}} = H^{-1}\ln S_H$, giving $N_{\mathrm{scr}} = 2\,N_{\mathrm{TCC}} + 4.37$ — the **exact logarithmic scaling of TCC** (within a factor of 2)! If one demands that a single static-patch semiclassical algebra not exceed its scrambling time during inflation ($N \le N_{\mathrm{scr}}$), one recovers a TCC-strength bound ($H_{\mathrm{inf}} \lesssim 10^9\text{ GeV}$ for $N \approx 48$, ruling out observable $r \gtrsim 10^{-10}$). However, this is an additional hypothesis about single-patch algebraic coherence, *not* a theorem of the UOC/Type $\mathrm{II}_1$ framework alone (and in Chen–Penington's global/rolling description, super-horizon modes exit the patch and decohere into classical curvature perturbations rather than staying inside one static patch).
+- [DERIVED HERE] Defining $N_{\rm scr}=\ln S_H$ and $N_{\rm TCC}=\ln(\bar M_P/H)$ gives $N_{\rm scr}=2N_{\rm TCC}+\ln(8\pi^2)$. [CONJECTURE] A dynamical identification with 4D scrambling requires a separate calculation.
 
 ---
 
@@ -142,9 +142,9 @@ Evaluating this bound for Planck 2018 parameters ($h = 0.6736$, $\Omega_m = 0.31
 |---|---|---|
 | Exact FRW extended first law $\delta S_H = -\beta_H V_H(\delta\rho_m + \delta\Lambda/8\pi G)$ | **[DERIVED HERE — PROVED]** | `trackB_verify.py` §1 |
 | Exact Hayward unified first law $dE_{\mathrm{MS}} = W dV_H - T_{\mathrm{Hay}} dS_H$ (all $\varepsilon$) | **[DERIVED HERE — PROVED]** | `trackB_verify.py` §1 |
-| Single-patch unimodular clock smeared by $10^{98}$ during inflation; two-clock handover required | **[DERIVED HERE — PROVED]** | `trackB_verify.py` §4 |
-| Bounded $V(\phi)\ge 0$ + $\Lambda \ge \Lambda_{\min}>0$ closes Chen–Penington $\mathrm{II}_\infty \to \mathrm{II}_1$ | **[DERIVED HERE]** | §2 |
-| Type $\mathrm{II}_1$ non-eternal bound $N_{\mathrm{tot}} < S_{\mathrm{dS}}/2$ (does NOT imply TCC) | **[DERIVED HERE — PROVED]** | `trackB_verify.py` §2,4 |
-| Exact scrambling–TCC identity $N_{\mathrm{scr}} = \ln S_H = 2N_{\mathrm{TCC}} + \ln(8\pi^2)$ | **[DERIVED HERE — PROVED]** | `trackB_verify.py` §2 |
+| Single-patch smearing estimate | **[DERIVED HERE], conditional** | `trackB_verify.py` §4 |
+| Physical clock handover and Type II₁ algebra | **[CONJECTURE]** | §2 |
+| Entropy bound with leading slow roll and a geometric cap | **[DERIVED HERE], conditional** | §3 |
+| Logarithm identity for the defined scales | **[DERIVED HERE]** | §3 |
 | Comoving unimodular classicality bound reproduces Afshordi–Magueijo ($T_{\mathrm{cl}} \approx 3.1\times 10^{11}\text{ GeV}$) | **[DERIVED HERE — PROVED]** | `trackB_verify.py` §3–4 |
 | Non-quasi-dS ($\varepsilon = O(1)$) operator algebra for radiation/matter FRW | **[OPEN]** | No Killing vector or KMS state |

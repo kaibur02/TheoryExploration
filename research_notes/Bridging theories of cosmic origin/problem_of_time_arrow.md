@@ -136,7 +136,7 @@ No proposal derives time's direction from first principles alone. The operator-a
   - [Banks, Nucl. Phys. B249, 332 (1985)](https://doi.org/10.1016/0550-3213(85)90020-3)
   - [Kiefer & Singh, PRD 44, 1067 (1991)](https://doi.org/10.1103/PhysRevD.44.1067)
   - Born–Oppenheimer framing (gravity = "nuclei", matter = "electrons") and the remark that WKB time "cannot be defined globally": [Kiefer gr-qc/9405039](https://arxiv.org/pdf/gr-qc/9405039)
-  - [Kiefer, gr-qc/0611007](https://arxiv.org/pdf/gr-qc/0611007)
+  - [Edward Anderson, gr-qc/0611007](https://arxiv.org/pdf/gr-qc/0611007) [RETRACTED: original attribution to Kiefer was incorrect, 2026-12-07, see ERRATA E-13]
   - [review arXiv:2307.12102](https://arxiv.org/pdf/2307.12102)
 - History: the idea is in DeWitt (1967) and was developed canonically by Banks (1985). [Chua & Callender, "No time for time from no-time", arXiv:2303.14854](https://arxiv.org/pdf/2303.14854).
 - Arrow from WDW (Zeh; Kiefer–Zeh) **[CONJECTURE]**:
@@ -210,7 +210,7 @@ The trinity and QRF work have largely tamed the technical objections to relation
   - Zeh: the Janus point is equivalent to an entropy minimum, so it does not remove the need for a special condition. [Zeh](https://www.thp.uni-koeln.de/gravitation/zeh/JanusPoint.pdf)
   - BKM claim it is generic. [arXiv:1409.0917](https://web3.arxiv.org/pdf/1409.0917)
 - **Boltzmann brains** remain a live constraint on any Λ > 0 cosmology with long-lived vacua. [arXiv:1305.3836](https://arxiv.org/pdf/1305.3836); [hep-th/0410270](https://arxiv.org/abs/hep-th/0410270)
-- **Observer dependence of entropy** (new, see Q3): the gravitational entropy defined by crossed products depends on which observer/QRF is used. [Kirklin et al., arXiv:2405.00114](https://arxiv.org/pdf/2405.00114)
+- **Observer dependence of entropy** (new, see Q3): the gravitational entropy defined by crossed products depends on which observer/QRF is used. [De Vuyst, Eccles, Höhn and Kirklin, arXiv:2405.00114](https://arxiv.org/pdf/2405.00114)
 - **Closed-universe triviality**: gravitational path-integral and quantum-extremal-surface arguments suggest the Hilbert space of a closed universe is one-dimensional. Harlow–Usatyuk–Zhao propose that an observer inside nonetheless experiences an effective Hilbert space of dimension ≈ e^{S_Ob}. [arXiv:2501.02359](https://arxiv.org/html/2501.02359v2); [JHEP 02 (2026) 108](https://link.springer.com/article/10.1007/JHEP02(2026)108); [Quanta coverage, Nov 2025](https://www.quantamagazine.org/cosmic-paradox-reveals-the-awful-consequence-of-an-observer-free-universe-20251119/)
   - Quanta notes the framework's limitation regarding the "anti-de Sitter" setting.
 

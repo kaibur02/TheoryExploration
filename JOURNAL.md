@@ -15,3 +15,11 @@ Three phases in one day of agent time means much of this has not been independen
 ## 2026-12-06 — New manager; worker rules; validity audit started
 - A new manager (Claude) took over coordination. Added `AGENTS.md` (worker rules: claim labels, evidence rules, records, report block) and this journal.
 - Started an independent audit of Phases 1–3: do the verification scripts actually compute what they claim, do the cited arXiv papers exist and say what is attributed to them, and are the headline numbers reproducible. Results will be logged below and in `ERRATA.md`.
+
+
+## 2026-12-07 — R1, Phase 1–3 audit applied
+
+- Base commit `256c4fd`. Applied the three audit ledgers to the three reports, affected research notes, README, HANDOVER and new ERRATA.
+- The audit reproduced the classical geometry and canonical maps, the linear first-law coefficient, the sampled everpresent-Λ penalties and the fit values or evaluations of the current code.
+- The universal everpresent-Λ bound and finite nonlinear widths for the audited unbounded supports fell. The quantum-algebra identifications remain conjectural. Track D forecast and Track E likelihood interpretations are conditional.
+- The audits recorded nine verifier passes. R1 used text-only checks because the suite reruns fits.
