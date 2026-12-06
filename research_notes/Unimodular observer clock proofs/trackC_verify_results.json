@@ -1,0 +1,12 @@
+{
+  "krt_div_omega_check": true,
+  "ads_sch_first_law_check": true,
+  "ads_sch_smarr_check": true,
+  "ds_smarr_check": true,
+  "ds_diamond_ckv_exact": true,
+  "V_zeta_closed_form": "2*pi*ell**2*(R*(-R**2 + 3*ell**2) - 3*ell**2*sqrt(-R**2 + ell**2)*asin(R/ell))/(3*R)",
+  "V_zeta_small_R_coeff": "4*pi/15",
+  "V_zeta_horizon_limit": "4*pi*ell**4/3",
+  "V_spatial_over_V_xi_at_horizon": 2.356194490192345,
+  "jacobson_visser_ratio_exact": "-1"
+}
