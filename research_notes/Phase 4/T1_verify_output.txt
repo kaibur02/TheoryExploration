@@ -1,0 +1,60 @@
+========================================================================
+§1. GLOBAL dS4 so(1,4) KILLING ALGEBRA & KOMAR GAUGE IDENTITY (THEOREM 1)
+========================================================================
+  [PASS] All 10 so(1,4) Killing vectors satisfy L_xi g^(0) = 0 identically.
+  [PASS] int_{S^3} iota_xi eps^(0) = 0 for all 10 Killing vectors (arbitrary tau).
+  [PASS] Exact Komar gauge identity d(omega_xi) = iota_xi eps^(0) verified across all 40 components of all 10 KVs.
+  [PASS] Static-patch split: int_PR = +4*pi*ell**3/3, int_PL = -4*pi*ell**3/3, int_B omega = +4*pi*ell**3/3, sum = 0.
+
+========================================================================
+§2. SECOND-ORDER TAUB DECOUPLING & VARIABLE-BETA INTERTWINER (THEOREM 1)
+========================================================================
+  [PASS] 2nd-order Einstein identity G^(2)[h_tilde] + L1*h_tilde = G^(2)[h_phys] - (L1^2/L0)*g^(0) verified on propagating 4D TT graviton (5 nonzero G^(2) upper-tri components).
+  [PASS] Variable-beta intertwiner check (M_4 x I): b1!=b2 => ker_dim=0 (min sval=1.6622); b1=b2 => ker_dim=4 (commutant of h).
+
+========================================================================
+§3. so(1,4) COHOMOLOGY & COADJOINT ORBIT DIMENSION >= 6 (THEOREM 2A)
+========================================================================
+  [PASS] Killing form K = diag(6^4, (-6)^6), det(K) = 60466176 != 0 (semisimple).
+  [PASS] Chevalley-Eilenberg cohomology: dim H^1 = 0, dim Z^2 = 10 = dim B^2 => dim H^2 = 0.
+  [PASS] Real so(1,4) has no non-zero X with X^2 = 0: (X^2)^0_0 = sum(B_i^2), Tr(R^2) = -2 sum(R_ij^2).
+    Case 1a: Pure boost (a B1): dim O = 6 (centralizer dim = 4)
+    Case 1b: Boost + orthogonal rotation (a B1 + b R23): dim O = 8 (centralizer dim = 2)
+    Case 2a: Single rotation (b R12): dim O = 6 (centralizer dim = 4)
+    Case 2b: Equal double rotation (b(R12 + R34)): dim O = 6 (centralizer dim = 4)
+    Case 2c: Distinct double rotation (b1 R12 + b2 R34): dim O = 8 (centralizer dim = 2)
+    Case 3a: Pure 3-block nilpotent (B1 + R12): dim O = 6 (centralizer dim = 4)
+    Case 3b: Nilpotent + orthogonal rotation (B1 + R12 + b R34): dim O = 8 (centralizer dim = 2)
+  [PASS] Exact minimum non-zero coadjoint orbit dim of so(1,4) = 6 (> 2 HT, > 4 bi-unimodular); 5000 random/sparse trials min = 6.
+  [PASS] Dimension scaling min dim O(so(1,d)) = 2(d-1): {'d=2': 2, 'd=3': 4, 'd=4': 6}.
+
+========================================================================
+§4. BOOST-SPECTRUM OBSTRUCTION & TIGHTNESS COUNTEREXAMPLES (THEOREM 2B)
+========================================================================
+  [PASS] Exact identities: Ad(exp(pi R12))(B1) = -B1, Ad(exp(s E_+))(B1) = B1 - s E_+, [E_+, E_-] = 2 B1.
+  [PASS] Non-unitary tightness check (5D rep): ||B1||=1.00, ||Ad(exp(50 E_+))(B1)||=70.72 (norm grows linearly in |s|).
+  [PASS] Unitary principal-series rep of so(1,2) on L^2(R): skew-adjointness, exact brackets, and spec(B1_hat) = R verified.
+
+========================================================================
+§5. PAULI / DEFICIENCY-INDEX OBSTRUCTION ON Lambda > 0 (THEOREM 3, E-21)
+========================================================================
+  [PASS] Exact unitary equivalence U * op_formal * U^-1 = i d/dy for Killing (tau, Q).
+  [PASS] Exact unitary equivalence U * op_formal * U^-1 = i d/dy for Modular (s_tilde, X).
+  [PASS] Deficiency indices on (-inf, Q_*): ||e^y||^2 = exp(2*Q_star)/2 < inf (n_+=1), ||e^-y||^2 = oo (n_-=0) => NO self-adjoint extension.
+  [PASS] Periodic extension on [0, 2.0]: <Q>=0.2000, <e^{i u tau_0} Q e^{-i u tau_0}>=1.7000 vs Weyl=-0.3000 (discrepancy = 2.0000 = L).
+
+========================================================================
+§6. STATIC-PATCH MONOPOLE RESTRICTION vs SO(3) & ell>=1 EDGE MODES (THM 4)
+========================================================================
+  [PASS] All 3 SO(3) rotations have iota_Y eps|_{Sigma_R} = 0, A_3|_B = 0, and L_Y A_3 = 0.
+  [PASS] Monopole (ell=0) gives V_xi = 4*pi*ell**3/3; all 24 higher boost supertranslations (ell=1..4) have identically zero static-patch HT charge.
+
+========================================================================
+§7. BI-UNIMODULAR KILLING NON-INTEGRABILITY (THEOREM 5, CLOSING E-55)
+========================================================================
+  [PASS] Unit Killing lapse non-closure: d(iota_{v_K} omega_bi) = (-sqrt(2)/(2*sqrt(K)*sqrt(-X))) dK ^ dX = -(1/(2 K beta)) dK ^ dX != 0.
+  [PASS] Integrability criterion d(iota_{v_N} omega_bi) = 0 <=> N(X,K) = beta(X,K) f(X) verified.
+
+========================================================================
+ALL P4-T1 CHECKS PASSED (48.65s). Saved /mnt/data/Projects/TheoryExploration-repo/research_notes/Phase 4/T1_verify_results.json
+========================================================================

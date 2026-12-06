@@ -1,0 +1,68 @@
+{
+  "section1_global_ds4": {
+    "killing_vectors_verified": 10,
+    "global_S3_integrals_all_zero": true,
+    "komar_components_verified": 40,
+    "int_PR_xi_static": "4*pi*ell**3/3",
+    "int_PL_xi_static": "-4*pi*ell**3/3",
+    "int_B_omega_static": "4*pi*ell**3/3"
+  },
+  "section2_taub_and_intertwiner": {
+    "tt_graviton_nonzero_G2_components": 5,
+    "second_order_scale_identity_exact": true,
+    "intertwiner_distinct_beta_ker_dim": 0,
+    "intertwiner_distinct_beta_min_sval": 1.66216
+  },
+  "section3_so14_cohomology_orbits": {
+    "det_killing_form": 60466176,
+    "dim_H1": 0,
+    "dim_H2": 0,
+    "X_squared_zero_implies_zero": true,
+    "orbit_dims_by_class": {
+      "Case 1a: Pure boost (a B1)": 6,
+      "Case 1b: Boost + orthogonal rotation (a B1 + b R23)": 8,
+      "Case 2a: Single rotation (b R12)": 6,
+      "Case 2b: Equal double rotation (b(R12 + R34))": 6,
+      "Case 2c: Distinct double rotation (b1 R12 + b2 R34)": 8,
+      "Case 3a: Pure 3-block nilpotent (B1 + R12)": 6,
+      "Case 3b: Nilpotent + orthogonal rotation (B1 + R12 + b R34)": 8
+    },
+    "min_orbit_dim_so14": 6,
+    "min_random_sparse_rank": 6,
+    "min_orbit_dim_scaling": {
+      "d=2": 2,
+      "d=3": 4,
+      "d=4": 6
+    }
+  },
+  "section4_boost_spectrum": {
+    "boost_flip_identity": true,
+    "affine_scaling_identity": true,
+    "non_unitary_5d_norm_at_s50": 70.717749,
+    "unitary_principal_series_spec_R": true
+  },
+  "section5_pauli_deficiency": {
+    "unitary_equivalence_Killing_and_Modular": true,
+    "deficiency_indices_unbounded_IR": [
+      1,
+      0
+    ],
+    "periodic_extension_Q_orig": 0.2,
+    "periodic_extension_Q_shifted": 1.7,
+    "weyl_prediction": -0.3,
+    "weyl_violation_magnitude": 2.0
+  },
+  "section6_static_patch_multipoles": {
+    "so3_rotations_zero_charge": true,
+    "monopole_V_xi": "4*pi*ell**3/3",
+    "higher_harmonic_modes_verified_zero": 24
+  },
+  "section7_biunimodular_E55": {
+    "beta_XK_verified": "sqrt(2)*sqrt(-X)/(2*sqrt(K))",
+    "unit_lapse_d_iota_v_omega_coeff": "-sqrt(2)/(2*sqrt(K)*sqrt(-X))",
+    "matches_minus_1_over_2Kbeta": true,
+    "modular_lapse_integrable": true
+  },
+  "status": "PASS",
+  "elapsed_seconds": 48.65
+}
