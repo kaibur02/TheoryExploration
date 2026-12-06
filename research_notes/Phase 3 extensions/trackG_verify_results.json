@@ -22,11 +22,16 @@
     "asymptotic_k2_deficit": "1/S_max",
     "asymptotic_k2_var": "S_max**(-2)",
     "num_check_S100_deficit": 0.01,
-    "num_check_S100_std": 0.01
+    "num_check_S100_std": 0.01,
+    "num_check_S100_Lam_excess_Lmax1e10": 0.010312638741785552
   },
   "bounded_sigma_check": {
     "tanh_critical_Lam_over_Mpl2": 118.43525281307231,
     "observed_exponent_ratio": 7.511228133672023e+121,
-    "tanh_regulates_WG_divergence": false
+    "tanh_regulates_continuous_WG_divergence": false,
+    "compact_U1_T2_leaves_s_mod_invariant": true,
+    "compact_U1_T2_plus_bounded_tanh_automatic_kmax2": true,
+    "example_n_max": 4,
+    "example_kmax2_over_Mpl2": 1.2136064281915577
   }
 }

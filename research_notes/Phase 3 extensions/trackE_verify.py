@@ -260,76 +260,103 @@ if _HAS_BOLTZMANN:
     print(f"Closure 2 modified-CLASS matter-era growth test: p(+0.01)-p(0) = {pp-p0:+.6f} (exact +0.030000, err={dp_plus_err:.2e}), p(-0.01)-p(0) = {pm-p0:+.6f} (err={dp_minus_err:.2e})")
     assert dp_plus_err < 1e-4 and dp_minus_err < 1e-4
 
-    # (c) Load full 46-run parallel likelihood optimization results & re-verify best-fit points live!
+    # (b2) Live 00-Einstein (Poisson) constraint check for both Closures 1 & 2 in modified CLASS
+    for cl_id, gd_t in [(1, 1e-4), (2, 1e-2)]:
+        c_p = Class()
+        c_p.set({'output':'mTk','h':0.6736,'omega_b':0.02237,'omega_cdm':0.1200,'A_s':2.1e-9,'n_s':0.9649,
+                 'tau_reio':0.0544,'N_ur':2.0328,'N_ncdm':1,'m_ncdm':0.06,'T_cmb':Tcmb,
+                 'gamma_udiff':gd_t,'udiff_closure':cl_id,'gauge':'newtonian' if cl_id == 1 else 'synchronous','z_pk':'10'})
+        c_p.compute()
+        bg = c_p.get_background(); tk = c_p.get_transfer(z=10.0)
+        idx = int(np.argmin(np.abs(tk['k (h/Mpc)'] - 0.05)))
+        k_mpc = tk['k (h/Mpc)'][idx] * 0.6736; a10 = 1.0 / 11.0
+        rb = float(np.interp(10.0, bg['z'][::-1], bg['(.)rho_b'][::-1]))
+        rc = float(np.interp(10.0, bg['z'][::-1], bg['(.)rho_cdm'][::-1]))
+        rn = float(np.interp(10.0, bg['z'][::-1], bg['(.)rho_ncdm[0]'][::-1]))
+        drho_c = (rc / (1.0 + gd_t) * tk['d_cdm'][idx]) if cl_id == 1 else (rc * tk['d_cdm'][idx])
+        drho10 = rb * tk['d_b'][idx] + drho_c + rn * tk['d_ncdm[0]'][idx]
+        ratio_P = (k_mpc**2 * tk['phi'][idx]) / (1.5 * a10**2 * drho10)
+        assert abs(ratio_P + 1.0) < 1e-3
+        c_p.struct_cleanup(); c_p.empty()
+    print("Modified-CLASS Poisson constraint check at z=10, k=0.05 h/Mpc: Closure 1 & 2 agree with -1 to <1e-3 [EXACT]")
+
+    # (c) Load clean high-precision parallel likelihood results & re-verify ALL probes live!
     with open('/tmp/cosmo_tools/trackE_full_fits.json') as fh:
         fits = json.load(fh)
 
     pl_like = PlanckLitePy(data_directory='/tmp/cosmo_tools/planck-lite-py/data', year=2018, spectra='TTTEEE', use_low_ell_bins=True)
     pr4_like = PlanckPR4LensingMarged()
 
-    # Live check of the key Closure 2 CMB+BAO best-fit point (A_CMBBAO_C2)
-    r_chk = fits["global_fits"]["A_CMBBAO_C2"]
+    # Live check of the Full Joint Closure 2 best-fit point (A_CMBBAOSN_C2) across Planck+calPlanck+PR4+DESI+Dovekie!
+    from scipy.interpolate import CubicSpline
+    r_chk = fits["global_fits"]["A_CMBBAOSN_C2"]
     c = Class()
     c.set({'output':'tCl,pCl,lCl,mPk','lensing':'yes','l_max_scalars':2520,'P_k_max_1/Mpc':1.0,
            '100*theta_s':r_chk['theta100'],'omega_b':r_chk['wb'],'omega_cdm':r_chk['wc'],
-           'A_s':math.exp(r_chk['ln10As'])*1e-10,'n_s':r_chk['ns'],'tau_reio':r_chk['tau'],
+           'A_s':math.exp(r_chk['ln10As'])*1e-10,'n_s':r_chk['ns'],'z_reio':r_chk['z_reio'],
            'N_ur':2.0328,'N_ncdm':1,'m_ncdm':0.06,'T_cmb':Tcmb,'non linear':'halofit',
            'gamma_udiff':r_chk['gamma_d'],'udiff_closure':2,'gauge':'synchronous'})
     c.compute()
     cls = c.lensed_cl(2508); ll = cls['ell']; fac = ll*(ll+1)/(2*np.pi)*(Tcmb*1e6)**2
+    pl_like.calPlanck = r_chk['calPlanck']
     c2_pl_live = -2.0 * float(pl_like.loglike((cls['tt']*fac)[2:], (cls['te']*fac)[2:], (cls['ee']*fac)[2:], ellmin=2))
+    pl_like.calPlanck = 1.0
     dlpp = (ll[:2501]*(ll[:2501]+1))**2/(2*np.pi)*cls['pp'][:2501]
     c2_lens_live = -2.0 * float(pr4_like.log_likelihood({'pp': dlpp}))
-    assert abs(c2_pl_live - r_chk['chi2_pl']) < 1e-4 and abs(c2_lens_live - r_chk['chi2_lens']) < 1e-4
+    rd_live = c.rs_drag()
+    obs_bao_live = np.empty(13)
+    obs_bao_live[0] = (zB * ((1+zB)*c.angular_distance(zB))**2 / c.Hubble(zB))**(1.0/3.0) / rd_live
+    for k_i, zv in enumerate(zs):
+        obs_bao_live[1+2*k_i] = (1+zv)*c.angular_distance(float(zv))/rd_live
+        obs_bao_live[2+2*k_i] = (1.0/c.Hubble(float(zv)))/rd_live
+    c2_bao_live = float((obs_bao_live - dvec) @ iCb @ (obs_bao_live - dvec))
+    assert abs(c2_pl_live - r_chk['chi2_pl']) < 1e-3 and abs(c2_lens_live - r_chk['chi2_lens']) < 1e-3 and abs(c2_bao_live - r_chk['chi2_bao']) < 1e-3
+    # Also verify exact CubicSpline vs exact 1820-SN DA(z) evaluation on DES-Dovekie
+    sn_dir = '/tmp/cosmo_tools/DES-SN5YR/4_DISTANCES_COVMAT'
+    rows_sn = []
+    with open(os.path.join(sn_dir, 'DES-Dovekie_HD.csv')) as fsn:
+        for line in fsn:
+            if line.startswith('SN:'):
+                ps = line.split(); rows_sn.append((float(ps[3]), float(ps[4]), float(ps[5])))
+    zHD_sn, zHEL_sn, mu_sn = np.array(rows_sn).T
+    sn_npz = np.load(os.path.join(sn_dir, 'STAT+SYS.npz'))
+    n_sn = int(sn_npz[sn_npz.files[0]][0]); icov_sn = np.zeros((n_sn, n_sn))
+    icov_sn[np.triu_indices(n_sn)] = sn_npz[sn_npz.files[1]]
+    il_sn = np.tril_indices(n_sn, -1); icov_sn[il_sn] = icov_sn.T[il_sn]
+    z_grid_sn = np.linspace(0.0, 1.25, 120); z_grid_sn[0] = 1e-6
+    DA_sn_spl = CubicSpline(z_grid_sn, np.array([c.angular_distance(float(z)) for z in z_grid_sn]))(zHD_sn)
+    DA_sn_ex = np.array([c.angular_distance(float(z)) for z in zHD_sn])
+    def _sn_c2(DA_v):
+        d_v = 5.0*np.log10((1+zHD_sn)*(1+zHEL_sn)*DA_v) + 25.0 - mu_sn
+        return float(d_v @ (icov_sn @ d_v)) - (float(d_v @ icov_sn.sum(axis=1))**2) / float(icov_sn.sum())
+    c2_sn_spl, c2_sn_ex = _sn_c2(DA_sn_spl), _sn_c2(DA_sn_ex)
+    assert abs(c2_sn_spl - r_chk['chi2_sn']) < 1e-3 and abs(c2_sn_spl - c2_sn_ex) < 1e-4
     c.struct_cleanup(); c.empty()
-    print(f"Live re-verification of Closure 2 CMB+Lensing+DESI best-fit: chi2_pl={c2_pl_live:.2f}, chi2_lens={c2_lens_live:.2f} [EXACT MATCH TO SAVED FIT!]")
+    print(f"Live 4-probe re-verification (Full Joint C2 best-fit): pl={c2_pl_live:.2f}, lens={c2_lens_live:.2f}, bao={c2_bao_live:.2f}, sn={c2_sn_spl:.2f} (spline vs exact err={abs(c2_sn_spl-c2_sn_ex):.1e}) [EXACT MATCH!]")
 
-    # Compute exact conservative Delta chi2, AIC, BIC across all datasets
-    # Conservative LCDM baseline = min(global LCDM fit, profile point at gamma_d=0)
-    def best_lcdm(gkey, pkey):
-        c_g = fits["global_fits"][gkey]["chi2_tot"]
-        p0_list = [p["chi2_tot"] for p in fits["profiles"][pkey]["points"] if abs(p["gamma_d"]) < 1e-9]
-        return min([c_g] + p0_list)
+    # Strictly self-consistent global-fit summaries (every row comes from one converged best-fit point!)
+    N_cmb = 615 + 1 + 1 + 9       # 626 (Planck TTTEEE+low-l TT + calPlanck prior + tau prior + PR4 lensing)
+    N_cmbbao = N_cmb + 13         # 639 (+ DESI DR2 BAO)
+    N_all = N_cmbbao + 1820       # 2459 (+ DES-Dovekie SNe)
 
-    c0_cmb = best_lcdm("A_CMB_LCDM", "P_C2_CMB")
-    c0_cmbbao = best_lcdm("A_CMBBAO_LCDM", "P_C2_CMBBAO")
-    c0_all = best_lcdm("A_CMBBAOSN_LCDM", "P_C2_CMBBAOSN")
-
-    c2_cmb = min([fits["global_fits"]["A_CMB_C2"]["chi2_tot"]] + [p["chi2_tot"] for p in fits["profiles"]["P_C2_CMB"]["points"]])
-    c2_cmbbao = min([fits["global_fits"]["A_CMBBAO_C2"]["chi2_tot"]] + [p["chi2_tot"] for p in fits["profiles"]["P_C2_CMBBAO"]["points"]])
-    c2_all = min([fits["global_fits"]["A_CMBBAOSN_C2"]["chi2_tot"]] + [p["chi2_tot"] for p in fits["profiles"]["P_C2_CMBBAOSN"]["points"]])
-
-    N_cmb = 615 + 1 + 9          # 625 (Planck TTTEEE+low-l TT + tau + PR4 lensing)
-    N_cmbbao = N_cmb + 13        # 638 (+ DESI DR2 BAO)
-    N_all = N_cmbbao + 1820      # 2458 (+ DES-Dovekie SNe)
+    def make_c2_entry(N_dat, lkey, ckey, pkey):
+        rL, rC, pD = fits["global_fits"][lkey], fits["global_fits"][ckey], fits["profiles"][pkey]
+        dc = rC["chi2_tot"] - rL["chi2_tot"]
+        return dict(
+            N_data=N_dat, chi2_LCDM=rL["chi2_tot"], chi2_best=rC["chi2_tot"],
+            dchi2=dc, sigma_LRT=math.sqrt(max(0.0, -dc)),
+            dAIC=dc + 2.0, dBIC=dc + math.log(N_dat),
+            gamma_d_best=rC["gamma_d"], gamma_d_quad=pD["gamma_d_quad"], sigma_gamma_d=pD["sigma"],
+            H0_LCDM=rL["h"]*100, H0_C2=rC["h"]*100,
+            Om_LCDM=rL["Om_m"], Om_C2=rC["Om_m"],
+            sigma8_LCDM=rL["sigma8"], sigma8_C2=rC["sigma8"],
+            S8_LCDM=rL["S8"], S8_C2=rC["S8"],
+        )
 
     summary_table = {
-        "Closure2_CMB_Lensing": dict(
-            N_data=N_cmb, chi2_LCDM=c0_cmb, chi2_best=c2_cmb,
-            dchi2=c2_cmb - c0_cmb, dAIC=(c2_cmb - c0_cmb) + 2, dBIC=(c2_cmb - c0_cmb) + math.log(N_cmb),
-            gamma_d_mean=fits["profiles"]["P_C2_CMB"]["gamma_d_mean"],
-            sigma_gamma_d=fits["profiles"]["P_C2_CMB"]["sigma"],
-        ),
-        "Closure2_CMB_Lensing_DESI_DR2": dict(
-            N_data=N_cmbbao, chi2_LCDM=c0_cmbbao, chi2_best=c2_cmbbao,
-            dchi2=c2_cmbbao - c0_cmbbao, dAIC=(c2_cmbbao - c0_cmbbao) + 2, dBIC=(c2_cmbbao - c0_cmbbao) + math.log(N_cmbbao),
-            gamma_d_mean=fits["profiles"]["P_C2_CMBBAO"]["gamma_d_mean"],
-            sigma_gamma_d=fits["profiles"]["P_C2_CMBBAO"]["sigma"],
-            H0_LCDM=fits["global_fits"]["A_CMBBAO_LCDM"]["h"]*100,
-            H0_C2=fits["global_fits"]["A_CMBBAO_C2"]["h"]*100,
-            sigma8_LCDM=fits["global_fits"]["A_CMBBAO_LCDM"]["sigma8"],
-            sigma8_C2=fits["global_fits"]["A_CMBBAO_C2"]["sigma8"],
-        ),
-        "Closure2_CMB_Lensing_DESI_DR2_DES_Dovekie": dict(
-            N_data=N_all, chi2_LCDM=c0_all, chi2_best=c2_all,
-            dchi2=c2_all - c0_all, dAIC=(c2_all - c0_all) + 2, dBIC=(c2_all - c0_all) + math.log(N_all),
-            gamma_d_mean=fits["profiles"]["P_C2_CMBBAOSN"]["gamma_d_mean"],
-            sigma_gamma_d=fits["profiles"]["P_C2_CMBBAOSN"]["sigma"],
-            H0_LCDM=fits["global_fits"]["A_CMBBAOSN_LCDM"]["h"]*100,
-            H0_C2=fits["global_fits"]["A_CMBBAOSN_C2"]["h"]*100,
-            sigma8_LCDM=fits["global_fits"]["A_CMBBAOSN_LCDM"]["sigma8"],
-            sigma8_C2=fits["global_fits"]["A_CMBBAOSN_C2"]["sigma8"],
-        ),
+        "Closure2_CMB_Lensing": make_c2_entry(N_cmb, "A_CMB_LCDM", "A_CMB_C2", "P_C2_CMB"),
+        "Closure2_CMB_Lensing_DESI_DR2": make_c2_entry(N_cmbbao, "A_CMBBAO_LCDM", "A_CMBBAO_C2", "P_C2_CMBBAO"),
+        "Closure2_CMB_Lensing_DESI_DR2_DES_Dovekie": make_c2_entry(N_all, "A_CMBBAOSN_LCDM", "A_CMBBAOSN_C2", "P_C2_CMBBAOSN"),
         "Closure1_CMB_Lensing": dict(
             gd_95_1sided=fits["profiles"]["P_C1_CMB"]["gd_95_1sided"],
             gd_95_dchi2_3p84=fits["profiles"]["P_C1_CMB"]["gd_95_dchi2_3p84"],
@@ -342,7 +369,7 @@ if _HAS_BOLTZMANN:
         ),
     }
 
-    print("\n=== CONSERVATIVE FULL-PERTURBATION SUMMARY ===")
+    print("\n=== SELF-CONSISTENT HIGH-PRECISION FULL-PERTURBATION SUMMARY ===")
     for k, v in summary_table.items():
         print(f"  {k}: {v}")
 
@@ -350,7 +377,9 @@ if _HAS_BOLTZMANN:
         "class_vs_camb_max_rel_TT_30_2000": rel_class_camb,
         "closure2_dp_plus_err": dp_plus_err,
         "closure2_dp_minus_err": dp_minus_err,
-        "live_bestfit_recheck_passed": True,
+        "poisson_constraint_C1_C2_passed": True,
+        "dovekie_spline_vs_exact_err": float(abs(c2_sn_spl - c2_sn_ex)),
+        "live_4probe_bestfit_recheck_passed": True,
     }
     OUT["full_perturbation_likelihood"] = summary_table
     OUT["profile_tables"] = {

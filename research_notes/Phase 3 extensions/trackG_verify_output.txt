@@ -25,6 +25,7 @@ IR limit (Lambda_min -> 0+): oo;  Weak-gravity limit (k_max^2 -> oo, G -> 0+): o
 Exact <k_max^2 - k_ren^2>/k_max^2 (large S_max) = 1/S_max  (== 1/S_max!)
 Exact Var(k_ren^2/k_max^2) (large S_max)        = S_max**(-2)  (== 1/S_max^2!)
 Numerical check at S_max=100: deficit=0.01000000 (1/S=0.01000000), std=0.01000000
+2D <(Lam-Lmin)/Lmin> at S_max=100, Lmax/Lmin=1e10: 0.01031264 (1/S + 3/S^2 = 0.01030000; diverges log-UV only if Lmax=oo!)
 
 --- 4. Bounded odd sigma, sigma_hat Jacobian check ---
 For sigma_hat(y) = sigh0*tanh(y): dp2 * exp(S_dS) ~ exp[(24*pi^2/Lmin - 2/Mpl2)*k2]
@@ -32,9 +33,14 @@ Critical threshold: Lambda_min < 12*pi^2 * M_Pl^2 ~ 118.44 M_Pl^2 => DIVERGES!
 Observed universe: (24*pi^2/Lambda_obs) / (2/M_Pl^2) ~ 7.511e+121 >> 1
 => Bounded odd tanh(y) CANNOT regulate the weak-gravity (k2 -> oo) divergence!
 
+Compact U(1) second 3-form (T2 ~ T2 + q2, T1 non-compact): d(s_mod)/d(T2) = 0 [INVARIANT]
+  Quantizes p2 = sigma_hat(k2/M_Pl^2) in (2*pi/q2)*Z (NOT kappa_ren^2 linearly!).
+  With bounded sigma_hat = sigh0*tanh (e.g. q2*sigh0/(2*pi)=4.77): ONLY n_max=4 finite levels,
+  automatically forcing BOTH finite dim M_N(C) AND finite k_max^2/M_Pl^2 = 1.2136 < oo!
+
 Type classification summary:
   1. Unconstrained quantization of (eta, Pi_eta): M_UOC (x) B(L^2(R)) = II_1 (x) I_inf = Type II_inf
   2. Superselected kappa_ren^2 (abelian center):  int^oplus M_UOC(k2) -> Tr_grav finite iff Lam >= Lam_min > 0 AND k2 <= k_max^2 (G >= G_min > 0)
-  3. Compact/flux-quantized eta + k2 <= k_max^2:  M_UOC (x) M_N(C) = strict Type II_1 factor
+  3. Compact U(1) A_hat_3 (T2 ~ T2 + q2) + bounded sigma_hat: quantizes p2 in (2pi/q2)Z cap (-sigh0, sigh0) => finite N_2 & automatic k_max^2 < oo => M_UOC (x) M_{N_2}(C) = strict Type II_1 factor
 
 ALL TRACK G CHECKS PASSED.

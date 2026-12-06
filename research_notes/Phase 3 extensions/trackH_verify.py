@@ -19,8 +19,8 @@ Verifies:
    - Flaw 3: K3 (chi=24, delta_chi=+22, S_EH=0) unexcluded; requires S_K3 > 286
    - Flaw 4: Continuum Euclidean inputs & Lorentzian wormhole stability unproved
    - Flaw 5: FATAL sign contradiction in Euclidean GB self-weight (Sec. V.5):
-     * Standard Wick rotation (s_GB = -1): enhances K3 by exp(+44*pi*ab) = 1.15e60 at ab=1
-       (and K3/wormhole by exp(+48*pi*ab) = 3.31e65), CONTRADICTING "reinforces Sec. V.4"!
+     * Standard Wick rotation (s_GB = -1): enhances K3 by exp(+44*pi*ab) = 1.08e60 at ab=1
+       (and K3/wormhole by exp(+48*pi*ab) = 3.09e65), CONTRADICTING "reinforces Sec. V.4"!
      * Opposite sign (s_GB = +1): S_tot = S_1 - 4*pi*ab < 0 runaway wormhole instability for
        ab > S_1/(4*pi) = 22.76 (invalidating the ab = 10^2, 10^4 rows of the paper's table!)
    - Flaw 6: Poisson variance at L = ell_dS is ~1.0e-60 (62 orders above Theorem A.2's 1/S_dS = 3.0e-123),

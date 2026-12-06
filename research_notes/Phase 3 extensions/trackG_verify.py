@@ -257,7 +257,40 @@ assert sp.simplify(var_u_asymp - 1 / Smax**2) == 0
 S_test = 100.0
 num_def = float(mean_deficit_k2.subs(Smax, S_test))
 num_var = float(var_u.subs(Smax, S_test))
-print(f"Numerical check at S_max=100: deficit={num_def:.8f} (1/S={1/S_test:.8f}), std={math.sqrt(num_var):.8f}\n")
+print(f"Numerical check at S_max=100: deficit={num_def:.8f} (1/S={1/S_test:.8f}), std={math.sqrt(num_var):.8f}")
+
+# Check <Lambda_eff - Lambda_min>/Lambda_min UV-tail subtlety!
+# At fixed Pi, dX = (24*pi^2*Pi/Lam^2) dLam, so int_{Lmin}^{Lmax} Lam * exp(24*pi^2*Pi/Lam) dLam / Lam^2
+# = int_{S_Lmax}^{S_Lmin} (S_Lmin / s) * (Lmin) * exp(s) ds / S_Lmin = Lmin * int_{S_Lmax}^{S_Lmin} exp(s)/s ds
+# => diverges logarithmically as ~ ln(Lmax/Lmin) if Lmax -> oo literally!
+# For ANY finite UV cutoff Lmax < oo (e.g. Lmax = M_Pl^2), the UV tail is suppressed by exp(-S_max)*ln(Lmax/Lmin),
+# giving exact <(Lam - Lmin)/Lmin> = 1/S_max + O(S_max^-2)!
+from scipy import integrate as sp_int
+S_t = 100.0
+lam_ratio_UV = 1e10  # finite UV cutoff Lmax / Lmin = 10^10
+# Change variable y = S_t * (1 - Lmin/Lam) = S_t - s in [0, S_t*(1 - 1/lam_ratio_UV)]:
+# (Lam - Lmin)/Lmin = y / (S_t - y), weight ~ exp(-y) dy (normalized by 1 - exp(-S_t*(1-1/lam_ratio_UV)))
+# In 2D over u = Pi/kmax2 in [0, 1], s_top(u) = S_t * u, s_bot(u) = S_t * u / lam_ratio_UV:
+# Evaluate exact 2D expectation <(Lam - Lmin)/Lmin> via adaptive quadrature:
+def inner_num(u_val):
+    if u_val <= 1e-12:
+        return 0.0
+    s_top = S_t * u_val
+    s_bot = s_top / lam_ratio_UV
+    # int_{s_bot}^{s_top} ((s_top - s)/s) * exp(s - S_t) ds
+    val, _ = sp_int.quad(lambda s: ((s_top - s) / s) * math.exp(s - S_t), s_bot, s_top, epsrel=1e-11)
+    return val
+def inner_den(u_val):
+    s_top = S_t * u_val
+    s_bot = s_top / lam_ratio_UV
+    return math.exp(s_top - S_t) - math.exp(s_bot - S_t)
+num_Lam, _ = sp_int.quad(inner_num, 0.0, 1.0, epsrel=1e-10)
+den_Lam, _ = sp_int.quad(inner_den, 0.0, 1.0, epsrel=1e-10)
+mean_Lam_excess = num_Lam / den_Lam
+# Leading asymptotic expansion for large S_max (finite Lmax): 1/S_max + 2/S_max^2 + ...
+# Wait: at fixed u, <(Lam-Lmin)/Lmin | u> = 1/(S*u) + 2/(S*u)^2 + ...; averaging 1/u with p(u) ~ e^{S*u} gives 1/S + 3/S^2!
+assert abs(mean_Lam_excess - (1.0 / S_t + 3.0 / S_t**2)) < 5e-4
+print(f"2D <(Lam-Lmin)/Lmin> at S_max=100, Lmax/Lmin=1e10: {mean_Lam_excess:.8f} (1/S + 3/S^2 = {1/S_t + 3/S_t**2:.8f}; diverges log-UV only if Lmax=oo!)\n")
 
 # =============================================================================
 # 4. Bounded Odd sigma, sigma_hat (tanh) Jacobian & Convergence Test
@@ -277,14 +310,27 @@ ratio_exp = (24 * math.pi**2 / Lam_obs_Mpl2) / 2.0
 print(f"Observed universe: (24*pi^2/Lambda_obs) / (2/M_Pl^2) ~ {ratio_exp:.3e} >> 1")
 print("=> Bounded odd tanh(y) CANNOT regulate the weak-gravity (k2 -> oo) divergence!")
 
-# Check compact / flux-quantized (eta, Pi_eta) restoration:
-# If eta in [0, L_eta) is compact S^1, Pi_eta is quantized in steps 2*pi/L_eta;
-# with Pi_eta in [kmin2, kmax2], dim(H_eta) = N_eta < oo => B(H_eta) = M_{N_eta}(C) (Type I_{N_eta})
-# => M_bi = M_UOC tensor M_{N_eta}(C) is strictly Type II_1!
+# Check compact U(1) second 3-form (T2 ~ T2 + q2, T1 in R non-compact) + bounded odd sigma_hat!
+# Crucial distinction: T2 -> T2 + q2 leaves s_mod STRICTLY INVARIANT (d(s_mod)/d(T2) == 0),
+# keeping the continuous R-clock (s_mod, X) untouched, while quantizing bare p2 = sigma_hat(k2/M_Pl^2) = 2*pi*n/q2!
+assert sp.diff(s_mod_expected, T2) == 0
+# If sigma_hat(v) = sigh0 * tanh(v) is bounded (|p2| < sigh0) and T2 ~ T2 + q2 is compact U(1),
+# then |2*pi*n/q2| < sigh0 admits ONLY FINITELY MANY integers n (|n| <= n_max = ceil(q2*sigh0/(2*pi)) - 1),
+# which AUTOMATICALLY provides BOTH dim(H_2) = N_2 < oo (strict Type II_1 factor M_UOC (x) M_{N_2}(C))
+# AND a finite weak-gravity cutoff k_max^2 = dk2 + M_Pl^2 * arctanh(2*pi*n_max / (q2*sigh0)) < oo!
+q2_ex, sigh0_ex = 10.0, 3.0  # q2*sigh0/(2*pi) = 4.7746 -> n_max = 4 -> 4 positive bare-k2 levels (n=1..4)
+n_max_ex = math.ceil(q2_ex * sigh0_ex / (2.0 * math.pi)) - 1
+p2_max_ex = 2.0 * math.pi * n_max_ex / q2_ex
+k2_max_over_Mpl2_ex = math.atanh(p2_max_ex / sigh0_ex)
+assert n_max_ex == 4 and math.isfinite(k2_max_over_Mpl2_ex)
+print(f"\nCompact U(1) second 3-form (T2 ~ T2 + q2, T1 non-compact): d(s_mod)/d(T2) = 0 [INVARIANT]")
+print(f"  Quantizes p2 = sigma_hat(k2/M_Pl^2) in (2*pi/q2)*Z (NOT kappa_ren^2 linearly!).")
+print(f"  With bounded sigma_hat = sigh0*tanh (e.g. q2*sigh0/(2*pi)=4.77): ONLY n_max={n_max_ex} finite levels,")
+print(f"  automatically forcing BOTH finite dim M_N(C) AND finite k_max^2/M_Pl^2 = {k2_max_over_Mpl2_ex:.4f} < oo!")
 print("\nType classification summary:")
 print("  1. Unconstrained quantization of (eta, Pi_eta): M_UOC (x) B(L^2(R)) = II_1 (x) I_inf = Type II_inf")
 print("  2. Superselected kappa_ren^2 (abelian center):  int^oplus M_UOC(k2) -> Tr_grav finite iff Lam >= Lam_min > 0 AND k2 <= k_max^2 (G >= G_min > 0)")
-print("  3. Compact/flux-quantized eta + k2 <= k_max^2:  M_UOC (x) M_N(C) = strict Type II_1 factor")
+print("  3. Compact U(1) A_hat_3 (T2 ~ T2 + q2) + bounded sigma_hat: quantizes p2 in (2pi/q2)Z cap (-sigh0, sigh0) => finite N_2 & automatic k_max^2 < oo => M_UOC (x) M_{N_2}(C) = strict Type II_1 factor")
 
 OUT = {
     "geometry": {
@@ -311,11 +357,16 @@ OUT = {
         "asymptotic_k2_var": str(var_u_asymp),
         "num_check_S100_deficit": num_def,
         "num_check_S100_std": math.sqrt(num_var),
+        "num_check_S100_Lam_excess_Lmax1e10": mean_Lam_excess,
     },
     "bounded_sigma_check": {
         "tanh_critical_Lam_over_Mpl2": float(L_crit_ratio),
         "observed_exponent_ratio": float(ratio_exp),
-        "tanh_regulates_WG_divergence": False,
+        "tanh_regulates_continuous_WG_divergence": False,
+        "compact_U1_T2_leaves_s_mod_invariant": True,
+        "compact_U1_T2_plus_bounded_tanh_automatic_kmax2": True,
+        "example_n_max": n_max_ex,
+        "example_kmax2_over_Mpl2": k2_max_over_Mpl2_ex,
     },
 }
 
