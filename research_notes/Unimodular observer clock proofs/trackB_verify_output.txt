@@ -1,0 +1,53 @@
+=== TRACK B: SYMBOLIC & NUMERICAL VERIFICATION ===
+
+--- 1. Exact FRW apparent-horizon first law & Hayward unified first law ---
+delta S_H (from Friedmann) = -pi*(8*pi*G*delta_rhom + delta_Lambda)/(3*G*H**4)
+-beta_H * V_H * (drho + dLam/8piG) = -pi*(8*pi*G*delta_rhom + delta_Lambda)/(3*G*H**4)
+CHECK FRW extended first law: PASSED
+dE_MS/dt               = epsilon/(2*G)
+W dV_H/dt              = epsilon*(3 - epsilon)/(2*G)
+T_Hay dS_H/dt          = epsilon*(2 - epsilon)/(2*G)
+Hayward residual       = 0
+CHECK exact Hayward unified first law for arbitrary eps(t): PASSED
+
+--- 2. Slow-roll entropy rate, non-eternal bound, TCC & scrambling time ---
+dS_H / dN = 2*pi*epsilon/(G*H**2)  == 2*eps*S_H == 2/P_zeta : PASSED
+N_scr - 2 * N_TCC = log(8*pi**2) = 4.368901313378636
+CHECK N_scr = 2*N_TCC + ln(8*pi^2) : PASSED
+
+--- 3. Exact radiation-era comoving 4-volume & classicality bound ---
+Exact radiation-era T_com(a_cl) = 4*pi*a_cl**5/(15*H_0**4*sqrt(Omega_r))
+Unimodular classicality bound Lambda_min(a_cl) = 15*G*H_0**4*sqrt(Omega_r)/a_cl**5
+CHECK radiation-era T_com = (4*pi/15) a_cl^5 / (H0^4 sqrt(Or)): PASSED
+
+--- 4. Numerical evaluations (Planck 2018 + inflation benchmarks) ---
+M_P (non-red) = 1.2209e+19 GeV ; M_Pl (reduced) = 2.4353e+18 GeV
+H0            = 1.4369e-42 GeV ; H_dS = 1.1889e-42 GeV
+Lambda_obs*lP^2 = 2.8448e-122 ; S_dS(Lambda_obs) = 3.3130e+122
+
+Scale benchmarks (S_H, non-eternal N_max=S_H/2, N_TCC=ln(M_Pl/H), N_scr=ln(S_H)):
+  High-scale inflation (r~0.03)     : H=4.40e+13 GeV | S_H=2.42e+11 | N_ne=1.21e+11 | N_TCC= 10.92 | N_scr= 26.21 | dT_min/Vol4(H)=1.78e+100
+  Starobinsky inflation (r~0.003)   : H=1.40e+13 GeV | S_H=2.39e+12 | N_ne=1.19e+12 | N_TCC= 12.07 | N_scr= 28.50 | dT_min/Vol4(H)=1.82e+98
+  TCC-compatible 45 e-folds         : H=1.00e+09 GeV | S_H=4.68e+20 | N_ne=2.34e+20 | N_TCC= 21.61 | N_scr= 47.60 | dT_min/Vol4(H)=4.75e+81
+  Electroweak scale H_EW            : H=1.00e-14 GeV | S_H=4.68e+66 | N_ne=2.34e+66 | N_TCC= 74.57 | N_scr=153.51 | dT_min/Vol4(H)=4.75e-11
+  Late de Sitter (H_dS)             : H=1.19e-42 GeV | S_H=3.31e+122 | N_ne=1.66e+122 | N_TCC=138.87 | N_scr=282.11 | dT_min/Vol4(H)=9.48e-123
+
+Inflaton clock precision at CMB scales: delta_t_phi * H = sqrt(P_zeta) = 4.583e-05 << 1
+Entropy growth rate at CMB scales: dS_H/dN = 2/P_zeta = 9.524e+08 nats/e-fold
+
+--- Unimodular classicality scale for present comoving Hubble sphere ---
+Target T_com(a_cl) * H0^4       = 8.4748e-122
+a_cl (exact integral 4pi/15)    = 2.4973e-25 (numerical ratio check: 1.000000)
+T_cl (no g_* shift)             = 9.405e+11 GeV
+T_cl (with SM g_*s=106.75)      = 3.131e+11 GeV
+T_cl (1-Hubble-time V3/H, SM g*)= 4.320e+11 GeV  (cf. Afshordi-Magueijo 2209.07914: ~7e11 GeV!)
+
+Lower bound Lambda_min * l_P^2 required for comoving-patch unimodular classicality at T_cl:
+  BBN (1 MeV)                   : a=1.68e-10 -> Lambda_min*l_P^2 >= 2.061e-196  (ratio to Lambda_obs: 7.25e-75)
+  Electroweak (100 GeV)         : a=7.82e-16 -> Lambda_min*l_P^2 >= 9.457e-170  (ratio to Lambda_obs: 3.32e-48)
+  Unimodular classicality (SM)  : a=2.50e-25 -> Lambda_min*l_P^2 >= 2.845e-122  (ratio to Lambda_obs: 1.00e+00)
+  GUT scale (10^16 GeV)         : a=7.82e-30 -> Lambda_min*l_P^2 >= 9.457e-100  (ratio to Lambda_obs: 3.32e+22)
+
+Present-day comoving Hubble-sphere 4-volume T_com(a=1) = 1.12222 H0^-4 (vs causal past V4 = 0.12287 H0^-4)
+
+ALL TRACK B CHECKS PASSED.

@@ -1,0 +1,93 @@
+{
+  "checks": {
+    "frw_extended_first_law": true,
+    "hayward_unified_first_law": true,
+    "slow_roll_dS_dN": true,
+    "N_scr_vs_2N_TCC": 4.368901313378636,
+    "rad_Tcom_exact": true
+  },
+  "classicality": {
+    "a_cl": 2.497254713374452e-25,
+    "T_cl_no_gstar_GeV": 940494442965.3373,
+    "T_cl_SM_GeV": 313082536133.67804,
+    "T_cl_1Hubble_SM_GeV": 431969261589.1381
+  },
+  "benchmarks": [
+    {
+      "name": "High-scale inflation (r~0.03)",
+      "H_GeV": 44000000000000.0,
+      "S_H": 241878732446.95557,
+      "N_non_eternal": 120939366223.47778,
+      "N_TCC": 10.921400509269,
+      "N_scr": 26.211702331916637,
+      "dT_min_over_Vol4H": 1.7790210287094046e+100
+    },
+    {
+      "name": "Starobinsky inflation (r~0.003)",
+      "H_GeV": 14000000000000.0,
+      "S_H": 2389169520496.4585,
+      "N_non_eternal": 1194584760248.2292,
+      "N_TCC": 12.066532813572003,
+      "N_scr": 28.501966940522642,
+      "dT_min_over_Vol4H": 1.82340238454139e+98
+    },
+    {
+      "name": "TCC-compatible 45 e-folds",
+      "H_GeV": 1000000000.0,
+      "S_H": 4.682772260173059e+20,
+      "N_non_eternal": 2.3413861300865296e+20,
+      "N_TCC": 21.6133454221694,
+      "N_scr": 47.595592157717434,
+      "dT_min_over_Vol4H": 4.746466015570051e+81
+    },
+    {
+      "name": "Electroweak scale H_EW",
+      "H_GeV": 1e-14,
+      "S_H": 4.68277226017306e+66,
+      "N_non_eternal": 2.34138613008653e+66,
+      "N_TCC": 74.57280256103245,
+      "N_scr": 153.51450643544354,
+      "dT_min_over_Vol4H": 4.74646601557005e-11
+    },
+    {
+      "name": "Late de Sitter (H_dS)",
+      "H_GeV": 1.1888805716427858e-42,
+      "S_H": 3.3130392193054265e+122,
+      "N_non_eternal": 1.6565196096527133e+122,
+      "N_TCC": 138.87217299657303,
+      "N_scr": 282.1132473065247,
+      "dT_min_over_Vol4H": 9.482509700710463e-123
+    }
+  ],
+  "milestones": [
+    {
+      "name": "BBN (1 MeV)",
+      "T_GeV": 0.001,
+      "a": 1.68051150927592e-10,
+      "Lam_min_lP2": 2.0613479328259727e-196,
+      "ratio_to_obs": 7.246140518655902e-75
+    },
+    {
+      "name": "Electroweak (100 GeV)",
+      "T_GeV": 100.0,
+      "a": 7.818468390350547e-16,
+      "Lam_min_lP2": 9.456933486042698e-170,
+      "ratio_to_obs": 3.324342670356614e-48
+    },
+    {
+      "name": "Unimodular classicality (SM)",
+      "T_GeV": 313082536133.67804,
+      "a": 2.497254713374452e-25,
+      "Lam_min_lP2": 2.8447529102131843e-122,
+      "ratio_to_obs": 1.0000000000000158
+    },
+    {
+      "name": "GUT scale (10^16 GeV)",
+      "T_GeV": 1e+16,
+      "a": 7.818468390350547e-30,
+      "Lam_min_lP2": 9.456933486042703e-100,
+      "ratio_to_obs": 3.3243426703566157e+22
+    }
+  ],
+  "T_com_today_H0units": 1.122218750851665
+}
