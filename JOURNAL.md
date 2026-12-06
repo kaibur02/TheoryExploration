@@ -66,3 +66,10 @@ Three phases in one day of agent time means much of this has not been independen
 - One mismatch: μ is a free parameter in the source (best fit 0.9804) but EV1 fixes it at 1.108, following Das. The GP domain and a_start are not stated in the source.
 - [DERIVED HERE] Single-replicate checks at α̃ = 1 (μ = 0.9804: B = 1.4·10⁻⁴; a_start = 10⁻⁶: B = 3.0·10⁻⁵) fall inside the baseline replicate range, so the headline numbers are unchanged. A μ-marginalised Bayes factor was not computed.
 - Files: EV1 note §8/§8a/§10, `tools/everpresent/model2.py` (docstring, `--astart`), `tools/everpresent/raw/ss/m2sens_*.json`.
+
+## 2026-12-07 — P4-D1, next research directions (Gemini)
+- Base `8e8f44c`. Ranked six checkable directions, with 58 arXiv IDs verified through the API (the manager spot-checked three). The top two:
+  - T2: can 4D HT 2-form corner edge modes or charged (2+1)-d membranes (`2305.02349`, `2610.28719`) escape the T1 no-go?
+  - B1: the first real-data and perturbation test of Hallam–Magueijo bimodular gravity (`2511.13562`). It is a unimodular model with a frame-dependent phantom crossing, the feature DESI DR2 hints at.
+- Others ranked: quantised 4-form fluxes in sequestering; everpresent-Λ full-CMB and AIS hardening; unimodular quantum cosmology; δQ=0 diffusion with free Σm_ν.
+- Manager decision: run B1 in stages. First a background fit with the validated EV1 likelihood; then linear stability by a different model, only if the fit is competitive; then CLASS. T2 waits for the T1R verdict.
