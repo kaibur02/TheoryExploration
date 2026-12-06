@@ -1,40 +1,35 @@
 # TheoryExploration
 
-Deep research into gaps and solutions for scientific theories.
+Deep research into gaps and solutions for scientific theories, with symbolically and numerically verified derivations and reproducible scripts.
 
-## Current project: Bridging theories of cosmic origin
+Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to continue the work.
 
-**Question:** What are the leading theories of the origin of time, space and the universe? Where exactly are they incomplete? And which pairs of theories share a structure that nobody has connected yet? The aim is to find the *smallest bridge* between existing pieces of knowledge and to put forward a candidate theory backed by correct physics, math and data.
+## Project Status (2026-12-06)
 
-**Status:** Complete (first pass), 2026-12-06. Read the final report: [`reports/Bridging theories of cosmic origin.md`](reports/Bridging%20theories%20of%20cosmic%20origin.md). See [`PROGRESS.md`](research_notes/Bridging%20theories%20of%20cosmic%20origin/PROGRESS.md) for the live handover log.
+| Phase | Report | Research Notes & Scripts | State |
+|---|---|---|---|
+| **Phase 1: Bridging theories of cosmic origin** | [`reports/Bridging theories of cosmic origin.md`](reports/Bridging%20theories%20of%20cosmic%20origin.md) | `research_notes/Bridging theories of cosmic origin/` (`bridge_calc.py`, `fact_check_arxiv.md`, 6 survey notes) | **done** |
+| **Phase 2: Unimodular observer clock proofs** | [`reports/Unimodular observer clock proofs.md`](reports/Unimodular%20observer%20clock%20proofs.md) | `research_notes/Unimodular observer clock proofs/` (`A_theorem_proof.md`–`D_data_falsifiers.md`, `track{A,B,C,D}_verify.py`) | **done** |
+| **Phase 3: Perturbation likelihoods, scrambling & bi-unimodular algebra** | Planned | See [`HANDOVER.md`](HANDOVER.md) Tracks E–H | **ready to start** |
 
-| Stage | Output | State |
-|---|---|---|
-| 1. Survey the field (6 threads) | `research_notes/Bridging theories of cosmic origin/*.md` | done |
-| 2a. Check citations and numbers against arXiv | `fact_check_arxiv.md` | done |
-| 2b. Develop and test the bridge theory | `bridge_theory_development.md`, `bridge_calc.py` | done |
-| 3. Final report | `reports/Bridging theories of cosmic origin.md` | done |
+## Summary of Results
 
-### Research notes
+### Phase 1 — Finding the smallest unbuilt bridge
+Surveying quantum gravity, early-universe cosmology, emergent spacetime, the problem of time, and dark energy turned up one minimal unbuilt structural link: in Henneaux–Teitelboim (HT) unimodular gravity, $\Lambda$ is conjugate to elapsed 4-volume time, and at linear order in 4D de Sitter space this 4-volume clock works as a Chandrasekaran–Longo–Penington–Witten (CLPW) observer clock ($\delta(A/4G) = -\beta\langle H_U\rangle$, Type $\mathrm{II}_1$ when $\Lambda$ is bounded below). The hoped-for extension to Sorkin's fluctuating "everpresent $\Lambda$" fails: the maximum-entropy spread is $\sigma_\Lambda/\Lambda = 1/S_{\mathrm{dS}} \approx 3 \times 10^{-123}$, and everpresent-$\Lambda$ Model 1 is excluded by DESI DR2 BAO + CMB ($\Delta\chi^2 \ge 87$ on BAO alone).
 
-| File | Covers |
-|---|---|
-| `quantum_gravity_programs.md` | String theory/AdS-CFT, loop quantum gravity and loop quantum cosmology, causal sets, CDT, asymptotic safety, group field theory, amplitudes; results that recur across approaches (e.g. UV spectral dimension ≈ 2) |
-| `early_universe_cosmology.md` | Inflation vs. alternatives, no-boundary/tunneling debate, BGV theorem, ACT DR6 / SPT / BK18 constraints, H0 and S8 tensions, DESI DR2 |
-| `emergent_spacetime_holography.md` | Ryu–Takayanagi, islands/Page curve, ER=EPR, Jacobson's thermodynamic gravity, holography for de Sitter space |
-| `problem_of_time_arrow.md` | Wheeler–DeWitt, Page–Wootters, thermal time, Janus point, Past Hypothesis, von Neumann algebra (type II) observer results |
-| `cosmological_constant_dark_energy.md` | Vacuum-energy problem, unimodular gravity, everpresent Λ, holographic dark energy, swampland, dark dimension, DESI implications |
-| `bridge_candidates.md` | A catalogue of 10 cross-theory connections, ranked by how small the remaining gap is |
-| `fact_check_arxiv.md` | 70 load-bearing claims checked against primary arXiv sources (VERIFIED / CORRECTED / WRONG) |
+### Phase 2 — Rigorous proofs beyond linear order, FRW/inflation, unification, and forecasts
+- **Track A (Exact nonlinear proof & direct-integral algebra):** Proved exact nonlinear Killing and modular symplectomorphisms $(\tilde s, X) = (T/\mathrm{Vol}(S^4), -S_{\mathrm{dS}})$ reproducing the nonlinear Baum–Hawking / Witten weight $e^{-X}dX = \frac{3\pi}{G\Lambda^2}e^{3\pi/G\Lambda}d\Lambda$ to all orders, with closed-form trace $e^{S(\Lambda_{\min})} - e^{S(\Lambda_{\max})}$ (UV-finite, IR-divergent, strictly forcing $\Lambda_{\min} > 0$). Found the exact $+3\pi G m^2$ $O(G)$ split vs. Schwarzschild–de Sitter and derived the 4D Stokes worldline reduction generalizing Etkin–Rassouli (`2601.07911`).
+- **Track B (FRW & inflation):** Proved the exact FRW apparent-horizon extended first law and Hayward unified identity; showed single-patch unimodular smearing ($\sim 10^{98}$) forces an inflaton $\to$ unimodular two-clock handover closing Chen–Penington's Type $\mathrm{II}_\infty$ algebra into Type $\mathrm{II}_1$; proved $N_{\mathrm{tot}} < S_{\mathrm{dS}}/2$ (does not imply TCC) alongside the exact scrambling–TCC identity $N_{\mathrm{scr}} = \ln S_H = 2 N_{\mathrm{TCC}} + \ln(8\pi^2)$; and reproduced Afshordi–Magueijo's comoving classicality scale ($T_{\mathrm{cl}} \approx 3.1 \times 10^{11}\text{ GeV}$).
+- **Track C (Unified $\Lambda \leftrightarrow \text{volume}$ pattern):** Unified HT unimodular gravity, Chernyavsky–Hajian 3-form charges, Kastor–Ray–Traschen black-hole chemistry, Jacobson–Visser causal diamonds, and bi-unimodular local sequestering under one Iyer–Wald 3-form presymplectic current, and proved the exact de Sitter causal-diamond first law across all $R \in (0, \ell]$.
+- **Track D (GSL resolution & DESI/Euclid forecasts):** Proved that $\dot\Lambda$ cancels identically in $\dot H$ and $\dot S_H$ for FRW matter-to-$\Lambda$ diffusion (`2607.03272`), resolving the static-patch GSL tension; fit 1-parameter unimodular diffusion to the calibrated DESI DR2 + CMB prior; and forecast that on the recalibrated DES-Dovekie signal ($w_0 = -0.803, w_a = -0.72$), DESI DR3 reaches $3.49\sigma$, while DESI 5-year + Simons Observatory + Rubin ($5.05\sigma$), Euclid CLOE ($6.24\sigma$), and their combination ($8.23\sigma$, $\mathrm{FoM} = 969$) decisively falsify UOC/$\Lambda$CDM.
 
-The notes take precedence in this order: **`fact_check_arxiv.md` overrides the six survey notes** wherever they disagree. The survey notes were written while arXiv was unreachable, and the fact-check corrects them.
-
-### Conventions
-- Each claim is labelled by how strong it is: established / derived in a model / conjecture / philosophical.
-- Calculations are reproducible scripts in the notes folder (`python3 bridge_calc.py`).
-
-### Result in one paragraph
-The smallest unbuilt link found joins two ideas. In unimodular gravity, the cosmological constant Λ is the "momentum" belonging to a clock that measures elapsed 4-volume of spacetime. In the 2022 de Sitter operator-algebra work (Chandrasekaran–Longo–Penington–Witten), an observer's clock is what makes horizon entropy well defined. At linear order the 4-volume clock works exactly as that observer clock: δ(A/4G) = −β⟨H_U⟩, and the observer algebra is type II₁ precisely when Λ is bounded below. The hoped-for extension fails: the bridge does not produce Sorkin's fluctuating "everpresent Λ", and that model is excluded by DESI DR2 BAO plus CMB data. What survives is a modest, falsifiable candidate. Λ is a conserved quantum number whose conjugate is the observer's clock, which predicts exactly ΛCDM expansion, and the candidate is refuted if evolving dark energy is confirmed at 5σ.
-
-### Suggested next steps
-Ranked in the report: a version of the algebra summed over many values of Λ; a 4D analogue of Etkin–Rassouli (arXiv:2601.07911); an extension to expanding (FRW) spacetimes; a full likelihood test, including perturbations, of any revised fluctuating-Λ model.
+## Conventions & Reproducibility
+- Claims are explicitly tagged: **[ESTABLISHED]**, **[DERIVED HERE]**, or **[CONJECTURE]**.
+- In Phase 1 notes, `fact_check_arxiv.md` overrides the six earlier survey notes wherever they disagree.
+- All symbolic and numerical checks are reproducible via `uv`:
+  ```bash
+  uv run --with numpy --with scipy --with sympy python3 "research_notes/Bridging theories of cosmic origin/bridge_calc.py" --quick
+  for t in A B C D; do
+    uv run --with numpy --with scipy --with sympy python3 "research_notes/Unimodular observer clock proofs/track${t}_verify.py"
+  done
+  ```
