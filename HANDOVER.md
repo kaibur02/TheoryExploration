@@ -41,12 +41,13 @@ The audit (R1, `ERRATA.md`) and the literature check (L1) changed direction:
 | **P4-EV1 everpresent Λ vs DESI DR2 + SNe + CMB prior** | `research_notes/Phase 4/EV1_everpresent_lambda.md`, `tools/everpresent/` | **done.** It is decisively disfavoured but not a hard exclusion: the α-marginal Bayes factor is B ≈ 10⁻¹⁰, with large deep-tail estimator scatter. Closes E-6. P4-EV1b checked Model 2's core equations against 1703.06265v4: they match (μ is a fixed slice; sensitivity checked). |
 | **P4-D1 next research directions** | `research_notes/Phase 4/D1_next_directions.md` | **done.** It ranks six checkable directions; 58 arXiv IDs were verified, and the manager spot-checked 2511.13562, 2305.02349 and 2610.28719. Top two: P4-T2 (4D HT corner edge modes and charged membranes as routes around T1; gated on T1R) and P4-B1 (first DESI DR2 test of bimodular gravity, 2511.13562). |
 | **P4-B1a bimodular gravity: background fit** | `research_notes/Phase 4/B1_bimodular_desi_test.md`, `tools/bimodular/` | **done: negative.** No BUG or BHT variant beats ΛCDM on DESI DR2 + DES SNe (+ the CMB prior where it is valid); the best fits are pathological. Stage 2 was not run. |
+| **P4-S1 Phase 4 synthesis** | `reports/Phase 4 audit and pivot.md` | **done.** Covers the audit, the L1 pivot, T1, EV1, E3, B1a, open items and next directions; README updated. T2 is in progress. |
 
 Open follow-ups:
 - **EV1:** run a full-CMB check of the best everpresent histories, and remove the deep-tail scatter (more replicates or annealed importance sampling).
 - **Track E:** test δQ = 0 / Q ∝ ρ_de with Σm_ν.
 - **Track H:** physical checks.
-- **Phase 4:** write the synthesis.
+- **Phase 4:** synthesis done (`reports/Phase 4 audit and pivot.md`).
 
 ## Needs-new-work items from the audit
 Provisional list. The manager will set the Phase 4 order.

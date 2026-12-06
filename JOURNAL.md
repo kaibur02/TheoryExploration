@@ -92,3 +92,7 @@ Three phases in one day of agent time means much of this has not been independen
 ## 2026-12-07 — P4-B1a, bimodular gravity background test (Gemini)
 - Base `87f9fdb`. Verified Hallam–Magueijo `2511.13562v2` and derived the matter-frame FLRW equations for the BUG and BHT variants. **[DERIVED HERE]** Reproduced the paper's Fig. 1 crossing (a* = 0.58481 vs 0.585 printed) and the EV1 ΛCDM/w₀w_a references.
 - Variants with non-standard early-time physics were fitted without the compressed CMB prior. **[DERIVED HERE]** No variant beats ΛCDM by both AIC and BIC (best: BUG-E ΔAIC = −0.09, ΔBIC = +10.9, ln B = −1.4). The apparently better unrestricted fits are pathological (ν² → 0 or ρ_DE → 0 near today). Verdict: NO-GO for Stage 2. Files: `research_notes/Phase 4/B1_*`, `tools/bimodular/`.
+
+## 2026-12-07 — P4-S1, Phase 4 synthesis report (Sonnet)
+- Wrote `reports/Phase 4 audit and pivot.md`. It covers the audit outcome, the L1 pivot, T1's scoped no-go, EV1 (B ≈ 10⁻¹⁰), E3 (Δχ² = −6.51/−4.63, a reproduction of IΛCDM) and B1a (negative), plus open items and the D1 directions. Updated README.md and marked the Phase 3 Track E numbers as superseded. Docs only.
+- Manager: retitled ERRATA's P4-C1 section so E-70–E-80 no longer read as "proposed" (they were already merged on 2026-12-07).

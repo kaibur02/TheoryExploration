@@ -4,7 +4,7 @@ Deep research into gaps and solutions for scientific theories, with symbolically
 
 Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to continue the work.
 
-**Audit status (2026-12-07).** The audit reproduced the classical calculations, the linear de Sitter first-law match, and fits or saved fit evaluations from the current code. The 4D observer algebra, its physical trace and positive Λ floor remain conjectural. The proposed finite nonlinear spreads on the audited unbounded Λ supports were withdrawn. The everpresent-Λ penalties are sampled results, Track D significances are synthetic Fisher scenarios, and Track E significance depends on the current likelihood approximation. See [ERRATA.md](ERRATA.md) and the [audit reports](audit/).
+**Audit status (2026-12-07).** The audit reproduced the classical calculations, the linear de Sitter first-law match, and fits or saved fit evaluations from the current code. The 4D observer algebra, its physical trace and positive Λ floor remain conjectural. The proposed finite nonlinear spreads on the audited unbounded Λ supports were withdrawn. The everpresent-Λ penalties are sampled results, Track D significances are synthetic Fisher scenarios, and Track E significance depends on the current likelihood approximation (since refit on the validated Phase 4 pipeline, see below). See [ERRATA.md](ERRATA.md) and the [audit reports](audit/).
 
 ## Project Status (2026-12-07)
 
@@ -13,12 +13,20 @@ Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to co
 | **Phase 1: Bridging theories of cosmic origin** | [`reports/Bridging theories of cosmic origin.md`](reports/Bridging%20theories%20of%20cosmic%20origin.md) | `research_notes/Bridging theories of cosmic origin/` (`bridge_calc.py`, `fact_check_arxiv.md`, 6 survey notes) | **done — audited** |
 | **Phase 2: Unimodular observer clock proofs** | [`reports/Unimodular observer clock proofs.md`](reports/Unimodular%20observer%20clock%20proofs.md) | `research_notes/Unimodular observer clock proofs/` (`A_theorem_proof.md`–`D_data_falsifiers.md`, `track{A,B,C,D}_verify.py`) | **done — audited** |
 | **Phase 3: Perturbation likelihoods, scrambling, bi-unimodular sequestering & GB audit** | [`reports/Phase 3 extensions.md`](reports/Phase%203%20extensions.md) | `research_notes/Phase 3 extensions/` (`E_cmb_perturbation_likelihood.md`–`H_causal_set_gb_audit.md`, `track{E,F,G,H}_verify.py`) + [`tools/`](tools/README.md) | **done — audited** |
-| **Phase 4** | Provisional follow-up | See [audit items](HANDOVER.md#needs-new-work-items-from-the-audit) | **partial — order pending** |
+| **Phase 4: Audit and pivot** | [`reports/Phase 4 audit and pivot.md`](reports/Phase%204%20audit%20and%20pivot.md) | `research_notes/Phase 4/` (L1, E2/E3, T1, EV1, D1, B1 notes and verifiers), [`audit/`](audit/), `tools/everpresent/`, `tools/bimodular/` | **partial — T2 in progress** |
 
 ## Summary of Results
 
+### Phase 4 — Audit and pivot
+The audit and literature check (L1) moved the project away from a 4D global zero-mode observer clock. The [Phase 4 report](reports/Phase%204%20audit%20and%20pivot.md) has the details; the results are mostly negative:
+- **T1 [DERIVED HERE]:** scoped no-go for a global HT zero-mode clock in the stated pure-global setting, after referee review and fixes. Physical centrality and tensor splitting stay [CONJECTURE]. Localized observers and edge modes (T2) are in progress.
+- **EV1 [DERIVED HERE]:** everpresent Λ against DESI DR2 BAO + DES-Dovekie SNe + the CMB prior has seed-marginalised B ≈ 4·10⁻¹¹–1.2·10⁻¹⁰, decisively disfavoured but not excluded; B is an order-of-magnitude statement.
+- **E3 [DERIVED HERE]:** Closure 2 gives Δχ² = −6.51 and −4.63 (with DES-Dovekie) against matched linear ΛCDM, below 3σ. [ESTABLISHED] It is published interacting-vacuum ΛCDM, so this is a reproduction.
+- **B1a [DERIVED HERE]:** bimodular gravity has no sensible variant that beats ΛCDM by both AIC and BIC on DESI DR2 + DES-Dovekie. This is a background-level negative; Stage 2 was not run.
+- **Audit [DERIVED HERE]:** the citation inventory has 503 rows: 387 OK, 25 MISMATCH, 10 OVERSTATED and 81 UNCHECKABLE.
+
 ### Phase 1 — Finding the smallest unbuilt bridge
-[DERIVED HERE] With the background volume held fixed in $H_U$, the linear de Sitter entropy variation matches the CLPW observer-energy coefficient. [CONJECTURE] The HT zero mode realizes the 4D observer representation, modular action and trace. [RETRACTED: the earlier summary gave the full sampled penalty as a bound, 2026-12-07, see ERRATA E-6] The quick/full sampled BAO minima were Δχ² = +79.39615/+86.58095 (80/327 histories after cuts); joint penalties were +559.40335/+753.44571. The [Phase 1 report](reports/Bridging%20theories%20of%20cosmic%20origin.md) gives the sampling settings.
+[DERIVED HERE] With the background volume held fixed in $H_U$, the linear de Sitter entropy variation matches the CLPW observer-energy coefficient. [CONJECTURE] The HT zero mode realizes the 4D observer representation, modular action and trace. [RETRACTED: the earlier summary gave the full sampled penalty as a bound, 2026-12-07, see ERRATA E-6] The Phase 4 seed-marginalised test (EV1) replaces that penalty with a Bayes factor B ≈ 10⁻¹⁰ against ΛCDM (disfavoured, not excluded). The quick/full sampled BAO minima were Δχ² = +79.39615/+86.58095 (80/327 histories after cuts); joint penalties were +559.40335/+753.44571. The [Phase 1 report](reports/Bridging%20theories%20of%20cosmic%20origin.md) gives the sampling settings.
 
 ### Phase 2 — Classical clock maps, FRW, horizon thermodynamics, and Fisher scenarios
 - **Track A [DERIVED HERE]:** Classical canonical maps, the integral for an assumed entropy weight, and the $+3\pi Gm^2$ split between the prescribed pure-dS and SdS horizon deformations. [CONJECTURE] Physical trace and 4D observer action.
@@ -27,7 +35,7 @@ Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to co
 - **Track D [DERIVED HERE]:** Area-entropy cancellation and a calibrated background fit. For the DES-Dovekie scenario, the synthetic DR3, five-year DESI + SO + Rubin, Euclid and combined calculations give conditional $3.49\sigma$, $5.05\sigma$, $6.24\sigma$ and $8.23\sigma$.
 
 ### Phase 3 — Perturbation likelihoods, shockwave scrambling, bi-unimodular algebra & GB audit
-- **Track E [DERIVED HERE]:** The current code gives a sampled Closure 1 profile penalty of about +1688 at $\gamma_d=0.00107$ relative to its linear reference. Closure 2 gives Δχ² of −4.55 and −3.11 (nominal ΔBIC +1.91 and +4.70 for one extra parameter). The local $2.13\sigma$ and $1.76\sigma$ equivalents depend on the current τ penalty, DESI covariance and model assumptions. The reproduced $\sigma_8$ shift awaits interacting matter-source validation.
+- **Track E [DERIVED HERE]:** The Phase 3 numbers (Closure 2 Δχ² of −4.55 and −3.11, local 2.13σ and 1.76σ equivalents, Closure 1 penalty of about +1688) came from the earlier likelihood and are superseded by the Phase 4 refit on the validated pipeline. With matched linear matter, Closure 1 has γ < 4.3·10⁻⁷ (95%, CMB+PR4+DESI) and a penalty of about +1668 at γ = 0.00107. Closure 2 gives Δχ² = −6.51 and −4.63 (nominal ΔBIC −0.01 and +3.19, one extra parameter), below 3σ. [ESTABLISHED] Closure 2 is published interacting-vacuum ΛCDM. Nonlinear modelling and significance calibration remain open.
 - **Track F [DERIVED HERE]:** The linear projected Green function has zeros near $32.89^\circ$ and $144.15^\circ$. The negative s-wave and finite-band kernel survive with their stated assumptions. [CONJECTURE] The physical trace and tetrad doubling.
 - **Track G [DERIVED HERE]:** The assumed two-pair classical symplectic map and fixed-density Wald split survive. [CONJECTURE] The physical algebra, universal weak-gravity floor and quantum radiative stability.
 - **Track H [DERIVED HERE]:** Conditional Poisson arithmetic and a sign-dependent bare Euclidean Gauss–Bonnet weight. [CONJECTURE] The effective cosmological sign, instability and laboratory reach.
