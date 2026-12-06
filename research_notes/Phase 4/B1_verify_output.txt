@@ -1,0 +1,30 @@
+========================================================================
+P4-B1a VERIFICATION: Bimodular Gravity (Hallam & Magueijo, 2511.13562v2)
+========================================================================
+
+[1] Symbolic verification of 2511.13562v2 source equations...
+  PASS: All 2511.13562v2 source equations verified symbolically (residuals == 0).
+  NOTE: Eq. (4.48) in 2511.13562v2 prints 'A' where 'N' [eq. (4.46)] is meant (harmless typo).
+
+[2] Symbolic verification of matter-coupled FLRW equations ([DERIVED HERE])...
+  PASS: All matter-coupled equations (BUG-M, BUG-E, BHT-M, BHT-E) verified (residuals == 0).
+
+[3] Exact LCDM limits and numerical quadrature accuracy...
+  PASS: Exact LCDM limits max rel err: BUG-M=2.2e-16, BUG-E=0.0e+00, BHT-M=4.4e-16, BHT-E=2.2e-16
+  PASS: BUG-M n=6 limit err=5.33e-11; BUG-M IBP vs scipy.quad max rel err=3.31e-08
+  PASS: EV1 LCDM chi2 reproduction: 1649.870859 vs 1649.870859 (diff=1.71e-11)
+
+[4] Reproducing 2511.13562v2 Figure 1 (q=0.02, n=-2, Gamma=-0.10)...
+  PASS: Matter-frame phantom crossing a_* = 0.584813 (paper Fig. 1: 0.585, diff=1.87e-04), z_* = 0.7099
+  PASS: w_BUG(0.4)=-1.2128, w_BUG(1.0)=-1.0047 (strictly phantom); w_hat_BUG(0.4)=-1.1175, w_hat_BUG(1.0)=-0.9911
+  PASS: Vacuum bug_m_E2 matches analytic E_hat^2(a) to 5.6e-16; metric singularity at a_sing=0.1414 (z_sing=6.07)
+
+[5] Early-time (pre-recombination, z >= 1090) standardness audit...
+  FLAG [BUG-M, n<0]: NON-STANDARD (singularity at z_sing=6.07 for Fig. 1) -> DROP CMB PRIOR.
+  CHECK [BUG-E/M, n>0]: at n=0.1 early dev=4.63e-02 (NON-STANDARD); at n>=2.0 early dev=3.89e-05 (STANDARD -> CMB prior valid for n>=1.5).
+  FLAG [BHT-M]: NON-STANDARD when active (at y0=0.3, beta=10: y_rec/y0=1.321, early H2 dev=2.44e-01) -> DROP CMB PRIOR (report CMB-prior diagnostic separately).
+  FLAG [BHT-E]: NON-STANDARD when active (at y0=0.1, beta=1: early dust ratio=0.999996, early H2 dev=5.41e-01) -> DROP CMB PRIOR (report CMB-prior diagnostic separately).
+
+========================================================================
+ALL B1_verify.py CHECKS PASSED. Saved JSON -> /mnt/data/Projects/TheoryExploration-repo/research_notes/Phase 4/B1_verify_results.json
+========================================================================

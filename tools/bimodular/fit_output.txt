@@ -1,0 +1,144 @@
+==============================================================================
+P4-B1a STAGE-1 BACKGROUND FITS & BAYES FACTORS: BIMODULAR GRAVITY (2511.13562v2)
+==============================================================================
+
+[1] Reproducing EV1 references (evlib direct)...
+  PASS EV1 direct (BAO+CMB+SN): LCDM chi2 = 1649.8709 (target 1649.871+-0.05), w0wa dchi2 = -10.5653 (target -10.57+-0.1)
+
+------------------------------------------------------------------------------
+[2A] DATASET (EARLY-TIME-STANDARD MODELS): BAO_CMB (N_eff = 16)
+------------------------------------------------------------------------------
+  LCDM baseline: chi2 = 14.7614 (bao=11.345, cmb=3.416, sn=0.000) h=0.68378, Om=0.2992
+  w0wa (k=2): chi2=7.0672 (dchi2=-7.6942, dAIC=-3.69, dBIC=-2.15, gap=2.8e-14)
+    params: h=0.6378, w0=-0.454, wa=-1.617; lnB(narrow/DESI/wide) = +0.51 / -0.92 / -1.44
+  BUG-E_mod_n1p5_10 (k=2): chi2=11.3310 (dchi2=-3.4304, vs_w0wa=+4.2638, dAIC=+0.57, dBIC=+2.11, gap=1.2e-13)
+    params: h=0.6921, dOm05=-0.0248, A=-0.0149, n=1.500, w_DE(0)=-1.015, early_H2=1.9e-04
+    lnB(narrow/base/wide) = -0.37 / -1.05 / -2.07
+  BUG-E_wide_n1p5_200 (k=2): chi2=11.3310 (dchi2=-3.4304, vs_w0wa=+4.2638, dAIC=+0.57, dBIC=+2.11, gap=1.7e-13)
+    params: h=0.6921, dOm05=-0.0248, A=-0.0149, n=1.500, w_DE(0)=-1.015, early_H2=1.9e-04
+    lnB(narrow/base/wide) = -0.09 / -0.08 / -0.60
+  BUG-M_pos_n1p5_10 (k=3): chi2=11.3326 (dchi2=-3.4288, vs_w0wa=+4.2654, dAIC=+2.57, dBIC=+4.89, gap=5.7e-13)
+    params: h=0.6921, dOm05=-0.0248, q=0.00010, mu=-1.487, n=1.500, early_H2=1.9e-04
+    lnB(narrow/base/wide) = -0.95 / -2.35 / -4.44
+  BUG-M_pos_disf_q0p05 (k=3): chi2=12.2289 (dchi2=-2.5325, vs_w0wa=+5.1617, dAIC=+3.47, dBIC=+5.79, gap=8.4e-13)
+    params: h=0.6953, dOm05=-0.0211, q=0.05000, mu=-0.057, n=1.500, early_H2=1.6e-04
+    lnB(narrow/base/wide) = -1.90 / -3.06 / -5.05
+  BUG-M_pos_n1p5_200 (k=3): chi2=11.3326 (dchi2=-3.4288, vs_w0wa=+4.2654, dAIC=+2.57, dBIC=+4.89, gap=3.9e-13)
+    params: h=0.6921, dOm05=-0.0248, q=0.00010, mu=-1.487, n=1.500, early_H2=1.9e-04
+    lnB(narrow/base/wide) = -0.15 / -0.11 / -0.57
+
+------------------------------------------------------------------------------
+[2A] DATASET (EARLY-TIME-STANDARD MODELS): BAO_CMB_SN (N_eff = 1835)
+------------------------------------------------------------------------------
+  LCDM baseline: chi2 = 1649.8709 (bao=12.390, cmb=2.608, sn=1634.873) h=0.68235, Om=0.3010
+  w0wa (k=2): chi2=1639.3246 (dchi2=-10.5463, dAIC=-6.55, dBIC=+4.48, gap=6.8e-13)
+    params: h=0.6734, w0=-0.822, wa=-0.633; lnB(narrow/DESI/wide) = +0.73 / -0.79 / -3.29
+  BUG-E_mod_n1p5_10 (k=2): chi2=1645.7808 (dchi2=-4.0901, vs_w0wa=+6.4562, dAIC=-0.09, dBIC=+10.94, gap=1.6e-12)
+    params: h=0.6726, dOm05=+0.0272, A=+0.0725, n=10.000, w_DE(0)=-0.923, early_H2=1.5e-10
+    lnB(narrow/base/wide) = -0.75 / -1.02 / -2.18
+  BUG-E_wide_n1p5_200 (k=2): chi2=1642.3657 (dchi2=-7.5051, vs_w0wa=+3.0412, dAIC=-3.51, dBIC=+7.52, gap=1.6e-12)
+    params: h=0.6625, dOm05=+0.0308, A=+0.9495, n=67.743, w_DE(0)=+0.061, early_H2=1.3e-10
+    lnB(narrow/base/wide) = +1.78 / +1.42 / +0.40
+  BUG-M_pos_n1p5_10 (k=3): chi2=1645.7871 (dchi2=-4.0837, vs_w0wa=+6.4626, dAIC=+1.92, dBIC=+18.46, gap=1.1e-12)
+    params: h=0.6726, dOm05=+0.0272, q=0.00010, mu=+7.266, n=10.000, early_H2=1.5e-10
+    lnB(narrow/base/wide) = -2.44 / -3.12 / -5.51
+  BUG-M_pos_disf_q0p05 (k=3): chi2=1649.6379 (dchi2=-0.2329, vs_w0wa=+10.3134, dAIC=+5.77, dBIC=+22.31, gap=8.6e-12)
+    params: h=0.6740, dOm05=+0.0582, q=0.05000, mu=+0.694, n=10.000, early_H2=2.2e-10
+    lnB(narrow/base/wide) = -6.13 / -6.28 / -8.92
+  BUG-M_pos_n1p5_200 (k=3): chi2=1641.3959 (dchi2=-8.4749, vs_w0wa=+2.0714, dAIC=-2.47, dBIC=+14.07, gap=4.0e-04)
+    params: h=0.8576, dOm05=+0.2242, q=0.66113, mu=+17.581, n=133.498, early_H2=1.1e-09
+    lnB(narrow/base/wide) = +1.74 / +1.55 / +0.51
+
+------------------------------------------------------------------------------
+[2B] LATE-TIME DATASET (CMB PRIOR DROPPED, FREE r_d): BAO_FREE_RD (N_eff = 12)
+------------------------------------------------------------------------------
+  LCDM (free r_d): chi2=10.2810 (Om=0.2959, bao=10.281, sn=0.000)
+  w0wa (k=2): chi2=5.6186 (dchi2=-4.6625, dAIC=-0.66, dBIC=+0.31, gap=1.5e-14)
+    params: Om=0.3850, w0=-0.180, wa=-2.712; lnB(narrow/DESI/wide) = -0.44 / -1.60 / -1.78
+  BUG-M_neg_zsing3_freeOm (k=3): chi2=7.9357 (dchi2=-2.3453, vs_w0wa=+2.3171, dAIC=+3.65, dBIC=+5.11, gap=8.0e-14)
+    params: Om=0.3504, A=-0.0306, f_q=0.9800 (q=2.7721e-03), n=-4.233, z_sing=3.02
+    lnB(narrow/base/wide) = -2.21 / -3.20 / -4.24
+  BUG-M_neg_zsing3_physOm (k=3): chi2=7.9357 (dchi2=-2.3453, vs_w0wa=+2.3171, dAIC=+3.65, dBIC=+5.11, gap=5.9e-14)
+    params: Om=0.3504, A=-0.0306, f_q=0.9800 (q=2.7721e-03), n=-4.233, z_sing=3.02
+    lnB(narrow/base/wide) = -2.19 / -3.13 / -4.10
+  BUG-M_neg_zsing15_physOm (k=3): chi2=8.9499 (dchi2=-1.3311, vs_w0wa=+3.3313, dAIC=+4.67, dBIC=+6.12, gap=3.0e-14)
+    params: Om=0.2067, A=-0.0607, f_q=0.9800 (q=7.4270e-01), n=-0.100, z_sing=18.58
+    lnB(narrow/base/wide) = -1.76 / -2.83 / -3.94
+  BUG-E_neg (k=2): chi2=9.7295 (dchi2=-0.5515, vs_w0wa=+4.1109, dAIC=+3.45, dBIC=+4.42, gap=2.0e-14) Om=0.6775, A=-0.5337, n=-0.100
+    lnB(narrow/base/wide) = -1.59 / -2.15 / -2.69
+  BHT-M_freeOm (k=3): chi2=8.3903 (dchi2=-1.8907, vs_w0wa=+2.7718, dAIC=+4.11, dBIC=+5.56, gap=1.6e-14) Om=0.0621, y0=1.1211, logb=3.87, v0=50.00
+    lnB(narrow/base/wide) = -1.38 / -1.66 / -2.40
+  BHT-M_physOm (k=3): chi2=9.1358 (dchi2=-1.1453, vs_w0wa=+3.5172, dAIC=+4.85, dBIC=+6.31, gap=3.5e-13) Om=0.2000, y0=0.3744, logb=3.03, v0=50.00
+    lnB(narrow/base/wide) = -1.62 / -2.21 / -3.01
+  BHT-E_freeOm (k=3): chi2=10.2810 (dchi2=-0.0000, vs_w0wa=+4.6625, dAIC=+6.00, dBIC=+7.45, gap=4.6e-14) Om=0.2959, y0=0.0000, logb=5.00, v0=-0.98
+    lnB(narrow/base/wide) = -2.05 / -1.40 / -1.37
+
+------------------------------------------------------------------------------
+[2B] LATE-TIME DATASET (CMB PRIOR DROPPED, FREE r_d): BAO_SN_FREE_RD (N_eff = 1831)
+------------------------------------------------------------------------------
+  LCDM (free r_d): chi2=1645.3095 (Om=0.3045, bao=11.249, sn=1634.060)
+  w0wa (k=2): chi2=1638.1184 (dchi2=-7.1911, dAIC=-3.19, dBIC=+7.83, gap=1.4e-12)
+    params: Om=0.3125, w0=-0.843, wa=-0.533; lnB(narrow/DESI/wide) = +0.14 / -1.69 / -2.78
+  BUG-M_neg_zsing3_freeOm (k=3): chi2=1638.6239 (dchi2=-6.6857, vs_w0wa=+0.5054, dAIC=-0.69, dBIC=+15.85, gap=6.8e-13)
+    params: Om=0.1225, A=-0.0320, f_q=0.9800 (q=8.5314e-01), n=-0.100, z_sing=3.90
+    lnB(narrow/base/wide) = -0.87 / -1.73 / -2.74
+  BUG-M_neg_zsing3_physOm (k=3): chi2=1638.9889 (dchi2=-6.3207, vs_w0wa=+0.8704, dAIC=-0.32, dBIC=+16.22, gap=2.3e-13)
+    params: Om=0.2000, A=-0.0733, f_q=0.9352 (q=6.6000e-01), n=-0.251, z_sing=4.22
+    lnB(narrow/base/wide) = -0.76 / -1.71 / -3.04
+  BUG-M_neg_zsing15_physOm (k=3): chi2=1639.6365 (dchi2=-5.6730, vs_w0wa=+1.5181, dAIC=+0.33, dBIC=+16.86, gap=1.1e-12)
+    params: Om=0.2205, A=-0.0688, f_q=0.9800 (q=7.4270e-01), n=-0.100, z_sing=18.58
+    lnB(narrow/base/wide) = -0.49 / -1.55 / -2.77
+  BUG-E_neg (k=2): chi2=1641.3751 (dchi2=-3.9345, vs_w0wa=+3.2566, dAIC=+0.07, dBIC=+11.09, gap=4.5e-13) Om=0.9000, A=-0.8359, n=-0.114
+    lnB(narrow/base/wide) = -0.42 / -1.29 / -2.12
+  BHT-M_freeOm (k=3): chi2=1638.5432 (dchi2=-6.7663, vs_w0wa=+0.4248, dAIC=-0.77, dBIC=+15.77, gap=6.8e-13) Om=0.0584, y0=1.2461, logb=4.15, v0=50.00
+    lnB(narrow/base/wide) = -0.35 / -0.44 / -1.30
+  BHT-M_physOm (k=3): chi2=1640.1133 (dchi2=-5.1962, vs_w0wa=+1.9949, dAIC=+0.80, dBIC=+17.34, gap=1.1e-12) Om=0.2000, y0=0.4012, logb=3.11, v0=50.00
+    lnB(narrow/base/wide) = -1.02 / -1.73 / -2.60
+  BHT-E_freeOm (k=3): chi2=1645.3095 (dchi2=-0.0000, vs_w0wa=+7.1911, dAIC=+6.00, dBIC=+22.54, gap=1.4e-12) Om=0.3045, y0=0.0000, logb=5.00, v0=-0.98
+    lnB(narrow/base/wide) = -2.76 / -1.76 / -1.60
+
+==============================================================================
+ALL FITS CONVERGED (|dchi2_top2| < 1e-3) & BAYES FACTORS COMPUTED in 777.6s
+Saved JSON -> /mnt/data/Projects/TheoryExploration-repo/tools/bimodular/fit_results.json
+==============================================================================
+==============================================================================
+P4-B1a DEFENSIVE IMPORTANCE-SAMPLING BAYES FACTOR REFINEMENT (SE CHECK)
+==============================================================================
+
+--- BAO_CMB ---
+  w0wa                    : narrow: +0.54+/-0.17 | baseline_DESI: -1.10+/-0.22 | wide: -1.67+/-0.23
+  BUG-E_mod_n1p5_10       : narrow: -0.45+/-0.08 | baseline: -1.25+/-0.13 | wide: -2.29+/-0.19
+  BUG-E_wide_n1p5_200     : narrow: -0.09+/-0.07 | baseline: -0.11+/-0.08 | wide: -0.51+/-0.11
+  BUG-M_pos_n1p5_10       : narrow: -0.90+/-0.11 | baseline: -2.24+/-0.14 | wide: -4.14+/-0.31
+  BUG-M_pos_disf_q0p05    : narrow: -1.89+/-0.11 | baseline: -2.86+/-0.21 | wide: -5.26+/-0.41
+  BUG-M_pos_n1p5_200      : narrow: -0.12+/-0.08 | baseline: -0.12+/-0.09 | wide: -0.42+/-0.18
+
+--- BAO_CMB_SN ---
+  w0wa                    : narrow: +0.81+/-0.16 | baseline_DESI: -1.03+/-0.22 | wide: -1.83+/-0.28
+  BUG-E_mod_n1p5_10       : narrow: -0.78+/-0.09 | baseline: -1.36+/-0.14 | wide: -1.90+/-0.21
+  BUG-E_wide_n1p5_200     : narrow: +1.71+/-0.12 | baseline: +1.34+/-0.17 | wide: +0.51+/-0.31
+  BUG-M_pos_n1p5_10       : narrow: -2.40+/-0.15 | baseline: -3.83+/-0.22 | wide: -6.59+/-0.24
+  BUG-M_pos_disf_q0p05    : narrow: -6.16+/-0.18 | baseline: -6.64+/-0.17 | wide: -7.59+/-0.75
+  BUG-M_pos_n1p5_200      : narrow: +1.97+/-0.16 | baseline: +1.48+/-0.23 | wide: +1.08+/-0.29
+
+--- BAO_FREE_RD ---
+  w0wa                    : narrow: -0.41+/-0.12 | baseline_DESI: -1.50+/-0.17 | wide: -2.01+/-0.17
+  BUG-M_neg_zsing3_freeOm : narrow: -1.80+/-0.17 | baseline: -2.77+/-0.28 | wide: -4.02+/-0.58
+  BUG-M_neg_zsing3_physOm : narrow: -1.97+/-0.19 | baseline: -3.25+/-0.37 | wide: -3.53+/-0.46
+  BUG-M_neg_zsing15_physOm: narrow: -1.85+/-0.15 | baseline: -3.05+/-0.30 | wide: -3.60+/-0.38
+  BUG-E_neg               : narrow: -1.42+/-0.12 | baseline: -2.12+/-0.19 | wide: -3.61+/-0.24
+  BHT-M_freeOm            : narrow: -1.48+/-0.16 | baseline: -1.59+/-0.16 | wide: -2.45+/-0.23
+  BHT-M_physOm            : narrow: -1.77+/-0.18 | baseline: -2.26+/-0.19 | wide: -2.78+/-0.26
+  BHT-E_freeOm            : narrow: -1.92+/-0.14 | baseline: -1.42+/-0.12 | wide: -1.39+/-0.13
+
+--- BAO_SN_FREE_RD ---
+  w0wa                    : narrow: +0.00+/-0.11 | baseline_DESI: -1.72+/-0.16 | wide: -2.45+/-0.17
+  BUG-M_neg_zsing3_freeOm : narrow: -0.52+/-0.22 | baseline: -1.21+/-0.34 | wide: -2.32+/-0.57
+  BUG-M_neg_zsing3_physOm : narrow: -0.43+/-0.21 | baseline: -1.96+/-0.40 | wide: -1.92+/-0.51
+  BUG-M_neg_zsing15_physOm: narrow: -0.57+/-0.18 | baseline: -1.64+/-0.33 | wide: -2.40+/-0.46
+  BUG-E_neg               : narrow: -0.20+/-0.14 | baseline: -1.04+/-0.19 | wide: -2.69+/-0.24
+  BHT-M_freeOm            : narrow: -0.48+/-0.21 | baseline: -0.25+/-0.25 | wide: -1.31+/-0.39
+  BHT-M_physOm            : narrow: -1.40+/-0.21 | baseline: -1.67+/-0.21 | wide: -2.54+/-0.26
+  BHT-E_freeOm            : narrow: -2.56+/-0.16 | baseline: -1.78+/-0.14 | wide: -1.60+/-0.14
+
+Refined all Bayes factors in 793.8s -> /mnt/data/Projects/TheoryExploration-repo/tools/bimodular/fit_results.json

@@ -1,0 +1,132 @@
+{
+  "source_sympy": {
+    "status": "PASS",
+    "eq_4_10_friedmann": 0,
+    "eq_4_11_raychaudhuri": 0,
+    "eq_4_12_biscalar": 0,
+    "eq_4_23_bug_balance_law": 0,
+    "eq_3_36_bht_cs2": 0,
+    "eq_4_48_bht_Hhat_prime_with_A_to_N": 0
+  },
+  "matter_coupled_sympy": {
+    "status": "PASS",
+    "bug_m_friedmann_biscalar_raychaudhuri_balance": 0,
+    "bht_m_friedmann_raychaudhuri": 0,
+    "bht_e_conservation_and_non_phantom": 0
+  },
+  "lcdm_and_numerics": {
+    "status": "PASS",
+    "max_rel_err_lcdm": {
+      "BUG-M": 2.220446049250313e-16,
+      "BUG-E": 0.0,
+      "BHT-M": 4.440892098500626e-16,
+      "BHT-E": 2.220446049250313e-16
+    },
+    "n6_continuity_err": 5.334932495770772e-11,
+    "bug_m_quad_max_rel_err": 3.314547947219637e-08,
+    "ev1_lcdm_chi2": 1649.8708594698876,
+    "ev1_lcdm_diff": 1.7053025658242404e-11
+  },
+  "figure1_reproduction": {
+    "status": "PASS",
+    "params": {
+      "q": 0.02,
+      "n": -2.0,
+      "Gamma": -0.1
+    },
+    "a_star_computed": 0.5848132997847488,
+    "a_star_paper": 0.585,
+    "abs_diff": 0.00018670021525113434,
+    "z_star_cross": 0.7099474317155035,
+    "w_E_0p4": -1.2127759135707663,
+    "w_E_1p0": -1.0047140452079104,
+    "w_M_0p4": -1.117537818332671,
+    "w_M_1p0": -0.9911086030310396,
+    "a_singularity": 0.1414213562373095,
+    "z_singularity": 6.0710678118654755,
+    "code_vs_analytic_err": 5.551115123125783e-16
+  },
+  "early_time_audit": {
+    "BUG-M_n_neg": {
+      "early_standard": false,
+      "cmb_prior_valid": false,
+      "reason": "nu^2(a)=1-q*a^n vanishes at a_sing=q^(1/|n|) (z_sing=6.07 for Fig 1); mu-term grows faster than a^-3."
+    },
+    "BUG-E_n_pos": {
+      "early_standard": "conditional (n >= 1.5)",
+      "cmb_prior_valid": "valid for n >= 1.5; invalid for n -> 0+",
+      "max_early_H2_dev_at_A_0p05": {
+        "0.1": 0.0642527654787175,
+        "0.5": 0.017008533106934953,
+        "1.0": 0.0032539934816555593,
+        "1.5": 0.0006288271144361257,
+        "2.0": 0.0001230383857890871,
+        "4.0": 2.2495828244650795e-07,
+        "8.0": 2.0584023374681237e-10
+      }
+    },
+    "BUG-M_n_pos": {
+      "early_standard": "conditional (n >= 1.5)",
+      "cmb_prior_valid": "valid for n >= 1.5; invalid for n -> 0+",
+      "max_early_H2_dev_at_mu_0p05_q_0p1": {
+        "0.1": 0.04631672336304282,
+        "0.5": 0.006628126799255618,
+        "1.0": 0.0010538426392510125,
+        "1.5": 0.00019898873465140632,
+        "2.0": 3.887644139211055e-05,
+        "4.0": 7.085865538769553e-08,
+        "8.0": 1.4435130868406532e-10
+      }
+    },
+    "BHT-M": {
+      "early_standard": false,
+      "cmb_prior_valid": false,
+      "reason": "y(z_*) >= y_0/(1+a_eq/a_*) shifts G_eff(z_*)=(1+y_*^2)^(3/2) by >1e-3 whenever y_0>=0.1 (standard only in LCDM limit y_0<<0.05).",
+      "checks_beta10_v0": {
+        "y0=0.01": {
+          "y_rec": 0.012964182804903635,
+          "y_rec_over_y0": 1.2964182804903635,
+          "max_early_H2_dev": 0.00025170897324500174
+        },
+        "y0=0.1": {
+          "y_rec": 0.129908285667627,
+          "y_rec_over_y0": 1.2990828566762698,
+          "max_early_H2_dev": 0.025379573305442715
+        },
+        "y0=0.3": {
+          "y_rec": 0.3961844356347586,
+          "y_rec_over_y0": 1.3206147854491954,
+          "max_early_H2_dev": 0.24404512398007672
+        },
+        "y0=1.0": {
+          "y_rec": 1.565540474924446,
+          "y_rec_over_y0": 1.565540474924446,
+          "max_early_H2_dev": 5.399632976716687
+        }
+      }
+    },
+    "BHT-E": {
+      "early_standard": false,
+      "cmb_prior_valid": false,
+      "reason": "Early-time scalar scales as extra cold dust (c0/beta)*a^-3 with c_s^2->0, shifting early omega_m by c0/beta.",
+      "checks_beta1_v0": {
+        "y0=0.01": {
+          "domega_m": 0.0100005,
+          "max_early_H2_dev": 0.05378816397251596,
+          "dust_asymp_ratio": 0.9999828432572069
+        },
+        "y0=0.1": {
+          "domega_m": 0.10049999999999999,
+          "max_early_H2_dev": 0.5405512555878209,
+          "dust_asymp_ratio": 0.9999963158196302
+        },
+        "y0=0.3": {
+          "domega_m": 0.31349999999999995,
+          "max_early_H2_dev": 1.6862004809129578,
+          "dust_asymp_ratio": 0.9999982743201569
+        }
+      }
+    }
+  },
+  "overall_status": "ALL_PASS"
+}
