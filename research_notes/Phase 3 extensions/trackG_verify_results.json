@@ -1,0 +1,32 @@
+{
+  "geometry": {
+    "S_dS_formula": "24*pi**2*kappa_ren2**2/rho_eff",
+    "Vol_S4_formula": "24*pi**2*kappa_ren2**2/rho_eff**2",
+    "iyer_wald_residual": 0,
+    "wald_split_fixed_rho_explicit": "1/2",
+    "wald_split_fixed_rho_area": "1/2"
+  },
+  "symplectomorphism": {
+    "symplectic_matrix_residual_zero": true,
+    "det_J": 1,
+    "weyl_commutators_exact": true,
+    "dot_s_mod_equals_inv_beta": true,
+    "dot_eta_equals_zero": true,
+    "flux_ratio_Vvac_cancellation": true
+  },
+  "trace_2d": {
+    "exact_closed_form": "(-Lambda_max*exp(24*pi**2*k_max2/Lambda_max) + Lambda_max*exp(24*pi**2*k_min2/Lambda_max) + Lambda_min*exp(24*pi**2*k_max2/Lambda_min) - Lambda_min*exp(24*pi**2*k_min2/Lambda_min))/(24*pi**2)",
+    "UV_and_kmin0_finite": true,
+    "IR_Lam_min_to_0_diverges": true,
+    "WG_kmax2_to_inf_diverges": true,
+    "asymptotic_k2_deficit": "1/S_max",
+    "asymptotic_k2_var": "S_max**(-2)",
+    "num_check_S100_deficit": 0.01,
+    "num_check_S100_std": 0.01
+  },
+  "bounded_sigma_check": {
+    "tanh_critical_Lam_over_Mpl2": 118.43525281307231,
+    "observed_exponent_ratio": 7.511228133672023e+121,
+    "tanh_regulates_WG_divergence": false
+  }
+}

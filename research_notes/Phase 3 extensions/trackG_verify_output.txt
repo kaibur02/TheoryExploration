@@ -1,0 +1,40 @@
+=== TRACK G: BI-UNIMODULAR (LOCAL SEQUESTERING) CROSSED PRODUCT ===
+
+--- 1. Static-patch geometry, Iyer-Wald first law & 50/50 Wald entropy split ---
+S_dS(rho_eff, kappa_ren^2) = 24*pi**2*kappa_ren2**2/rho_eff
+Vol(S^4) = beta * V_xi     = 24*pi**2*kappa_ren2**2/rho_eff**2
+Iyer-Wald check: dS_dS - (-beta*(dH1 + dH2)) = 0  [EXACT]
+50/50 Wald split at fixed rho_eff: explicit coupling = 1/2, horizon area = 1/2  [EXACT]
+In (Lambda, k2) coords: -beta*dH1 = 24*pi**2*(-Lambda_eff*delta_k2 - delta_Lambda*kappa_ren2)/Lambda_eff**2, -beta*dH2 = 48*pi**2*delta_k2/Lambda_eff  (sum = dS_dS EXACT)
+
+--- 2. Exact 2D symplectomorphism for arbitrary nonlinear sigma, sigma_hat ---
+s_mod = 24*pi**2*Pi_eta**2*T_1*Subs(Derivative(sigma(_xi_1), _xi_1), _xi_1, (-24*pi**2*Pi_eta**2 - V_vac*X)/(X*mu4))/(X**2*mu4)
+eta   = -48*pi**2*Pi_eta*T_1*Subs(Derivative(sigma(_xi_1), _xi_1), _xi_1, -24*pi**2*Pi_eta**2/(X*mu4) - V_vac/mu4)/(X*mu4) + T_2*Subs(Derivative(sigma_hat(_xi_1), _xi_1), _xi_1, -Delta_k2/M_Pl2 + Pi_eta/M_Pl2)/M_Pl2
+s_mod(rho, k2) = T_1*rho_eff**2*sigma_p/(24*pi**2*kappa_ren2**2*mu4)  [EXACT]
+eta(rho, k2)   = 2*T_1*rho_eff*sigma_p/(kappa_ren2*mu4) + T_2*sigma_hat_p/M_Pl2  [EXACT]
+4x4 Symplectic check J^T Omega J - Omega = 0 (all 6 Poisson brackets exact), det(J) = 1
+Weyl-ordered quantum commutator check: [s_mod, X]=i, [eta, Pi]=i, [s_mod, eta]=0  [EXACT]
+On-shell flow rates: dot(s_mod) = sqrt(3)*sqrt(rho_eff)/(6*pi*sqrt(kappa_ren2)) == 1/beta,  dot(eta) = 0  [EXACT]
+Flux-ratio check: Delta_Lambda = rho_eff == rho_eff (V_vac cancels identically!)
+
+--- 3. Exact 2D Takesaki trace over (Lambda_eff, kappa_ren^2) ---
+Exact 2D trace Tr_bi^ss(P_R) = (-Lambda_max*exp(24*pi**2*k_max2/Lambda_max) + Lambda_max*exp(24*pi**2*k_min2/Lambda_max) + Lambda_min*exp(24*pi**2*k_max2/Lambda_min) - Lambda_min*exp(24*pi**2*k_min2/Lambda_min))/(24*pi**2)
+UV limit (Lambda_max -> oo):                 Lambda_min*exp(24*pi**2*k_max2/Lambda_min)/(24*pi**2) - Lambda_min*exp(24*pi**2*k_min2/Lambda_min)/(24*pi**2) - k_max2 + k_min2
+UV + strong-gravity limit (k_min^2 -> 0+):   (Lambda_min*exp(24*pi**2*k_max2/Lambda_min) - Lambda_min - 24*pi**2*k_max2)/(24*pi**2)
+IR limit (Lambda_min -> 0+): oo;  Weak-gravity limit (k_max^2 -> oo, G -> 0+): oo  [BOTH DIVERGE]
+Exact <k_max^2 - k_ren^2>/k_max^2 (large S_max) = 1/S_max  (== 1/S_max!)
+Exact Var(k_ren^2/k_max^2) (large S_max)        = S_max**(-2)  (== 1/S_max^2!)
+Numerical check at S_max=100: deficit=0.01000000 (1/S=0.01000000), std=0.01000000
+
+--- 4. Bounded odd sigma, sigma_hat Jacobian check ---
+For sigma_hat(y) = sigh0*tanh(y): dp2 * exp(S_dS) ~ exp[(24*pi^2/Lmin - 2/Mpl2)*k2]
+Critical threshold: Lambda_min < 12*pi^2 * M_Pl^2 ~ 118.44 M_Pl^2 => DIVERGES!
+Observed universe: (24*pi^2/Lambda_obs) / (2/M_Pl^2) ~ 7.511e+121 >> 1
+=> Bounded odd tanh(y) CANNOT regulate the weak-gravity (k2 -> oo) divergence!
+
+Type classification summary:
+  1. Unconstrained quantization of (eta, Pi_eta): M_UOC (x) B(L^2(R)) = II_1 (x) I_inf = Type II_inf
+  2. Superselected kappa_ren^2 (abelian center):  int^oplus M_UOC(k2) -> Tr_grav finite iff Lam >= Lam_min > 0 AND k2 <= k_max^2 (G >= G_min > 0)
+  3. Compact/flux-quantized eta + k2 <= k_max^2:  M_UOC (x) M_N(C) = strict Type II_1 factor
+
+ALL TRACK G CHECKS PASSED.
