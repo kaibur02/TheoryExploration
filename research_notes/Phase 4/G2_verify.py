@@ -1,33 +1,11 @@
 #!/usr/bin/env python3
 """
-G2_verify.py -- Symbolic and high-precision numerical verification for P4-G2:
-Quantised 4-form fluxes, radiative stability, WGC bounds, and phase-space
-holonomy in local vacuum-energy sequestering (1505.01492, 1606.04958).
+P4-G2F checks for quantised local sequestering.
 
-Verifies with explicit asserts on computed quantities:
-  1. Exact field equations, trace averages, graviton-loop non-cancellation
-     (1606.04958 Eq. 9), Gauss-Bonnet sequestering (1606.04958 Eq. 10-15),
-     and the exact S^4 flux-consistency relation.
-  2. Exact canonical equivalence of KPSZ (1505.01492 Eq. 7) to Kaloper's
-     nonlinear 4-form dual action (2305.02349), Dirac reciprocity
-     q_tilde = 2*pi/q, and overdetermination under simultaneous Scheme A + B.
-  3. Scheme A (quantised conjugate momenta p_i = p_{i,0} + n_i q_i):
-     exact fixed-sector unit sensitivity d(Delta Lambda)/d(V_vac) = 1,
-     exact discrete lattice spectra and step sizes for power-law, exp,
-     tanh, arctan, convexity sign condition, exact mapping to Kaloper-Westphal
-     (2309.07223), and universal magnetic-WGC step-size bounds.
-  4. Scheme B (quantised integrated fluxes Phi_i = m_i q_tilde_i):
-     exact implicit radiative-shift derivatives and finite ratios (50-digit
-     mpmath checks) for exp (Lambert W), tanh (exponential blow-up & fold
-     catastrophe), arctan (exact quadratic & fold), power-law (x=0 critical
-     spike), global-stability class sigma = c_0 x + eps tanh(alpha x),
-     coupled S^4 Newton's-constant instability as sigma_hat'' -> 0, and
-     Gauss-Bonnet square-root exponent with delta theta = 0.
-  5. Phase-space holonomy (extending T1 Theorem 5): exact Stokes check of
-     closed-loop Killing-form holonomy on (X, K) plaquettes for 1505.01492,
-     exact Wald entropy S_GB = 24*pi^2*M_Pl^4/rho + 64*pi^2*theta from the
-     Riemann tensor, exact 2D symplectomorphism, and persistent Killing
-     non-integrability & holonomy in 1606.04958.
+Symbolic checks cover the integrated equations, formal S^4 identities, local
+quadratic flux matching, and Killing-form integrals on the assumed chart.
+Numerical checks cover the free-sector toy response, finite shifts and folds,
+the C3 counterexample, and the generic and near-linear S^4 responses.
 
 Run:
   systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 timeout 1800 \
@@ -35,9 +13,9 @@ Run:
     python3 "research_notes/Phase 4/G2_verify.py"
 """
 import json
-import math
 import os
 import time
+from bisect import bisect_left, bisect_right
 
 import mpmath as mp
 import numpy as np
@@ -48,7 +26,6 @@ mp.mp.dps = 60  # 60 decimal digits for 10^-122 hierarchy checks
 # Physical reference constants (GeV units, Planck 2018 / PDG rounded benchmarks)
 MPL_GEV = mp.mpf("2.4353e18")          # reduced Planck mass M_Pl = (8 pi G)^(-1/2)
 RHO_OBS_GEV4 = mp.mpf("2.5e-47")       # observed dark energy density ~ (2.24 meV)^4
-LAM_OBS_OVER_MPL2 = RHO_OBS_GEV4 / MPL_GEV**4  # ~ 7.1e-121
 
 
 def section1_actions_and_s4_constraints():
@@ -93,12 +70,12 @@ def section1_actions_and_s4_constraints():
     assert sp.simplify(Delta_Lam - Delta_Lam_expected) == 0
 
     # Einstein trace average: -k2_ren * R_avg = -4*(rho_b + Vvac) + tau_tr
-    rho_b_sol = tau_tr / 4 + Delta_Lam - Vvac
-    eff_source = sp.simplify((rho_b_sol + Vvac) - tau_tr / 4 - Delta_Lam)
-    assert eff_source == 0
+    trace_equation = -k2_ren * R_avg + 4 * (rho_b + Vvac) - tau_tr
+    rho_b_sol = sp.solve(trace_equation.subs(R_avg, R_avg_sol), rho_b)[0]
+    assert sp.simplify(rho_b_sol - (tau_tr / 4 + Delta_Lam - Vvac)) == 0
     print(f"  [PASS] 1505.01492 Eq. (9) (direct variation): Delta_Lambda = {Delta_Lam}")
 
-    # 1b. Graviton loops in 1505.01492 (1606.04958 Eqs. 7-9): direct variation of S_grav
+    # 1b. Graviton loops in 1505.01492 (1606.04958 Eqs. (5)–(7)): direct variation of S_grav
     M, a0, a1, a2, k2_pos = sp.symbols("M a_0 a_1 a_2 k2_pos", positive=True)
     V_grav = a0 * M**4 + a1 * M**6 / k2_pos + a2 * M**8 / k2_pos**2
     S_grav = (
@@ -120,7 +97,7 @@ def section1_actions_and_s4_constraints():
     assert sp.diff(rho_eff_grav, a0) == 0  # a0*M^4 cancels
     assert sp.simplify(sp.diff(rho_eff_grav, a1) + M**6 / (2 * k2_pos)) == 0
     assert sp.simplify(sp.diff(rho_eff_grav, a2) + M**8 / k2_pos**2) == 0
-    print(f"  [PASS] 1606.04958 Eq. (9) (direct variation): rho_eff = {rho_eff_grav} (a0 cancels; a1, a2 leak)")
+    print(f"  [PASS] 1606.04958 Eq. (7) (direct variation): rho_eff = {rho_eff_grav} (a0 cancels; a1, a2 leak)")
 
     # 1c. Exact S^4 geometry and flux-consistency identity for 1505.01492:
     # On round S^4 of radius ell: R = 12/ell^2, Vol(S^4) = 8*pi^2*ell^4/3, Lam_eff = 3/ell^2
@@ -139,7 +116,7 @@ def section1_actions_and_s4_constraints():
     assert sp.diff(s4_ratio, ell) == 0 and sp.diff(s4_ratio, k2_ren) == 0
     print(f"  [PASS] Exact S^4 consistency identity: (sigma_hat'^2/sigma')*(Phi2^2/Phi1) = {s4_ratio}")
 
-    # 1d. Gauss-Bonnet graviton-loop sequestering (1606.04958 Eqs. 10-15) on S^4:
+    # 1d. Gauss-Bonnet graviton-loop sequestering (1606.04958 Eqs. (8), (10), (12)–(13)) on S^4:
     # On maximally symmetric 4D dS/S^4: R_{abcd} = (1/ell^2)(g_{ac}g_{bd} - g_{ad}g_{bc})
     # Compute R_GB = R_{abcd}^2 - 4 R_{ab}^2 + R^2 explicitly in orthonormal frame
     g_diag = [1, 1, 1, 1]
@@ -165,13 +142,24 @@ def section1_actions_and_s4_constraints():
     int_RGB_s4 = sp.simplify(Vol_s4 * R_GB)
     assert sp.simplify(int_RGB_s4 - 64 * sp.pi**2) == 0  # 32*pi^2 * chi(S^4), chi(S^4)=2
 
-    # From 1606.04958 Eq. (12)-(15): <R_GB> = -mu4*(sp2/sp1)*(Phi2/Phi1)
-    # In vacuum (Weyl=0, tau=0): R_GB = R^2/6 = (16/6)*(Delta_Lam/Mpl2)^2 = (8/3)*Delta_Lam^2/Mpl2^2
-    # => Delta_Lam^2 = (3/8)*Mpl2^2 * <R_GB> = -(3/8)*Mpl2^2*mu4*(sp2/sp1)*(Phi2/Phi1)
-    R_GB_avg = -mu4 * (sp2 / sp1) * (Phi2 / Phi1)
-    Delta_Lam_GB_sq = sp.simplify(sp.Rational(3, 8) * Mpl2**2 * R_GB_avg)
+    theta, rgb_avg, residual_sq = sp.symbols("theta R_GB_avg residual_sq", real=True)
+    S_gb = (
+        Om4 * (Mpl2 * R_avg / 2 + theta * rgb_avg - rho_b - Vvac)
+        + sig_f(rho_b / mu4) * Phi1
+        + sigh_f(theta) * Phi2
+    )
+    vol_gb = sp.solve(sub_sigp(sp.diff(S_gb, rho_b)), Om4)[0]
+    rgb_gb = sp.solve(sp.diff(S_gb, theta).subs(Om4, vol_gb), rgb_avg)[0]
+    rgb_gb = rgb_gb.subs(sp.diff(sigh_f(theta), theta), sp2)
+    rgb_from_trace = (R_GB / R_scal**2) * 16 * residual_sq / Mpl2**2
+    Delta_Lam_GB_sq = sp.solve(rgb_gb - rgb_from_trace, residual_sq)[0]
+    assert sp.simplify(Delta_Lam_GB_sq + 3 * Mpl2**2 * mu4 * sp2 * Phi2 / (8 * sp1 * Phi1)) == 0
+    V = sp.Symbol("V")
+    theta_f = sp.Function("theta")(V)
+    topological_eq = sp.diff(sigh_f(theta_f), theta_f) * Phi2 + int_RGB_s4
+    assert sp.solve(sp.diff(topological_eq, V), sp.diff(theta_f, V)) == [0]
     # On S^4, Phi2 * sp2 = -int R_GB = -64*pi^2 => Delta_Lam_GB^2 = 24*pi^2*Mpl2^2*mu4/(sp1*Phi1)
-    Delta_Lam_GB_sq_s4 = sp.simplify(Delta_Lam_GB_sq.subs(Phi2 * sp2, -64 * sp.pi**2))
+    Delta_Lam_GB_sq_s4 = sp.simplify(Delta_Lam_GB_sq.subs(Phi2, -int_RGB_s4 / sp2))
     assert sp.simplify(Delta_Lam_GB_sq_s4 - 24 * sp.pi**2 * Mpl2**2 * mu4 / (sp1 * Phi1)) == 0
     print(f"  [PASS] 1606.04958 GB on S^4: R_GB = {R_GB}, int R_GB = {int_RGB_s4} = 32*pi^2*chi(S^4)")
     print(f"         Delta_Lambda_GB^2(S^4) = {Delta_Lam_GB_sq_s4}\n")
@@ -186,291 +174,361 @@ def section1_actions_and_s4_constraints():
     }
 
 
-def section2_quantisation_schemes_and_overdetermination():
-    """Verify dual 4-form equivalence, Dirac reciprocity, and Scheme A+B incompatibility."""
-    print("=" * 72)
-    print("§2. QUANTISATION SCHEMES (A vs B) & SIMULTANEOUS OVERDETERMINATION")
-    print("=" * 72)
+def section2_sharp_conditions():
+    """Check inverse derivatives and the positive-curvature flux constraints."""
+    print("\n§2. SHARP CONJUGATE CONDITIONS IN THE FORMAL S^4 PROXY")
+    x, mu4, q, mpl2, k2, ell = sp.symbols("x mu4 q M_Pl2 K ell", positive=True)
+    sigma = sp.Function("sigma")(x)
+    sigma_p = sp.diff(sigma, x)
+    v1_p = mu4 / sigma_p
+    v1_pp = sp.simplify(sp.diff(v1_p, x) / sigma_p)
+    assert sp.simplify(v1_pp + mu4 * sp.diff(sigma, x, 2) / sigma_p**3) == 0
 
-    x, mu4, q1, q2 = sp.symbols("x mu4 q_1 q_2", positive=True)
-    sig = sp.Function("sigma")
+    n, m = sp.symbols("n m", integer=True)
+    assert sp.simplify(sp.exp(sp.I * n * q * m * (2 * sp.pi / q))) == 1
 
-    # 2a. Exact derivatives of V_1(p_1) = mu4 * sigma^{-1}(p_1) via inverse function theorem:
-    # d(sigma(x))/dx = sig'(x) => dx/dp1 = 1/sig'(x)
-    # d^2x/dp1^2 = d(1/sig'(x))/dx * (dx/dp1) = -sig''(x) / sig'(x)^3
-    sig_p = sp.diff(sig(x), x)
-    sig_pp = sp.diff(sig(x), x, 2)
-    V1_p = mu4 / sig_p
-    V1_pp = sp.simplify(sp.diff(V1_p, x) / sig_p)
-    V1_pp_expected = -mu4 * sig_pp / sig_p**3
-    assert sp.simplify(V1_pp - V1_pp_expected) == 0
-    print(f"  [PASS] Dual potential derivatives: V1'(p1) = {V1_p}, V1''(p1) = {V1_pp}")
-
-    # Verify exact match to Kaloper-Westphal (2309.07223 Eqs. 20, 25, 38):
-    # Expand V1(p1) = V1(p0) + V1' * dp + (1/2) * V1'' * dp^2
-    # Set 2*lambda^2 = (1/2)*|V1''|*dp^2 => lambda = (1/2)*sqrt(|V1''|)*dp = dp/(2*sqrt(Z_eff))
-    Z_eff = sp.Symbol("Z_eff", positive=True)
-    dp, lam = sp.symbols("delta_p lambda", real=True)
-    V1_pp_pos = 1 / Z_eff
-    quad_term = sp.Rational(1, 2) * V1_pp_pos * dp**2
-    dp_of_lam = 2 * sp.sqrt(Z_eff) * lam
-    assert sp.simplify(quad_term.subs(dp, dp_of_lam) - 2 * lam**2) == 0
-    # Jump delta_p = q1 => delta_lambda = q1/(2*sqrt(Z_eff)) = Q_phys / 2
-    Q_phys = q1 / sp.sqrt(Z_eff)
-    dlam_jump = sp.simplify((q1 / (2 * sp.sqrt(Z_eff))) - Q_phys / 2)
-    assert dlam_jump == 0
-    # Linear term: V1' * dp = (2 * V1' * sqrt(Z_eff)) * lam => c1_eff * M_UV^2 = 2 * V1' * sqrt(Z_eff)
-    # With Z_eff = |sig'|^3 / (mu4 * |sig''|) and V1' = mu4 / |sig'|:
-    s_p_abs, s_pp_abs = sp.symbols("sp_abs spp_abs", positive=True)
-    Z_abs = s_p_abs**3 / (mu4 * s_pp_abs)
-    c1_Muv2 = sp.simplify(2 * (mu4 / s_p_abs) * sp.sqrt(Z_abs))
-    c1_Muv2_expected = 2 * sp.sqrt(mu4) * sp.sqrt(s_p_abs / s_pp_abs)
-    assert sp.simplify(c1_Muv2 - c1_Muv2_expected) == 0
-    # Step size Delta_rho_b = (1/2) * (c1_eff * M_UV^2) * Q_phys = (mu4 / s_p_abs) * q1
-    drho_from_KW = sp.simplify(sp.Rational(1, 2) * c1_Muv2 * (q1 / sp.sqrt(Z_abs)))
-    assert sp.simplify(drho_from_KW - mu4 * q1 / s_p_abs) == 0
-    print(f"  [PASS] Exact 2309.07223 mapping: Z_eff = |sigma'|^3/(mu^4|sigma''|),")
-    print(f"         c1_eff*M_UV^2 = {c1_Muv2}, Delta_rho_b = (1/2)*c1_eff*M_UV^2*Q_phys = {drho_from_KW}")
-
-    # 2b. Dirac reciprocity & Bloch periodicity:
-    # q_tilde = 2*pi/q => exp(i * (p0 + n*q) * (m * 2*pi/q)) = exp(i * p0 * 2*pi*m/q) * 1
-    n1, m1 = sp.symbols("n_1 m_1", integer=True)
-    p10 = sp.Symbol("p_10", real=True)
-    q1_tilde = 2 * sp.pi / q1
-    phase_diff = sp.simplify(sp.exp(sp.I * (p10 + n1 * q1) * (m1 * q1_tilde)) / sp.exp(sp.I * p10 * m1 * q1_tilde))
-    assert phase_diff == 1
-    print("  [PASS] Dirac reciprocity q_tilde = 2*pi/q: shift p1 -> p1 + n1*q1 leaves exp(i*p1*Phi1) invariant")
-
-    # 2c. Simultaneous Scheme A + Scheme B overdetermination on S^4:
-    # Concrete test: sigma(x) = tanh(x), sigma_hat(y) = tanh(y), q1 = q2 = 0.5, p10 = p20 = 0
-    # Scheme A fixes (n1, n2) => x = atanh(0.5*n1), y = atanh(0.5*n2). Only n1,n2 in {-1, 0, 1} exist!
-    # At fixed (n1, n2) = (-1, 1), rho_b = -atanh(0.5)*mu4, k2 = +atanh(0.5)*Mpl2.
-    # For generic V_vac (e.g. V_vac/mu4 = atanh(0.5) + 0.123456789):
-    # Compute Phi1/q1_tilde and Phi2/q2_tilde; neither is an integer!
-    mu_val = mp.mpf("1.0")
-    Mpl_val = mp.mpf("1.0")
-    q1_val, q2_val = mp.mpf("0.5"), mp.mpf("0.5")
-    q1t_val, q2t_val = 2 * mp.pi / q1_val, 2 * mp.pi / q2_val
-    x_n = mp.atanh(-q1_val)
-    y_n = mp.atanh(q2_val)
-    sp1_val = mp.sech(x_n)**2
-    sp2_val = mp.sech(y_n)**2
-    V_gen = -x_n + mp.mpf("0.123456789")  # generic continuous V_vac
-    rho_eff_val = x_n + V_gen
-    k2_val = y_n
-    Phi1_val = 24 * mp.pi**2 * k2_val**2 / (sp1_val * rho_eff_val**2)
-    Phi2_val = -48 * mp.pi**2 * k2_val / (sp2_val * rho_eff_val)
-    m1_real = Phi1_val / q1t_val
-    m2_real = Phi2_val / q2t_val
-    dist_m1 = abs(m1_real - mp.nint(m1_real))
-    dist_m2 = abs(m2_real - mp.nint(m2_real))
-    assert dist_m1 > mp.mpf("1e-3") and dist_m2 > mp.mpf("1e-3")
-    # Furthermore, even for ALL 9 lattice pairs (n1, n2) in {-1,0,1}^2, verify zero integer solutions at V_gen:
-    any_simultaneous = False
-    for n1_i in (-1, 0, 1):
-        for n2_i in (-1, 0, 1):
-            xn_i = mp.atanh(n1_i * q1_val)
-            yn_i = mp.atanh(n2_i * q2_val)
-            re_i = xn_i + V_gen
-            if re_i <= 0 or yn_i <= 0:
-                continue
-            p1_i = 24 * mp.pi**2 * yn_i**2 / (mp.sech(xn_i)**2 * re_i**2)
-            p2_i = -48 * mp.pi**2 * yn_i / (mp.sech(yn_i)**2 * re_i)
-            if abs(p1_i / q1t_val - mp.nint(p1_i / q1t_val)) < mp.mpf("1e-6") and \
-               abs(p2_i / q2t_val - mp.nint(p2_i / q2t_val)) < mp.mpf("1e-6"):
-                any_simultaneous = True
-    assert not any_simultaneous
-    print(f"  [PASS] Simultaneous Scheme A+B overdetermination on S^4 (generic V_vac):")
-    print(f"         m1 = {mp.nstr(m1_real, 8)}, m2 = {mp.nstr(m2_real, 8)} (non-integer across all lattice points)\n")
-
-    return {
-        "V1_prime": str(V1_p),
-        "V1_double_prime": str(V1_pp),
-        "c1_eff_Muv2": str(c1_Muv2),
-        "simultaneous_AB_m1_real": float(m1_real),
-        "simultaneous_AB_m2_real": float(m2_real),
-        "simultaneous_AB_solution_found": any_simultaneous,
-    }
-
-
-def section3_schemeA_radiative_leakage_and_wgc():
-    """Verify Scheme A fixed-sector leakage, discrete grids, convexity, and WGC step bounds."""
-    print("=" * 72)
-    print("§3. SCHEME A (QUANTISED CONJUGATE MOMENTA) & WGC STEP-SIZE BOUNDS")
-    print("=" * 72)
-
-    Vvac, dV, p1, mu4, a, al, q1, x = sp.symbols(
-        "V_vac delta_V p_1 mu4 a alpha q_1 x", positive=True
+    sigma_1, sigma_2 = sp.symbols("sigma_p sigma_hat_p", positive=True)
+    phi_1, phi_2 = sp.symbols("Phi_1 Phi_2", real=True)
+    rho_eff = sp.Symbol("rho_eff", positive=True)
+    volume = 8 * sp.pi**2 * ell**4 / 3
+    curvature = 12 / ell**2
+    fluxes = sp.solve(
+        [volume - sigma_1 * phi_1 / mu4, volume * curvature + 2 * sigma_2 * phi_2 / mpl2],
+        [phi_1, phi_2],
     )
-    x_real = sp.Symbol("x_r", real=True)
+    flux_1 = sp.simplify(fluxes[phi_1].subs(ell, sp.sqrt(3 * k2 / rho_eff)))
+    flux_2 = sp.simplify(fluxes[phi_2].subs(ell, sp.sqrt(3 * k2 / rho_eff)))
+    assert sp.simplify(flux_1 - 24 * sp.pi**2 * mu4 * k2**2 / (sigma_1 * rho_eff**2)) == 0
+    assert sp.simplify(flux_2 + 48 * sp.pi**2 * mpl2 * k2 / (sigma_2 * rho_eff)) == 0
+    # A prescribed first flux determines at most one positive rho_eff per momentum pair.
+    positive_flux = sp.Symbol("positive_flux", positive=True)
+    assert len(sp.solve(flux_1 - positive_flux, rho_eff)) == 1
+    assert sp.simplify(sp.diff(flux_1, rho_eff)).is_negative
+    print("  [PASS] Eq. (2.5) from Eq. (1.3). First flux injective on the positive branch.")
 
-    # 3a. Fixed-sector sensitivity: rho_b(n1) = mu4 * sigma^{-1}(p1) is independent of Vvac
-    sig_inv = sp.Function("sigma_inv")
-    Delta_Lam_A = mu4 * sig_inv(p1) + Vvac
-    dDL_dV = sp.diff(Delta_Lam_A, Vvac)
-    assert dDL_dV == 1
-    assert sp.simplify(Delta_Lam_A.subs(Vvac, Vvac + dV) - Delta_Lam_A - dV) == 0
-    print("  [PASS] Scheme A fixed-(n1,n2) sensitivity: d(Delta_Lambda)/d(V_vac) = 1 (zero sequestering)")
-
-    # 3b. Exact ratios sqrt(|sigma'/sigma''|) and convexity V1'' > 0 <=> sigma''/sigma' < 0
-    # for all four representative functions:
-    families = {}
-
-    # (i) Power law: sigma(x) = a * x^p (odd p >= 3, e.g. p = 3, 5)
-    p_sym = sp.Symbol("p", positive=True)
-    sig_pow = a * x**p_sym
-    sp_pow = sp.diff(sig_pow, x)
-    spp_pow = sp.diff(sig_pow, x, 2)
-    ratio_pow = sp.simplify(sp.sqrt(sp_pow / spp_pow))
-    assert sp.simplify(ratio_pow - sp.sqrt(x / (p_sym - 1))) == 0
-    # Check convexity on x < 0 vs x > 0 for odd p=3:
-    sig_p3 = a * x_real**3
-    V1pp_p3 = sp.simplify(-mu4 * sp.diff(sig_p3, x_real, 2) / sp.diff(sig_p3, x_real)**3)
-    assert V1pp_p3.subs({a: 1, mu4: 1, x_real: -1}) > 0  # convex on x < 0 (V_vac > 0 branch!)
-    assert V1pp_p3.subs({a: 1, mu4: 1, x_real: +1}) < 0  # concave on x > 0
-    families["power_law"] = {
-        "sqrt_sp_over_spp": str(ratio_pow),
-        "convex_sign_x_neg": True,
-        "convex_sign_x_pos": False,
-    }
-    print(f"  [PASS] Power law a*x^p: sqrt(|sigma'/sigma''|) = {ratio_pow} (grows as sqrt(|x|)!)")
-
-    # (ii) Exponential: sigma(x) = a * exp(alpha * x)
-    sig_exp = a * sp.exp(al * x_real)
-    sp_exp = sp.diff(sig_exp, x_real)
-    spp_exp = sp.diff(sig_exp, x_real, 2)
-    ratio_exp = sp.simplify(sp.sqrt(sp_exp / spp_exp))
-    assert sp.simplify(ratio_exp - 1 / sp.sqrt(al)) == 0
-    # Verify exact cancellation of exp(-alpha*x) in Delta_rho_b(x) when written via Q_phys!
-    Z_exp = sp.simplify(sp_exp**3 / (mu4 * spp_exp))
-    Q_exp = sp.simplify(q1 / sp.sqrt(Z_exp))
-    drho_exp = sp.simplify((mu4 / sp_exp) * q1)
-    assert sp.simplify(drho_exp / Q_exp - sp.sqrt(mu4 / al)) == 0
-    assert sp.diff(drho_exp / Q_exp, x_real) == 0  # exponential factor cancels identically!
-    # Check exact step size Delta_rho_b(n) = (mu4/al) * ln(1 + q1/p1)
-    step_exp_exact = (mu4 / al) * (sp.log((p1 + q1) / a) - sp.log(p1 / a))
-    assert sp.simplify(step_exp_exact - (mu4 / al) * sp.log(1 + q1 / p1)) == 0
-    # Convexity: exp(+al*x) has sigma''/sigma' = +al > 0 => V1'' < 0 everywhere; exp(-al*x) has V1'' > 0
-    V1pp_exp_plus = sp.simplify(-mu4 * spp_exp / sp_exp**3)
-    assert V1pp_exp_plus.subs({a: 1, al: 1, mu4: 1, x_real: 0}) < 0
-    families["exp"] = {
-        "sqrt_sp_over_spp": str(ratio_exp),
-        "exp_cancellation_in_drho_over_Q": True,
-        "convex_plus_alpha": False,
-        "convex_minus_alpha": True,
-    }
-    print(f"  [PASS] Exponential a*exp(al*x): sqrt(|sigma'/sigma''|) = {ratio_exp} (exp(-al*x) cancels in Delta_rho_b/Q_phys!)")
-
-    # (ii-b) Odd hyperbolic sine: sigma(x) = a * sinh(alpha * x)
-    sig_sinh = a * sp.sinh(al * x)
-    sp_sinh = sp.diff(sig_sinh, x)
-    spp_sinh = sp.diff(sig_sinh, x, 2)
-    ratio_sinh_sq = sp.simplify(sp_sinh / spp_sinh)
-    assert sp.simplify(ratio_sinh_sq - 1 / (al * sp.tanh(al * x))) == 0
-    assert sp.simplify(sp.limit(sp.sqrt(ratio_sinh_sq), x, sp.oo) - 1 / sp.sqrt(al)) == 0
-    families["sinh"] = {
-        "abs_sp_over_spp": str(ratio_sinh_sq),
-        "uniform_lower_bound_sqrt": str(1 / sp.sqrt(al)),
-        "convex_x_neg": True,
-        "convex_x_pos": False,
-    }
-    print(f"  [PASS] Sinh a*sinh(al*x): sqrt(|sigma'/sigma''|) = 1/sqrt(al*tanh(al*|x|)) >= 1/sqrt(al)")
-
-    # (iii) Tanh: sigma(x) = a * tanh(alpha * x)
-    sig_tanh = a * sp.tanh(al * x)
-    sp_tanh = sp.simplify(sp.diff(sig_tanh, x))
-    spp_tanh = sp.simplify(sp.diff(sig_tanh, x, 2))
-    # For x > 0: sp_tanh > 0, spp_tanh < 0 => |sp/spp| = 1 / (2*al*tanh(al*x)) >= 1/(2*al)
-    ratio_tanh_sq = sp.simplify(-sp_tanh / spp_tanh)
-    assert sp.simplify(ratio_tanh_sq - 1 / (2 * al * sp.tanh(al * x))) == 0
-    inf_ratio_tanh = sp.limit(sp.sqrt(ratio_tanh_sq), x, sp.oo)
-    assert sp.simplify(inf_ratio_tanh - 1 / sp.sqrt(2 * al)) == 0
-    # Verify convexity: V1'' > 0 for x > 0 (since spp < 0), V1'' < 0 for x < 0
-    V1pp_tanh = sp.simplify(-mu4 * spp_tanh / sp_tanh**3)
-    assert V1pp_tanh.subs({a: 1, al: 1, mu4: 1, x: 1}) > 0
-    # Finite lattice count example: a = 3, q1 = 0.7, p10 = 0 => |0.7*n| < 3 => |n| <= 4 => 9 points
-    nmax_tanh = math.ceil(3.0 / 0.7) - 1
-    assert nmax_tanh == 4
-    xmax_tanh = math.atanh(nmax_tanh * 0.7 / 3.0)
-    families["tanh"] = {
-        "abs_sp_over_spp": str(ratio_tanh_sq),
-        "uniform_lower_bound_sqrt": str(inf_ratio_tanh),
-        "convex_x_pos": True,
-        "example_lattice_count": 2 * nmax_tanh + 1,
-        "example_xmax": xmax_tanh,
-    }
-    print(f"  [PASS] Tanh a*tanh(al*x): sqrt(|sigma'/sigma''|) = 1/sqrt(2*al*tanh(al*|x|)) >= {inf_ratio_tanh}")
-
-    # (iv) Arctan: sigma(x) = a * atan(alpha * x)
-    sig_atan = a * sp.atan(al * x)
-    sp_atan = sp.simplify(sp.diff(sig_atan, x))
-    spp_atan = sp.simplify(sp.diff(sig_atan, x, 2))
-    ratio_atan_sq = sp.simplify(-sp_atan / spp_atan)
-    assert sp.simplify(ratio_atan_sq - (1 + al**2 * x**2) / (2 * al**2 * x)) == 0
-    # Exact global minimum over x > 0: d/dx [(1 + al^2 x^2)/(2 al^2 x)] = 0 => x = 1/al, min = 1/al
-    crit_x = sp.solve(sp.diff(ratio_atan_sq, x), x)
-    assert crit_x == [1 / al]
-    min_ratio_atan = sp.simplify(sp.sqrt(ratio_atan_sq.subs(x, 1 / al)))
-    assert sp.simplify(min_ratio_atan - 1 / sp.sqrt(al)) == 0
-    assert sp.simplify(sp.diff(ratio_atan_sq, x, 2).subs(x, 1 / al)) > 0
-    families["arctan"] = {
-        "abs_sp_over_spp": str(ratio_atan_sq),
-        "min_at_x": str(crit_x[0]),
-        "uniform_lower_bound_sqrt": str(min_ratio_atan),
-        "convex_x_pos": True,
-    }
-    print(f"  [PASS] Arctan a*atan(al*x): sqrt(|sigma'/sigma''|) = sqrt((1+al^2 x^2)/(2 al^2|x|)) >= {min_ratio_atan} (at |x|=1/al)")
-
-    # 3c. Quantitative magnetic-WGC step-size gap benchmarks (2309.07223 Eqs. 13 & 31):
-    # Eq. (31): Q_phys * M_Pl >= M_UV^3; Eq. (13): Q_phys / sqrt(G_N) >= M_UV^3 => Q_phys >= M_UV^3 / (sqrt(8*pi)*M_Pl)
-    # Step bound: Delta_rho_b >= (mu^2 * M_UV^3 / M_Pl) * sqrt(|sigma'/sigma''|)  [Eq. 31]
-    #             Delta_rho_b >= (mu^2 * M_UV^3 / (sqrt(8*pi)*M_Pl)) * sqrt(|sigma'/sigma''|)  [Eq. 13]
-    wgc_benchmarks = {}
-    for label, Muv_gev in [("1_GeV", mp.mpf("1")), ("1_TeV", mp.mpf("1e3")), ("1e10_GeV", mp.mpf("1e10")), ("M_Pl", MPL_GEV)]:
-        mu_gev = Muv_gev  # natural choice mu = M_UV
-        step_eq31 = (mu_gev**2 * Muv_gev**3) / MPL_GEV
-        step_eq13 = step_eq31 / mp.sqrt(8 * mp.pi)
-        # Quadratic-truncation breakdown floor: Q_phys^2 >= M_UV^6 / M_Pl^2 (Eq. 31)
-        step_quad_break_eq31 = (Muv_gev**3 / MPL_GEV)**2
-        log10_gap_eq31 = float(mp.log10(step_eq31 / RHO_OBS_GEV4))
-        log10_gap_eq13 = float(mp.log10(step_eq13 / RHO_OBS_GEV4))
-        log10_gap_break = float(mp.log10(step_quad_break_eq31 / RHO_OBS_GEV4))
-        assert log10_gap_eq13 > 27.0  # even at 1 GeV cutoff, > 27 orders above rho_obs!
-        wgc_benchmarks[label] = {
-            "M_UV_GeV": float(Muv_gev),
-            "step_min_Eq31_GeV4": float(step_eq31),
-            "step_min_Eq13_GeV4": float(step_eq13),
-            "log10_gap_over_rho_obs_Eq31": round(log10_gap_eq31, 3),
-            "log10_gap_over_rho_obs_Eq13": round(log10_gap_eq13, 3),
-            "log10_gap_quad_breakdown_Eq31": round(log10_gap_break, 3),
-        }
-        print(
-            f"  [PASS] WGC gap (M_UV=mu={label}): Delta_rho_b/rho_obs >= 10^{log10_gap_eq31:.2f} (Eq.31), "
-            f"10^{log10_gap_eq13:.2f} (Eq.13); quad-breakdown Q^2 >= 10^{log10_gap_break:.2f}*rho_obs"
-        )
-
-    # 3d. Verify Kaloper-Westphal |q_KW| < 1 constraint (2309.07223 Eq. 38):
-    # |q_KW| = (4/3) * gamma_WGC^2 * (mu^2 / Q_phys) * sqrt(|sigma'/sigma''|)
-    # Check equivalence with 2309.07223 Eq. (38): q = (2 c1 / 3) * (M_UV^2 / Q) * gamma^2
-    # with c1*M_UV^2 = 2*mu^2*sqrt(|sigma'/sigma''|): (2/3)*(2*mu^2*sqrt(...))/Q * gamma^2 = (4/3)*gamma^2*(mu^2/Q)*sqrt(...)
-    gam, Q_s, M_uv_s, T_s, Mpl_s = sp.symbols("gamma_WGC Q_phys M_UV T_1 M_Pl", positive=True)
-    # Direct from 2309.07223 Eq. (28) / line 817: |q| = 4 * M_Pl^2 * Delta_rho_b / (3 * T_1^2)
-    Delta_rho_lin = sp.sqrt(mu4) * sp.sqrt(s_p_abs_ := sp.Symbol("r_sig", positive=True)) * Q_s
-    q_kw_direct = sp.simplify((4 * Mpl_s**2 * Delta_rho_lin / (3 * T_s**2)).subs(T_s, Mpl_s * Q_s / gam))
-    q_kw_eq38 = sp.Rational(4, 3) * gam**2 * (sp.sqrt(mu4) / Q_s) * sp.sqrt(s_p_abs_)
-    assert sp.simplify(q_kw_direct - q_kw_eq38) == 0
-    print(f"  [PASS] 2309.07223 Eq. (38) slope parameter: |q_KW| = {q_kw_direct}\n")
-
+    # Illustrate incompatibility at one V; the countable union is an analytic argument.
+    charge = mp.mpf("0.5")
+    x_n, y_n = mp.atanh(-charge), mp.atanh(charge)
+    substitutions = {mu4: 1, mpl2: 1, k2: y_n, sigma_1: mp.sech(x_n)**2,
+                     sigma_2: mp.sech(y_n)**2, rho_eff: mp.mpf("0.123456789")}
+    m_1 = float(flux_1.evalf(subs=substitutions)) * float(charge / (2 * mp.pi))
+    m_2 = float(flux_2.evalf(subs=substitutions)) * float(charge / (2 * mp.pi))
+    assert abs(m_1 - round(m_1)) > 1e-3 and abs(m_2 - round(m_2)) > 1e-3
+    print(f"  [PASS] Illustration at one vacuum energy: m1={m_1:.6f}, m2={m_2:.6f}.")
     return {
-        "fixed_sector_dDL_dV": 1,
-        "families": families,
-        "wgc_benchmarks": wgc_benchmarks,
-        "q_KW_formula": str(q_kw_direct),
+        "V1_prime": str(v1_p),
+        "V1_double_prime": str(v1_pp),
+        "required_fluxes_formal_S4": [str(flux_1), str(flux_2)],
+        "illustrative_flux_over_period": [m_1, m_2],
     }
+
+
+def check_free_momentum_response():
+    """Select sectors by the trace/flux mismatch in Eq. (1.4), following G2R C5."""
+    def sigma(x):
+        return x + mp.tanh(x) / 2
+
+    def sigma_prime(x):
+        return 1 + mp.sech(x)**2 / 2
+
+    def inverse_sigma(p):
+        return mp.findroot(lambda x: sigma(x) - p, p)
+
+    q = mp.mpf("1e-3")
+    origin = 3 * q / 10
+    # mu^4 = M_Pl^2 = K_ren = sigma_hat' = 1, tau_bar = 0.
+    phi_2_over_phi_1 = -mp.mpf("0.002")
+    c = -phi_2_over_phi_1 / 2
+
+    def flux_mismatch(x, v):
+        trace_residual = x + v
+        flux_residual = c / sigma_prime(x)
+        return abs(trace_residual - flux_residual) * sigma_prime(x)
+
+    ns = range(-4000, 4001)
+    momenta = [origin + n * q for n in ns]
+    used_sectors = set()
+    worst_error, largest_step, nearest_max_fraction = mp.mpf(0), mp.mpf(0), mp.mpf(0)
+    for i in range(-30, 31):
+        v = mp.mpf(i) / 10
+        # Since sigma' >= 1, sites with z > c + 2*q have mismatch > 2*q.
+        # The upper neighbour of the continuum root has mismatch < 2*q:
+        # its separation in x is <= q and the secant of z*sigma' is < 2 there.
+        positive_start = bisect_right(momenta, sigma(-v))
+        candidate_end = bisect_right(momenta, sigma(c + 2*q - v))
+        candidates = [(ns[k], inverse_sigma(momenta[k])) for k in range(positive_start, candidate_end)]
+        n, x_lattice = min(candidates, key=lambda pair: flux_mismatch(pair[1], v))
+        assert flux_mismatch(x_lattice, v) < 2*q
+
+        x_cont = mp.findroot(lambda x: x + v - c / sigma_prime(x), -v)
+        assert flux_mismatch(x_cont, v) < mp.mpf("1e-54")
+        j = bisect_left(momenta, sigma(x_cont))
+        assert 0 < j < len(momenta)
+        nearby = [(ns[k], inverse_sigma(momenta[k])) for k in (j - 1, j)]
+        lower, upper = nearby[0][1], nearby[1][1]
+        assert lower <= x_cont <= upper
+        step = upper - lower
+        nearest_max_fraction = max(nearest_max_fraction, min(x_cont - lower, upper - x_cont) / step)
+        assert n in (nearby[0][0], nearby[1][0])
+        error = abs((x_lattice + v) - (x_cont + v))
+        assert x_lattice + v > 0 and error <= step
+        assert mp.almosteq(sigma(x_lattice), origin + n * q)
+        used_sectors.add(n)
+        worst_error = max(worst_error, error)
+        largest_step = max(largest_step, step)
+
+    assert len(used_sectors) == 61
+    assert nearest_max_fraction <= mp.mpf("0.5")
+    assert worst_error < largest_step < mp.mpf("0.00101")
+    print(f"  [PASS] C5 free-sector toy: {len(used_sectors)} sectors, worst residual error "
+          f"{mp.nstr(worst_error, 6)}, largest bracketing step {mp.nstr(largest_step, 6)}.")
+    return {
+        "sampled_v_range": [-3, 3],
+        "sectors_used": len(used_sectors),
+        "maximum_residual_error": float(worst_error),
+        "maximum_local_step": float(largest_step),
+        "maximum_nearest_endpoint_fraction": float(nearest_max_fraction),
+    }
+
+
+def section3_lattice_and_wgc():
+    """Compute inverse spectra, local normalisation, and conditional WGC arithmetic."""
+    print("\n§3. LATTICE RESOLUTION AND CONDITIONAL WGC STEP")
+    response = check_free_momentum_response()
+    x = sp.Symbol("x", real=True)
+    a, alpha, mu4, q, p = sp.symbols("a alpha mu4 q p", positive=True)
+    power = sp.Symbol("P", positive=True)
+    families = {}
+    examples = [
+        ("power_law", a*x**power, (p/a)**(1/power), sp.sqrt(abs(x)/(power-1))),
+        ("exp_increasing", a*sp.exp(alpha*x), sp.log(p/a)/alpha, 1/sp.sqrt(alpha)),
+        ("exp_decreasing", a*sp.exp(-alpha*x), -sp.log(p/a)/alpha, 1/sp.sqrt(alpha)),
+        ("sinh", a*sp.sinh(alpha*x), sp.asinh(p/a)/alpha, 1/sp.sqrt(alpha*abs(sp.tanh(alpha*x)))),
+        ("tanh", a*sp.tanh(alpha*x), sp.atanh(p/a)/alpha, 1/sp.sqrt(2*alpha*abs(sp.tanh(alpha*x)))),
+        ("arctan", a*sp.atan(alpha*x), sp.tan(p/a)/alpha,
+         sp.sqrt((1+alpha**2*x**2)/(2*alpha**2*abs(x)))),
+    ]
+    x_pos = sp.Symbol("x_pos", positive=True)
+    expected_convex = {
+        "power_law": (False,), "exp_increasing": (False, False),
+        "exp_decreasing": (True, True), "sinh": (True, False),
+        "tanh": (False, True), "arctan": (False, True),
+    }
+    for name, sigma, inverse, expected_ratio in examples:
+        args = {a: 2, alpha: 1, power: 3}
+        first, second = sp.diff(sigma, x), sp.diff(sigma, x, 2)
+        abs_ratio_sq = abs(first / second)
+        ratio_difference = (abs_ratio_sq - expected_ratio**2).subs(x, x_pos)
+        ratio_difference = sp.simplify(ratio_difference.subs(power, 3) if name == "power_law" else ratio_difference)
+        assert ratio_difference == 0, name
+        convex_points = (1,) if name == "power_law" else (-1, 1)
+        curvature = -mu4 * second / first**3
+        convex = tuple(bool(curvature.subs(args | {mu4: 1, x: point}) > 0) for point in convex_points)
+        assert convex == expected_convex[name]
+        if name == "power_law":
+            negative_curvature = (-mu4 * sp.diff(a*x**3, x, 2) / sp.diff(a*x**3, x)**3).subs(x, -1)
+            assert negative_curvature.is_positive
+        p_at_x = sigma.subs(args | {x: sp.Rational(1, 4)})
+        assert abs((inverse.subs(args).subs(p, p_at_x) - sp.Rational(1, 4)).evalf(40)) < 1e-35
+        signed_slope = sp.diff(mu4 * inverse, p)
+        assert abs((signed_slope.subs(args).subs(p, p_at_x) -
+                    mu4 / first.subs(args | {x: sp.Rational(1, 4)})).subs(mu4, 1).evalf(40)) < 1e-35
+        families[name] = {"inverse": str(inverse), "signed_slope": str(signed_slope),
+                          "sqrt_abs_derivative_ratio": str(expected_ratio),
+                          "convex_at_test_points": dict(zip(map(str, convex_points), convex))}
+
+    assert sp.limit(examples[3][3].subs(x, x_pos), x_pos, sp.oo) == 1 / sp.sqrt(alpha)
+    assert sp.limit(examples[4][3].subs(x, x_pos), x_pos, sp.oo) == 1 / sp.sqrt(2 * alpha)
+    atan_ratio_sq = sp.simplify(examples[5][3].subs(x, x_pos)**2)
+    critical = sp.solve(sp.diff(atan_ratio_sq, x_pos), x_pos)
+    assert critical == [1 / alpha] and atan_ratio_sq.subs(x_pos, critical[0]) == 1 / alpha
+    assert sp.diff(atan_ratio_sq, x_pos, 2).is_positive
+    for bound, inverse in [(sp.Integer(1), sp.atanh(p)), (sp.pi/2, sp.tan(p))]:
+        assert sp.limit(inverse, p, bound, dir="-") == sp.oo
+        allowed = [n for n in range(-10, 11) if abs(n / 3) < float(bound)]
+        assert max(allowed) < 10 and len(allowed) <= sp.floor(6 * bound) + 1
+    origin = sp.Rational(1, 7)
+    sample_charge = sp.Rational(2, 7)
+    positive_levels = [origin + n * sample_charge for n in range(-5, 6) if origin + n * sample_charge > 0]
+    assert min(positive_levels) == origin
+    exp_inverse = examples[1][2]
+    exp_step = sp.expand_log(exp_inverse.subs(p, p + q) - exp_inverse, force=True)
+    assert sp.simplify(exp_step - sp.log(1 + q/p)/alpha) == 0
+    assert sp.simplify(sp.limit(exp_step/q, q, 0) - sp.diff(exp_inverse, p)) == 0
+    print("  [PASS] Inverse spectra, leading steps, curvature signs and bounded-family floors.")
+
+    # Work on the convex branch. Orient lambda so the potential has a -b*lambda term.
+    s1, minus_s2 = sp.symbols("sigma_p minus_sigma_pp", positive=True)
+    p_shift, lam, q_phys, mpl, tension, gamma, muv = sp.symbols(
+        "delta_p lambda Q_phys M_Pl tension gamma_wgc M_UV", positive=True
+    )
+    inverse_slope = mu4 / s1
+    inverse_curvature = mu4 * minus_s2 / s1**3
+    z_eff = sp.simplify(1 / inverse_curvature)
+    taylor = inverse_slope * p_shift + inverse_curvature * p_shift**2 / 2
+    normalised = sp.expand(taylor.subs(p_shift, -2 * sp.sqrt(z_eff) * lam))
+    b = -normalised.coeff(lam)
+    assert normalised.coeff(lam, 2) == 2
+    assert sp.simplify(abs(normalised.subs(lam, -q_phys/2)) - (b*q_phys/2 + q_phys**2/2)) == 0
+    leading_step = b * q_phys / 2
+    assert sp.simplify(leading_step.subs(q_phys, q / sp.sqrt(z_eff)) - inverse_slope * q) == 0
+    assert sp.simplify(leading_step / q_phys - sp.sqrt(mu4 * s1 / minus_s2)) == 0
+
+    # KW v3 Eq. (26), evaluated at the expansion point lambda=0 with c1*M_UV^2=b.
+    c1 = sp.Symbol("c_1", positive=True)
+    kw_source = 2 * mpl**2 * muv**2 * q_phys * (c1 - 4 * lam / muv**2) / (3 * tension**2)
+    q_kw = sp.simplify(kw_source.subs({lam: 0, c1: b / muv**2, tension: mpl * q_phys / gamma}))
+    assert sp.simplify(q_kw - 4 * gamma**2 * sp.sqrt(mu4*s1/minus_s2) / (3*q_phys)) == 0
+
+    # Solve the equality limits of KW v3 Eqs. (40), (15), then evaluate the
+    # exact forward step of a convex exponential inverse at the benchmark charge.
+    g_newton = 1 / (8 * sp.pi * mpl**2)
+    charges = {
+        "Eq40": sp.solve(q_phys * mpl - muv**3, q_phys)[0],
+        "Eq15": sp.solve(muv**3 - q_phys / sp.sqrt(g_newton), q_phys)[0],
+    }
+    assert sp.simplify(charges["Eq40"] / charges["Eq15"] - sp.sqrt(8 * sp.pi)) == 0
+    test_inverse = -mu4 * sp.log(p)
+    curvature_at_one = sp.diff(test_inverse, p, 2).subs(p, 1)
+    assert sp.diff(test_inverse, p, 3).subs(p, 1) != 0
+    leading_at_one = leading_step.subs({s1: 1, minus_s2: 1})
+    benchmarks = {}
+    for label, cutoff in (("1_GeV", mp.mpf(1)), ("1_TeV", mp.mpf(1000)),
+                          ("1e10_GeV", mp.mpf("1e10")), ("M_Pl", MPL_GEV)):
+        row = {}
+        for equation, charge in charges.items():
+            q_star = sp.lambdify((muv, mpl), charge, "mpmath")(cutoff, MPL_GEV)
+            drho = sp.lambdify((mu4, q_phys), leading_at_one, "mpmath")(cutoff**4, q_star)
+            bare_step = q_star / mp.sqrt(sp.lambdify(mu4, curvature_at_one, "mpmath")(cutoff**4))
+            exact_step = cutoff**4 * mp.log1p(bare_step)
+            relative_error = abs(exact_step / drho - 1)
+            assert 0 < relative_error < bare_step
+            if label == "M_Pl":
+                assert relative_error > mp.mpf("0.08")  # formal extrapolation
+            else:
+                assert relative_error < mp.mpf("1e-8")
+            row[equation] = {
+                "leading_step_GeV4": float(drho),
+                "log10_gap_over_rho_obs": float(mp.log10(drho / RHO_OBS_GEV4)),
+                "relative_error_vs_exact_convex_exponential_step": float(relative_error),
+            }
+        benchmarks[label] = row
+        suffix = " (formal extrapolation)" if label == "M_Pl" else ""
+        print(f"  [PASS] Conditional KW v3, {label}: log10(step/rho_obs) = "
+              f"{row['Eq40']['log10_gap_over_rho_obs']:.2f} (Eq. 40), "
+              f"{row['Eq15']['log10_gap_over_rho_obs']:.2f} (Eq. 15){suffix}.")
+    return {"free_momentum_toy": response, "families": families,
+            "Z_eff_convex": str(z_eff), "q_KW_formula": str(q_kw), "wgc_benchmarks": benchmarks}
+
+
+def check_c3_counterexample():
+    """Bound every root while showing that the projection onto v folds."""
+    x = sp.Symbol("x", real=True)
+    sigma_prime = 1 + sp.sin(100 * x) / 2
+    slope_range = sp.calculus.util.function_range(sigma_prime, x, sp.S.Reals)
+    minimum, maximum = slope_range.start, slope_range.end
+    assert (minimum, maximum) == (sp.Rational(1, 2), sp.Rational(3, 2))
+    c = sp.Rational(1, 10)
+    v_of_x = c / sigma_prime - x
+    derivative = sp.diff(v_of_x, x)
+    dv_at_zero = derivative.subs(x, 0)
+    dv_at_pi = derivative.subs(x, sp.pi / 100)
+    assert dv_at_zero < 0 < dv_at_pi
+    root_lower = mp.mpf(str(c / maximum))
+    root_upper = mp.mpf(str(c / minimum))
+    numeric_v = sp.lambdify(x, v_of_x, "mpmath")
+    grid = [root_lower + (root_upper - root_lower) * i / 400 for i in range(401)]
+    bracketed = [(left, right) for left, right in zip(grid, grid[1:])
+                 if numeric_v(left) * numeric_v(right) < 0]
+    roots = [mp.findroot(numeric_v, bracket, solver="bisect", tol=mp.mpf("1e-50"), maxsteps=200)
+             for bracket in bracketed]
+    assert len(roots) == 5
+    for root, (left, right) in zip(roots, bracketed):
+        assert root_lower <= left < root < right <= root_upper
+        assert abs(numeric_v(root)) < mp.mpf("1e-48")
+    # At x=pi/100, -sigma''/sigma'=50. This point alone violates the sufficient bound.
+    uniqueness_lower_bound = (c / minimum * (-sp.diff(sigma_prime, x)/sigma_prime)).subs(x, sp.pi/100)
+    assert uniqueness_lower_bound > 1
+    print(f"  [PASS] C3: sigma' in [{minimum}, {maximum}], dv/dx changes sign, "
+          f"{len(roots)} distinct bracketed roots at v=0.")
+    return {"sigma_prime_range": [float(minimum), float(maximum)],
+            "dv_dx_at_0_and_pi_over_100": [float(dv_at_zero), float(dv_at_pi)],
+            "roots_at_v_0": [mp.nstr(root, 12) for root in roots],
+            "uniqueness_factor_lower_bound": float(uniqueness_lower_bound)}
+
+
+def check_finite_shift_ratios():
+    """Solve both positive branches and compare the residual and derivative ratios."""
+    results = {}
+    c = mp.mpf("0.001")
+    def first(x):
+        return 1 + mp.sech(x)**2 / 2
+
+    start_v, end_v = mp.mpf("-1"), mp.mpf("1")
+    for exponent in (1, 2):
+        def solve(v):
+            z = mp.findroot(lambda z: z**exponent * first(z - v) - c, c**(1/mp.mpf(exponent)))
+            assert abs(z**exponent * first(z - v) - c) < mp.mpf("1e-55")
+            return z
+
+        z_start, z_end = solve(start_v), solve(end_v)
+        x_start, x_end = z_start - start_v, z_end - end_v
+        predicted = (first(x_start) / first(x_end))**(1/mp.mpf(exponent))
+        assert abs(z_end / z_start - predicted) < mp.mpf("1e-50")
+        # On the regular branch x(v) decreases. Its image spans zero, the
+        # maximum of sigma', and the minimum occurs at a largest-|x| endpoint.
+        assert x_end < 0 < x_start
+        slope_ratio = first(mp.mpf(0)) / min(first(x_start), first(x_end))
+        z_at_x_zero = (c / first(mp.mpf(0)))**(1/mp.mpf(exponent))
+        assert start_v < z_at_x_zero < end_v
+        z_min = solve(z_at_x_zero)
+        computed_amplification = max(z_start, z_end) / z_min
+        assert abs(computed_amplification**exponent - slope_ratio) < mp.mpf("1e-50")
+        results[f"exponent_{exponent}"] = {
+            "finite_residual_ratio": float(z_end / z_start),
+            "max_over_min_on_reachable_range": float(computed_amplification),
+        }
+    print("  [PASS] B1 and B3 finite shifts and amplification on the actual cutoff branch image.")
+    return results
+
+
+def check_s4_crossover():
+    """Independently solve both flux equations at a fixed reference geometry."""
+    results = {}
+    with mp.workdps(170):
+        lam0 = mp.mpf("1e-122")
+        shift = mp.mpf("1e-130")
+        for label, curvature_ratio in (("generic", mp.mpf(1)), ("near_linear", mp.mpf("1e-128"))):
+            # sigma'=exp(x), sigma_hat'=exp(curvature_ratio*(K-1)).
+            # In log-flux equations u=log(Lambda/Lambda0), K=kappa_ren^2, and mu^4=M_Pl^2=1.
+            def solve(v):
+                def flux_conditions(u, k):
+                    return (2*u + k*lam0*mp.exp(u) - v, u + curvature_ratio*(k - 1))
+
+                return mp.findroot(flux_conditions, (mp.mpf(0), mp.mpf(1)), tol=mp.mpf("1e-164"))
+
+            u_plus, k_plus = solve(lam0 + shift)
+            u_minus, k_minus = solve(lam0 - shift)
+            du_dv = (u_plus - u_minus) / (2 * shift)
+            dk_dv = (k_plus - k_minus) / (2 * shift)
+            expected_du = 1 / (2 + lam0 * (1 - 1 / curvature_ratio))
+            expected_dk = -expected_du / curvature_ratio
+            assert abs(du_dv / expected_du - 1) < mp.mpf("1e-16")
+            assert abs(dk_dv / expected_dk - 1) < mp.mpf("1e-16")
+            if label == "generic":
+                assert abs(dk_dv + mp.mpf("0.5")) < mp.mpf("1e-16")
+            else:
+                assert abs(lam0 * dk_dv - 1) < mp.mpf("3e-6")
+            results[label] = {"sigma_hat_derivative_ratio": float(curvature_ratio),
+                              "dlogLambda_dV": float(du_dv), "dK_dV": float(dk_dv),
+                              "Lambda_times_dK_dV": float(lam0 * dk_dv)}
+    print("  [PASS] Formal S^4 finite differences: dK/dV is order one for generic curvature "
+          "and approaches 1/Lambda only deep in the near-linear regime.")
+    return results
 
 
 def section4_schemeB_radiative_stability_and_bifurcations():
-    """Verify Scheme B exact derivatives, finite shifts, folds, global stability, S^4 G_N instability, and GB."""
+    """Check fixed-flux derivatives, roots, stability bounds, and the formal S^4 response."""
     print("=" * 72)
     print("§4. SCHEME B (QUANTISED FLUXES): EXACT SHIFTS, FOLDS & STABILITY")
     print("=" * 72)
@@ -483,13 +541,13 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     x_arg = (DL + tau_bar - V) / mu4
 
     # Regime B1: DL * sigma'(x_arg) = C
-    sig_p_expr = sp.diff(sig(x_arg), x_arg) if False else sp.Subs(sp.diff(sig(sp.Symbol("u")), sp.Symbol("u")), sp.Symbol("u"), x_arg)
+    u_sym = sp.Symbol("u")
+    sig_p_expr = sp.Subs(sp.diff(sig(u_sym), u_sym), u_sym, x_arg)
     eq_B1 = DL * sig_p_expr - C
     deq_B1 = sp.diff(eq_B1, V)
     dDL_dV_sol = sp.simplify(sp.solve(deq_B1, sp.diff(DL, V))[0])
     # Replace Subs derivatives with symbols sp1, sp2
     sp1, sp2, DL_s = sp.symbols("sigma_p sigma_pp Delta_Lambda", real=True)
-    u_sym = sp.Symbol("u")
     subs_map = {
         sp.Subs(sp.diff(sig(u_sym), u_sym), u_sym, x_arg): sp1,
         sp.Subs(sp.diff(sig(u_sym), u_sym, 2), u_sym, x_arg): sp2,
@@ -508,7 +566,9 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     print(f"  [PASS] Regime B3 (1606.04958 GB):           d(Delta_Lambda)/d(V_vac) = {dDL_dV_GB}")
 
     # 4b. High-precision (60-digit) exact finite-shift verification at realistic hierarchy c = 10^-122!
-    c_val = mp.mpf("1e-122")  # c = C / mu^4 ~ Delta_Lambda_0 / mu^4
+    c3 = check_c3_counterexample()
+    finite_ratios = check_finite_shift_ratios()
+    c_val = mp.mpf("1e-122")  # Illustrative hierarchy c = C / mu^4.
     schemeB_num = {}
 
     # (i) Exponential: sigma(x) = exp(x) => z * exp(z - v) = c => z = W(c * exp(v))
@@ -546,11 +606,12 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     g_fold = z_fold_tanh * mp.sech(z_fold_tanh - v_fold_tanh)**2
     gp_fold = mp.sech(z_fold_tanh - v_fold_tanh)**2 * (1 - 2 * z_fold_tanh * mp.tanh(z_fold_tanh - v_fold_tanh))
     assert abs(g_fold - c_val) < mp.mpf("1e-50") * c_val
-    assert abs(gp_fold) < mp.mpf("1e-50")
+    assert abs(gp_fold) < mp.mpf("1e-50") * c_val
     # Verify that for v = v_fold - 1, max_{z>0} g(z) < c (NO real solution exists!):
     v_past = v_fold_tanh - 1
-    # At v_past, max is at w_past ~ w_fold + 1, where 1/sinh(2*w_past) < c
-    max_g_past = mp.mpf("1") / mp.sinh(2 * (w_fold + 1))
+    z_at_max = mp.findroot(lambda z: 2 * z * mp.tanh(z - v_past) - 1, mp.mpf("0.5"))
+    assert z_at_max > 0 and abs(2 * z_at_max * mp.tanh(z_at_max - v_past) - 1) < mp.mpf("1e-50")
+    max_g_past = z_at_max * mp.sech(z_at_max - v_past)**2
     assert max_g_past < c_val
     # Also solve exact small root at v = +1 and v = +200 (> (1/2)*ln(1/c) = 140.46):
     z_tanh_v1 = mp.findroot(lambda z: z * mp.sech(z - 1)**2 - c_val, c_val * mp.cosh(1)**2)
@@ -560,7 +621,10 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     )
     assert abs(z_tanh_v1 * mp.sech(z_tanh_v1 - 1)**2 - c_val) < mp.mpf("1e-50") * c_val
     assert abs(z_tanh_v200 * mp.sech(z_tanh_v200 - 200)**2 - c_val) < mp.mpf("1e-50") * c_val
-    assert z_tanh_v200 > mp.mpf("50.0")  # jumped from 10^-122 to ~ 56.2!
+    assert z_tanh_v200 > mp.mpf("50")
+    z_tanh_v10 = mp.findroot(lambda z: z * mp.sech(z - 10)**2 - c_val, c_val * mp.cosh(10)**2)
+    assert abs(z_tanh_v10 * mp.sech(z_tanh_v10 - 10)**2 / c_val - 1) < mp.mpf("1e-50")
+    assert abs(z_tanh_v10 / (c_val * mp.cosh(10)**2) - 1) < mp.mpf("1e-50")
     print(f"  [PASS] Scheme B tanh(x) (c=1e-122): v=1 => z/c = {mp.nstr(z_tanh_v1/c_val, 6)}; "
           f"v=200 => z = {mp.nstr(z_tanh_v200, 6)}; exact fold at v_fold = {mp.nstr(v_fold_tanh, 8)} (no real root for v < v_fold!)")
     schemeB_num["tanh"] = {
@@ -568,6 +632,7 @@ def section4_schemeB_radiative_stability_and_bifurcations():
         "z_fold_exact": float(z_fold_tanh),
         "z_over_c_v1": float(z_tanh_v1 / c_val),
         "z_at_v200": float(z_tanh_v200),
+        "log10_amplification_at_v10": float(mp.log10(z_tanh_v10 / c_val)),
     }
 
     # (iii) Arctan: sigma(x) = atan(x) => z / (1 + (z - v)^2) = c
@@ -575,11 +640,12 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     z_s, v_s, c_s = sp.symbols("z v c", real=True)
     quad_atan = sp.expand(c_s * (1 + (z_s - v_s)**2) - z_s)
     roots_atan = sp.solve(quad_atan, z_s)
-    disc_atan = sp.simplify((2 * c_s * v_s + 1)**2 - 4 * c_s**2 * (1 + v_s**2))
+    assert all(sp.simplify(quad_atan.subs(z_s, root)) == 0 for root in roots_atan)
+    disc_atan = sp.factor(sp.discriminant(quad_atan, z_s))
     assert sp.simplify(disc_atan - (1 + 4 * c_s * v_s - 4 * c_s**2)) == 0
     v_fold_atan_sym = sp.solve(disc_atan, v_s)[0]
     assert sp.simplify(v_fold_atan_sym - (c_s - 1 / (4 * c_s))) == 0
-    # Numerical check at c = 1e-122, v = 10^60 (e.g. M_Pl^4 / TeV^4):
+    # Numerical check at c = 1e-122, v = 10^60 (formal large-shift example):
     v_big = mp.mpf("1e60")
     disc_big = 1 + 4 * c_val * v_big - 4 * c_val**2
     # Use stable rationalized form for z_- = 2*c*(1+v^2) / (1 + 2*c*v + sqrt(disc)):
@@ -596,7 +662,7 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     }
 
     # (iv) Power law: sigma(x) = x^3 => 3 * z * (z - v)^2 = c
-    # At v = 1: z ~ c/3 = 3.33e-123; at v = 0 (critical point sigma'(0)=0): z = (c/3)^(1/3) = 3.22e-41!
+    # At v = 1: z ~ c/3 = 3.33e-123; at v = 0 (critical point sigma'(0)=0): z = (c/3)^(1/3) = approximately 1.494e-41
     z_pow_v1 = mp.findroot(lambda z: 3 * z * (z - 1)**2 - c_val, c_val / 3)
     z_pow_v0 = (c_val / 3)**(mp.mpf(1) / 3)
     assert abs(3 * z_pow_v1 * (z_pow_v1 - 1)**2 - c_val) < mp.mpf("1e-50") * c_val
@@ -611,7 +677,7 @@ def section4_schemeB_radiative_stability_and_bifurcations():
         "spike_dex": round(spike_dex, 3),
     }
 
-    # (v) Necessary and sufficient global-stability class: sigma(x) = c0*x + eps*tanh(x), 0 < eps < c0
+    # (v) An example satisfying the sufficient global uniqueness condition: sigma(x) = c0*x + eps*tanh(x), 0 < eps < c0
     # Here sigma'(x) = c0 + eps*sech^2(x) in [c0, c0 + eps] for ALL x in R!
     c0_s, eps_s, x_s = sp.symbols("c_0 epsilon x", positive=True)
     sig_glob = c0_s * x_s + eps_s * sp.tanh(x_s)
@@ -626,8 +692,17 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     # Critical point in (0, 1):
     crit_t = [r for r in sp.solve(sp.diff(f_t, t_s), t_s) if r.is_real and 0 < r < 1]
     assert len(crit_t) == 1
-    sup_logderiv = float(f_t.subs(t_s, crit_t[0]).evalf())
-    assert sup_logderiv < 0.35  # O(1) everywhere on R!
+    assert f_t.subs(t_s, 0) == f_t.subs(t_s, 1) == 0
+    logderiv_max = f_t.subs(t_s, crit_t[0])
+    assert logderiv_max > 0
+    sup_logderiv = mp.mpf(str(logderiv_max.evalf(65)))
+    m1 = mp.mpf(str(sp.limit(sp_glob.subs({c0_s: 1, eps_s: sp.Rational(1, 2)}), x_s, sp.oo)))
+    m2 = mp.mpf(str(sp_glob.subs({c0_s: 1, eps_s: sp.Rational(1, 2), x_s: 0})))
+    uniqueness_factor = mp.mpf("0.1") / m1 * sup_logderiv
+    assert 0 < uniqueness_factor < 1
+    assert c_val / m1 * sup_logderiv < uniqueness_factor
+    print(f"  [PASS] Global uniqueness test for x+0.5*tanh(x): (c/m1)*sup(-sigma''/sigma') "
+          f"= {mp.nstr(uniqueness_factor, 7)} < 1 at c=0.1.")
     # Check exact numerical solution across V_vac / mu^4 from -10^100 to +10^100!
     c0_v, eps_v = mp.mpf("1.0"), mp.mpf("0.5")
     z_ref = mp.findroot(lambda z: z * (c0_v + eps_v * mp.sech(z)**2) - c_val, c_val / (c0_v + eps_v))
@@ -639,13 +714,14 @@ def section4_schemeB_radiative_stability_and_bifurcations():
             c_val / (c0_v + eps_v * mp.sech(-v_test)**2),
         )
         assert abs(z_t * (c0_v + eps_v * mp.sech(z_t - v_test)**2) - c_val) < mp.mpf("1e-50") * c_val
+        assert c_val / m2 - c_val * mp.eps <= z_t <= c_val / m1 + c_val * mp.eps
         r_t = z_t / z_ref
         max_ratio_seen = max(max_ratio_seen, r_t)
         min_ratio_seen = min(min_ratio_seen, r_t)
         assert mp.mpf("1.0") / (1 + eps_v / c0_v) - mp.mpf("1e-30") <= r_t <= (1 + eps_v / c0_v) + mp.mpf("1e-30")
-    print(f"  [PASS] Global-stability class sigma(x)=x+0.5*tanh(x): sup|sigma''/sigma'| = {sup_logderiv:.5f};")
+    print(f"  [PASS] Global-stability class sigma(x)=x+0.5*tanh(x): sup|sigma''/sigma'| = {mp.nstr(sup_logderiv, 7)};")
     print(f"         across v in [-1e100, +1e100], z(v)/z(0) in [{mp.nstr(min_ratio_seen, 6)}, {mp.nstr(max_ratio_seen, 6)}] subset [1/1.5, 1.5]")
-    # Check collision with 1604.04000 Eq. (17) (sigma'/sigma > 0 globally) vs finite-interval compatibility:
+    # Check collision with 1604.04000 Eq. (34) (sigma'/sigma > 0 globally) vs finite-interval compatibility:
     # For sigma(x) = c0*x + eps*tanh(x) + d0 with c0=1, eps=0.5, d0=10: sigma(x) < 0 at x = -20 < -d0/c0
     d0_val = mp.mpf("10.0")
     x_neg_test = -d0_val / c0_v - mp.mpf("5.0")
@@ -654,13 +730,14 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     assert sig_at_neg < 0 and sp_at_neg > 0 and (sp_at_neg / sig_at_neg) < 0
     # On finite interval [-5, 5], d0 = 10 gives sigma(x) > 0 and sigma'/sigma > 0 everywhere on [-5, 5]:
     assert (c0_v * (-5) + eps_v * mp.tanh(-5) + d0_val) > 0
-    print("  [PASS] 1604.04000 Eq. (17) collision verified: global sigma'>=m1>0 forces sigma'/sigma < 0 for x < -sigma(0)/m1 (finite interval OK with offset)")
+    print("  [PASS] 1604.04000 Eq. (34) collision verified: global sigma'>=m1>0 forces sigma'/sigma < 0 for x < -sigma(0)/m1 (finite interval OK with offset)")
 
     schemeB_num["global_stable_class"] = {
-        "sup_abs_logderiv_eps05": round(sup_logderiv, 6),
+        "sup_abs_logderiv_eps05": float(sup_logderiv),
+        "uniqueness_factor_at_c_0_1": float(uniqueness_factor),
         "min_ratio_across_1e100": float(min_ratio_seen),
         "max_ratio_across_1e100": float(max_ratio_seen),
-        "analytic_bound_M": 1.5,
+        "analytic_bound_M": float(m2 / m1),
     }
 
     # 4c. Regime B2: Coupled S^4 equations (I) & (II) at fixed (Phi_1, Phi_2):
@@ -701,33 +778,26 @@ def section4_schemeB_radiative_stability_and_bifurcations():
     lim_dL_linear_sh = sp.limit(dL_dV_s4, sh2, 0)
     assert sp.simplify(lim_dK_linear_sh - 1 / L_s) == 0
     assert lim_dL_linear_sh == 0
-    print(f"  [PASS] Regime B2 (coupled S^4): d(ln Lam_eff)/dV = (sigma''/(sigma'*mu^4)) / [2 + eps_sig*(1 - (M_Pl^2/K)*(sh'/sh''))]")
-    print(f"         Linear sigma_hat limit (sh'' -> 0): d(K_ren)/dV -> {lim_dK_linear_sh} = 1/Lam_eff (~10^122 G_N blow-up!)")
+    print("  [PASS] Formal S^4 coupled derivatives agree with Eq. (4.5).")
+    print(f"         Linear sigma_hat limit (sh'' -> 0): d(K_ren)/dV -> {lim_dK_linear_sh} (formal near-linear limit)")
 
-    # Check discrete S^4 flux quantum numbers m1, m2 at observed Lam_obs (with q1=q2=1, mu=M_Pl, sp1=sp2=1):
-    # m1 = (q1*mu^4/(2*pi*sp1)) * (24*pi^2/Lam_obs^2) = 12*pi / (Lam_obs/M_Pl^2)^2
-    # |m2| = (q2*M_Pl^2/(4*pi*sp2)) * (96*pi^2/Lam_obs) = 24*pi / (Lam_obs/M_Pl^2)
-    m1_obs = 12 * mp.pi / LAM_OBS_OVER_MPL2**2
-    m2_obs = 24 * mp.pi / LAM_OBS_OVER_MPL2
-    log10_m1 = float(mp.log10(m1_obs))
-    log10_m2 = float(mp.log10(m2_obs))
-    assert 240 < log10_m1 < 245 and 120 < log10_m2 < 124
-    print(f"  [PASS] Observed-dS S^4 flux integers (q_i=1, mu=M_Pl): log10(m1) = {log10_m1:.2f}, log10(|m2|) = {log10_m2:.2f}\n")
+    crossover = check_s4_crossover()
 
     return {
         "regime_B1_dDL_dV": str(dDL_dV_clean),
         "regime_B3_GB_dDL_dV": str(dDL_dV_GB),
         "regime_B2_linear_sh_dK_dV": str(lim_dK_linear_sh),
-        "S4_log10_m1_obs": round(log10_m1, 3),
-        "S4_log10_m2_obs": round(log10_m2, 3),
+        "finite_cutoff_ratios": finite_ratios,
+        "C3_counterexample": c3,
+        "formal_S4_crossover": crossover,
         "numeric_c_1e_122": schemeB_num,
     }
 
 
 def section5_phase_space_holonomy_and_gb_symplectomorphism():
-    """Verify exact closed-loop Killing holonomy for 1505.01492 and 1606.04958 (extending T1 Thm 5)."""
+    """Verify exact closed-loop Killing holonomy for 1505.01492 and 1606.04958 (restating non-closure on the reduced chart)."""
     print("=" * 72)
-    print("§5. PHASE-SPACE HOLONOMY (1505.01492 & 1606.04958, EXTENDING T1 THM 5)")
+    print("§5. PHASE-SPACE HOLONOMY (1505.01492 & 1606.04958, STOKES CHECK OF E-55 / T1 THM 5)")
     print("=" * 72)
 
     # 5a. 1505.01492 (KPSZ) Killing-form holonomy around rectangular (X, K) plaquette
@@ -760,7 +830,7 @@ def section5_phase_space_holonomy_and_gb_symplectomorphism():
     # Check small-plaquette limit: dS = S2 - S1, dK = K2 - K1 => H ~ -(1/sqrt(2*K1*S1)) * dS * dK
     dS_s, dK_s = sp.symbols("dS dK", positive=True)
     H_small = sp.series(
-        sp.series(H_kpsz_expected.subs({S2: S1 + dS_s, K2: K1 + dK_s}), dS_s, 0, 2).removeO(),
+        sp.series(line_int.subs({S2: S1 + dS_s, K2: K1 + dK_s}), dS_s, 0, 2).removeO(),
         dK_s, 0, 2,
     ).removeO()
     assert sp.simplify(H_small - (-dS_s * dK_s / sp.sqrt(2 * K1 * S1))) == 0
@@ -819,11 +889,15 @@ def section5_phase_space_holonomy_and_gb_symplectomorphism():
     assert sp.simplify(S_wald_rho - (24 * sp.pi**2 * Mpl2**2 / rho + 64 * sp.pi**2 * theta)) == 0
     print(f"  [PASS] 1606.04958 exact Wald entropy from Riemann contraction: S_Wald = {S_wald_rho}")
 
-    # 5c. Exact Iyer-Wald first law & 2D symplectomorphism for 1606.04958:
-    V_xi = sp.Rational(4, 3) * sp.pi * ell**3
+    # 5c. Exact Iyer-Wald first law & two-pair symplectomorphism for 1606.04958:
+    radius = sp.Symbol("r", nonnegative=True)
+    lapse = sp.sqrt(1 - radius**2/ell**2)
+    spatial_volume_per_dr = 4 * sp.pi * radius**2 / lapse
+    V_xi = sp.integrate(sp.simplify(lapse * spatial_volume_per_dr), (radius, 0, ell))
+    assert sp.simplify(V_xi - sp.Rational(4, 3) * sp.pi * ell**3) == 0
     beta_ell = 2 * sp.pi * ell
     drho, dth = sp.symbols("delta_rho delta_theta", real=True)
-    # From 1606.04958 Eq. (12): dH1 = V_xi * drho, dH2 = -R_GB * V_xi * dth = -(24/ell^4) * V_xi * dth
+    # Static-patch variations for the coefficients of the vacuum and GB terms.
     dH1_gb = V_xi * drho
     dH2_gb = -(24 / ell**4) * V_xi * dth
     dS_iw_gb = sp.simplify((-beta_ell * (dH1_gb + dH2_gb)).subs(ell, sp.sqrt(3 * Mpl2 / rho)))
@@ -831,7 +905,7 @@ def section5_phase_space_holonomy_and_gb_symplectomorphism():
     assert sp.simplify(dS_iw_gb - dS_exact_gb) == 0
     print("  [PASS] 1606.04958 Iyer-Wald first law: -beta*(dH1 + dH2) = dS_Wald [EXACT]")
 
-    # Exact 2D symplectomorphism (T1, p1; T2, p2) -> (s_mod, X_GB; eta_GB, theta)
+    # Exact two-pair symplectomorphism (T1, p1; T2, p2) -> (s_mod, X_GB; eta_GB, theta)
     T1, T2, X_gb, th_sym = sp.symbols("T_1 T_2 X_GB theta_s", real=True)
     mu4_s, Vvac_s = sp.symbols("mu4 V_vac", positive=True)
     sig_f = sp.Function("sigma")
@@ -873,7 +947,7 @@ def section5_phase_space_holonomy_and_gb_symplectomorphism():
     dot_eta_gb = sp.simplify(sp.diff(eta_gb_sub, T1) * dot_T1_gb + sp.diff(eta_gb_sub, T2) * dot_T2_gb)
     assert sp.simplify(dot_s_gb - 1 / beta_rho) == 0
     assert dot_eta_gb == 0
-    print("  [PASS] 1606.04958 2D symplectomorphism: J^T Omega J = Omega, det(J) = 1, dot(s)=1/beta, dot(eta)=0")
+    print("  [PASS] 1606.04958 two-pair symplectomorphism: J^T Omega J = Omega, det(J) = 1, dot(s)=1/beta, dot(eta)=0")
 
     # 5d. Persistent Killing non-integrability & exact holonomy in 1606.04958!
     # beta(X_GB, theta) = sqrt(-(X_GB + 64*pi^2*theta) / (2*Mpl2))
@@ -882,9 +956,7 @@ def section5_phase_space_holonomy_and_gb_symplectomorphism():
     X_gb_neg = -S_eh - 64 * sp.pi**2 * th_sym
     beta_Xth = sp.sqrt(-(X_gb + 64 * sp.pi**2 * th_sym) / (2 * Mpl2))
     d_inv_beta_dth = sp.simplify(sp.diff(1 / beta_Xth, th_sym).subs(X_gb, X_gb_neg))
-    # Expected: -32*pi^2 / (beta * S_EH) => -d(1/beta)/dth = +32*pi^2 / (beta * S_EH)? Wait check sign!
-    # beta = sqrt(S_EH / (2*Mpl2)) where S_EH = -(X_GB + 64*pi^2*theta), so dS_EH/dtheta = -64*pi^2 < 0!
-    # => d(beta)/dtheta = -32*pi^2 / (2*Mpl2*beta) = -32*pi^2 * beta / S_EH? Let's check exact expression!
+    # Differentiate at fixed X_GB, where dS_EH/dtheta = -64*pi^2.
     beta_Seh = sp.sqrt(S_eh / (2 * Mpl2))
     expected_deriv = sp.simplify(32 * sp.pi**2 / (beta_Seh * S_eh))
     assert sp.simplify(d_inv_beta_dth - expected_deriv) == 0
@@ -913,12 +985,12 @@ def section5_phase_space_holonomy_and_gb_symplectomorphism():
     print(f"         Exact holonomy (Stokes verified): H_GB = {H_gb_expected}\n")
 
     return {
-        "H_KPSZ_plaquette": str(H_kpsz_expected),
+        "H_KPSZ_plaquette": str(line_int),
         "H_KPSZ_small_plaquette": str(H_small),
         "S_Wald_GB": str(S_wald_rho),
-        "GB_symplectomorphism_detJ": 1,
-        "GB_d_inv_beta_dtheta": str(expected_deriv),
-        "H_GB_plaquette": str(H_gb_expected),
+        "GB_symplectomorphism_detJ": int(sp.simplify(J_gb.det())),
+        "GB_d_inv_beta_dtheta": str(d_inv_beta_dth),
+        "H_GB_plaquette": str(line_int_gb),
     }
 
 
@@ -926,8 +998,8 @@ def main():
     t0 = time.time()
     results = {}
     results["section1_actions_and_s4"] = section1_actions_and_s4_constraints()
-    results["section2_quantisation_schemes"] = section2_quantisation_schemes_and_overdetermination()
-    results["section3_schemeA_wgc"] = section3_schemeA_radiative_leakage_and_wgc()
+    results["section2_quantisation_schemes"] = section2_sharp_conditions()
+    results["section3_schemeA_wgc"] = section3_lattice_and_wgc()
     results["section4_schemeB_stability"] = section4_schemeB_radiative_stability_and_bifurcations()
     results["section5_holonomy_and_gb"] = section5_phase_space_holonomy_and_gb_symplectomorphism()
     results["status"] = "PASS"
@@ -939,7 +1011,7 @@ def main():
         json.dump(results, fh, indent=2)
 
     print("=" * 72)
-    print(f"ALL P4-G2 CHECKS PASSED in {results['elapsed_seconds']}s.")
+    print(f"ALL P4-G2F CHECKS PASSED in {results['elapsed_seconds']}s.")
     print("=" * 72)
 
 
