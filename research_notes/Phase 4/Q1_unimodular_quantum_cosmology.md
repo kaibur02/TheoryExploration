@@ -6,6 +6,8 @@
 **Conventions:** Metric signature $(-,+,+,+)$, $c = 1$, $\kappa = 8\pi G = \ell_{\mathrm{Pl}}^2$ (in $\hbar = 1$ units matching `2611.32987` and `2606.17163`, with unit 3-sphere comoving volume $V_c = 2\pi^2$ when matching `2606.17163`). Dimensionless closed-FRW minisuperspace variables follow `2611.32987` §VIII: $s = \frac{3V_c}{\ell_{\mathrm{Pl}}^2} a^2 \in (0,\infty)$, $\varepsilon = \frac{\ell_{\mathrm{Pl}}^2 \Lambda}{9 V_c}$, $\tau = \frac{9 V_c}{\ell_{\mathrm{Pl}}^4} T$.  
 **Claim labels (per `AGENTS.md`):** **[ESTABLISHED]** (verified primary source checked via `https://export.arxiv.org/api/query` and primary TeX on 2026-12-07), **[DERIVED HERE]** (proved analytically here and verified with computational assertions in `Q1_verify.py`), **[CONJECTURE]** (everything else, including open full-superspace quantum-gravity statements).
 
+> **[Q1R] Referee status (2026-12-07):** reviewed in [`audit/Q1R_review.md`](../../audit/Q1R_review.md) (independent checks in `audit/Q1R_checks/q1r_checks.py`). Verdicts: Q1 (rank collapse) SOUND-BUT-KNOWN; Q2 (Gamow resonance) SOUND with wording fixes, partly anticipated by `2606.17163` §3.2; Q3 (centrality of $\Lambda$) SOUND-BUT-KNOWN (near-tautological); claimed typos in `2611.32987` CONFIRMED. Edits made by the referee are marked **[Q1R]**; all label downgrades are listed in the review. The claim text itself was not rewritten.
+
 ---
 
 ## Executive Summary
@@ -54,6 +56,16 @@ All arXiv IDs cited in this note were queried directly via `https://export.arxiv
 | [`hep-th/9503073v2`](https://arxiv.org/abs/hep-th/9503073) | Feinberg & Peleg (1995) | *Self-Adjoint Wheeler-DeWitt Operators, the Problem of Time and the Wave Function of the Universe* | API |
 | [`1801.05782v2`](https://arxiv.org/abs/1801.05782) | Gryb & Thébault (2018) | *Superpositions of the cosmological constant allow for singularity resolution and unitary evolution in quantum cosmology* | API |
 
+**[Q1R] Additional sources verified through `export.arxiv.org` on 2026-12-07 and relevant to novelty (not cited in the original note):**
+
+| arXiv ID | Authors (Year) | Title | Relevance |
+|---|---|---|---|
+| [`gr-qc/9305016`](https://arxiv.org/abs/gr-qc/9305016) | Daughton, Louko, Sorkin (1993) | *Initial conditions and unitarity in unimodular quantum cosmology* | closed ($k=+1$) unimodular minisuperspace, self-adjoint extensions, unitary evolution in $T$, flux for no-boundary state |
+| [`2109.02660v3`](https://arxiv.org/abs/2109.02660) | Gielen & Menéndez-Pidal (2021) | *Unitarity, clock dependence and quantum recollapse in quantum cosmology* | unitarity in the $\Lambda$-conjugate (unimodular/fluid) time |
+| [`2004.06738v3`](https://arxiv.org/abs/2004.06738) | McNamara & Vafa (2020) | *Baby Universes, Holography, and the Swampland* | one-dimensional baby-universe Hilbert space |
+| [`2402.00098v3`](https://arxiv.org/abs/2402.00098) | Usatyuk & Wang (2024) | *Closed universes in two dimensional gravity* | unique closed-universe state once non-perturbative effects are included |
+| [`2501.02359v2`](https://arxiv.org/abs/2501.02359) | Harlow & Usatyuk (2025) | *Quantum mechanics and observers for gravity in a closed universe* | one-dimensional closed-universe Hilbert space |
+
 ### 1.2 Exact Summary of `2611.32987v1` (Alexander & Howard, Nov 24, 2026) **[ESTABLISHED]**
 
 From direct reading of `/tmp/theoryexp-q1/2611.32987/main.tex`, `2611.32987v1` makes four linked claims:
@@ -66,12 +78,12 @@ From direct reading of `/tmp/theoryexp-q1/2611.32987/main.tex`, `2611.32987v1` m
    giving an exponentially decaying resonance contribution $\Psi_G(s,\tau) \propto e^{i\varepsilon_R\tau}e^{-\gamma_G\tau}[\mathrm{Ai}(z_*) + i\mathrm{Bi}(z_*)]$ with probability decay rate $\Gamma = 2\gamma_G$.
 4. **Hilbert space and scope (§§I, VIII–IX):** Physical states are normalizable wavepackets over real $\Lambda > 0$ evolving unitarily in $T$, while $\Psi_G$ is placed in a rigged Hilbert space as a generalized resonance pole rather than a Hilbert-space eigenstate. Section IX explicitly concedes that unitarity and resonance behavior are **not** established on full superspace, that local gauge-invariant observables (citing Harlow `2602.03835`) remain open, and that Kuchař's foliation/causality critique is unresolved.
 
-### 1.3 Gate Audit: Concrete Gaps and Algebraic Errors Found in `2611.32987v1` **[DERIVED HERE]**
+### 1.3 Gate Audit: Concrete Gaps and Algebraic Errors Found in `2611.32987v1` **[ESTABLISHED by source reading; independently re-confirmed by Q1R]** *(relabelled by Q1R: these are readings of the TeX source, not computed results; `Q1_verify.py` §1.5 only checks the sign algebra of item 1)*
 
 The Gate verdict is **PASS WITH CRITICAL CAVEATS**: §VIII's Gamow pole (1.2) is mathematically genuine in its narrow regime (so Questions 1–3 merit full analysis), but our audit identifies both a structural disconnect and five verified algebraic errors (`Q1_verify.py` §1.5):
 
 1. **Representation disconnect (§VII vs. §VIII):** Sections V–VII establish unitarity only for **spatially flat ($k=0$)** minisuperspace in the **real connection** variable $u = \dot a^3 V_c \in \mathbb{R}$ (reproducing Parseval unitarity of Alexandre–Isichei–Magueijo `2304.00666` §III on the real Hartle–Hawking contour). Section VIII abruptly switches to **closed ($k=+1$)** minisuperspace in the **metric ($q=a^2$)** representation (identical to Gielen `2606.17163`), never relating the Chern–Simons–Kodama functional to the Robin parameter $\beta$ or resolving `2304.00666`'s complex-connection obstruction for Vilenkin.
-2. **Verified typos/inconsistencies inside `2611.32987v1`:**
+2. **Verified typos/inconsistencies inside `2611.32987v1`** **[Q1R: every "line/eq. N" below is a line number of `main.tex` in the arXiv source of v1, not a printed equation number; items 1-4 are typos/notation slips, item 5 is a sign inconsistency originating at line 652 (vs 641) that propagates to 656/662 and is silently reversed at 667, plus a flawed step at 688; none of them touches the §VIII Gamow computation]:**
    - *Sign typo in $\hat\Lambda$ (p. 4, TeX line 252):* Writes $\hat\Lambda = +i\ell_{\mathrm{Pl}}^2\partial_T$, contradicting eq. (240) ($\hat\Lambda = -i\ell_{\mathrm{Pl}}^2\delta/\delta T^0$) and eqs. (245), (255), (294), (299), all of which require $\hat\Lambda = -i\ell_{\mathrm{Pl}}^2\partial_T$ (`Q1_verify.py` §1.5).
    - *Notation error in $T_{\mathrm{CS}}$ (TeX eq. 354):* Defines $T_{\mathrm{CS}}[A] \equiv -\frac{3}{2\Lambda^2}\operatorname{Im}\dot Y_{\mathrm{CS}} = \dot T$, conflating $T_{\mathrm{CS}}$ with its time derivative $\dot T_{\mathrm{CS}}$.
    - *Factor typos in wavepacket expansion (TeX eqs. 398, 404):* Writes $\Lambda_0^2$ instead of $\Lambda_0$ in $\Psi_{\Lambda_0}$ and inserts an extra $\ell_{\mathrm{Pl}}^2$ in the denominator of $\tau[A] = \frac{3i}{2\ell_{\mathrm{Pl}}^2\Lambda_0^2}Y_{\mathrm{CS}}$ relative to $S[A] = \frac{3}{2\Lambda_0^2}\operatorname{Re}Y_{\mathrm{CS}}$ on the same line.
@@ -96,7 +108,7 @@ The 2026 literature contains **two completely different** derivations of $\dim\m
   $$\overline{\langle\!\langle \psi|\psi\rangle\!\rangle\langle\!\langle \phi|\phi\rangle\!\rangle - |\langle\!\langle \psi|\phi\rangle\!\rangle|^2} = \aleph^{-1}[\psi\phi|\psi\phi] - \aleph^{-1}[\psi\phi|\phi\psi] = 0, \tag{2.2}$$
   forcing the Gram matrix to have **rank 1** in every $\alpha$-sector ($\dim\mathcal{H}_\alpha = 1$). Meanwhile, in **BUFT** without $\alpha$-projection, $\mathcal{H}_{\mathrm{BUFT}} = \bigoplus_\alpha \mathbb{C}|\alpha]$ is large, but as Zhao (`2602.05939` §2.1) emphasizes, its operator algebra is **abelian** and encodes only classical probabilities over $\alpha$-sectors rather than quantum mechanics inside a single universe.
 
-### 2.2 Theorem 1 (Unimodular Extension of the Closed-Universe Gram Matrix) **[DERIVED HERE]**
+### 2.2 Theorem 1 (Unimodular Extension of the Closed-Universe Gram Matrix) **[ESTABLISHED structure (items 1, 3, 4: Marolf-Maxfield `2002.08950` / Harlow `2602.03835` factorisation); carrying a unimodular label $T$ through it is DERIVED HERE but definitional]** *(relabelled by Q1R)*
 
 **Assumptions:** Consider covariant Henneaux–Teitelboim unimodular gravity with bulk action $S_{\mathrm{HT}} = S_{\mathrm{grav}+\mathrm{matter}}[g,\psi;\Lambda] + \frac{1}{\kappa}\int_{\mathcal{M}}\Lambda\,dA_3$ on closed spatial slices $\Sigma_i$ labeled by unimodular boundary time $T_i = \int_{\Sigma_i} A_3$ (together with metric/matter data, suppressed for clarity). On each connected spacetime component $\mathcal{M}_c$ with outgoing boundaries $\{T_a^{\mathrm{out}}\}$ and incoming boundaries $\{T_b^{\mathrm{in}}\}$, integrating out $A_3$ enforces $d\Lambda = 0$ on $\mathcal{M}_c$, leaving a constant $\Lambda_c$ per connected component and boundary phase $\exp\!\left(\frac{i}{\kappa}\Lambda_c(\sum_a T_a^{\mathrm{out}} - \sum_b T_b^{\mathrm{in}})\right)$.
 
@@ -118,6 +130,8 @@ The 2026 literature contains **two completely different** derivations of $\dim\m
 - $\mathrm{rank}(G_{\mathrm{BUFT}}) = 8/8$ with rotated-basis commutator $\max_{i,j}\|[\hat Z(T_i),\hat Z(T_j)]\|_\infty = 1.1\times 10^{-14}$;
 - $\mathrm{rank}(G_\alpha) = 1$ across all $200/200$ $\alpha$-sectors ($\max_\alpha \sigma_2 = 5.02\times 10^{-14}$), and unit-normalized wavepacket Cauchy–Schwarz variance $= 1.54\times 10^{-14}$. $\blacksquare$
 
+> **[Q1R]** Items 1, 3 and 4 are the standard structure of `2002.08950` / `2602.03835` (also `2004.06738`, `2402.00098`, `2501.02359`) with $J\to T$: the rank-1 statement in item 4 is the *factorisation (Averaged-Holography) assumption*, not an output, and holds for any function $Z_\alpha(T)$ (`q1r_checks.py` F1-F2). The `Q1_verify.py` §5 asserts are therefore tautological (rank 1 by construction, commutation by construction in the chosen basis). Item 2's "full rank" is a Vandermonde fact for $M\le K$ distinct $T$'s and measures overlaps of $T$-eigenstates, which are not invariant under the $T$-shift of §4 (`q1r_checks.py` F3-F4). Harlow (`2602.03835`, introduction) states that $\alpha$-states are well defined only in $1+1$ dimensions, so applying them to 4D HT gravity is an assumption, and with $\Lambda$ central (§4) the "$\infty$-D" space $L^2(\sigma(\hat h_\beta))$ is a direct integral of 1-D $\Lambda$-sectors. That unimodular time makes the fixed-$\Lambda$ space $\infty$-D at fixed topology is already stated in the abstract of `2606.17163` (and in `gr-qc/9305016`, `2109.02660`).
+
 ### 2.3 Summary Matrix of Assumptions
 
 | Framework / Assumptions | $\dim\mathcal{H}_{\mathrm{closed}}$ | Why / Connection to T1–T2 |
@@ -126,7 +140,7 @@ The 2026 literature contains **two completely different** derivations of $\dim\m
 | Unimodular CQG, fixed topology $\Sigma\times I$ (`2606.17163` §3.2, `2611.32987`) | $\infty$ | Frees 1 global canonical pair $(T,\Lambda)$; **no** topology sum |
 | Non-covariant UG with fixed background volume density $\omega_0$ (`2602.19704`) | $\infty$ | Breaks $\mathrm{Diff}(\mathcal{M}) \to \mathrm{TDiff}(\mathcal{M})$; fixed manifold $\omega_0$ forbids wormholes by fiat |
 | Covariant HT + topology-changing wormholes, BUFT ensemble | $\infty$ (abelian) | Classical probability distribution over $\alpha$-sectors (`2602.05939`); $[\hat Z(T),\hat Z(T')]=0$ |
-| Covariant HT + wormholes + fixed $\alpha$-sector (AH) | **$1$** | Exact rank-1 Gram matrix (2.4); unimodular $T$ fails to evade `2002.08950`/`2602.03835` |
+| Covariant HT + wormholes + fixed $\alpha$-sector (AH) | **$1$** | Rank-1 Gram matrix (2.4) by factorisation (**assumed**, `2002.08950`/`2602.03835`; $\alpha$-states only constructed in $1+1$D); unimodular $T$ is just another label |
 | Closed universe + localized/entangled observer (`2602.03835`, `2602.05939`, `2610.10667`, `2602.22153`) | $> 1$ (effective) | Requires localized observer / Goldstone / York-time clock; **not** supplied by pure global 4D HT zero mode (P4-T1/T2 **[DERIVED HERE]**) |
 
 ---
@@ -153,7 +167,7 @@ Because the gravitational conformal-factor kinetic term carries the opposite sig
   $$J_s[g_V](0) = J_s[g_V](\infty) = \frac{2\varepsilon^{1/3}}{\pi} > 0. \tag{3.4}$$
   Every real Robin boundary condition $\beta\phi(0) + \phi'(0) = 0$ enforces $J_s(0) = 0$, proving quantitatively why the pure outgoing Vilenkin state cannot be a real-$\varepsilon$ eigenstate of any self-adjoint extension (`2606.17163`, `2611.32987`) — the metric-representation counterpart of the non-Hermiticity found in the connection representation by `2304.00666`.
 
-### 3.2 Exact Uniformization, Deficiency Indices $(1,1)$, and the AdS ($\Lambda < 0$) Bound State for $\beta > 1$ **[DERIVED HERE]**
+### 3.2 Exact Uniformization, Deficiency Indices $(1,1)$, and the AdS ($\Lambda < 0$) Bound State for $\beta > 1$ **[DERIVED HERE; partly anticipated]** *(Q1R: the uniformization is the Airy connection formula DLMF 9.2.11 with $u=e^{-i\pi/3}\varepsilon^{-1/3}$; $G(u)=K_{2/3}(2u^3/3)/K_{1/3}(2u^3/3)$ for $u>0$; `2606.17163` §3.2 already gives this ratio for the negative-$\lambda$ state and states that at most one such state is expected, depending on the boundary condition. What is new here is the sharp threshold $\beta_c=1$. Uniqueness is rigorous by a nodeless-eigenfunction argument and existence iff $\beta>1$ by $|\phi(0)|^2\le\int(|\phi|^2+|\phi'|^2)ds$; the seven-point monotonicity scan in `Q1_verify.py` §2.2 is not itself a proof. The identification of the resonance as the "continuation across $\beta_c=1$" is path dependent: continuing the bound state through the upper (lower) half $\beta$-plane lands on the pole $\varepsilon_*$ (its conjugate), see `q1r_checks.py` C6-C7.)*
 
 Introduce the **uniformizing complex variable** $u \in \mathbb{C}\setminus\{0\}$ defined by
 $$\varepsilon = -\frac{1}{u^3}, \qquad u = e^{-i\pi/3}\,\varepsilon^{-1/3} \quad (\arg\varepsilon \in (-\pi,\pi)), \qquad w(s) \equiv u^2 + \frac{s}{u} = e^{-2i\pi/3}\,z(s). \tag{3.5}$$
@@ -179,14 +193,14 @@ The entire Riemann surface and spectral theory of $\hat h_\beta$ now collapse to
 From the odd/Schwarz symmetries $G(-u) = -G(u)$ and $G(\bar u) = \overline{G(u)}$, any pole $u_*(\beta)$ satisfies $G(-\overline{u_*(\beta)}) = -\beta$, yielding the **exact mirror symmetry** (`Q1_verify.py` §3.5b):
 $$\varepsilon_*(-\beta) = -\overline{\varepsilon_*(\beta)}. \tag{3.10}$$
 
-1. **Exact asymptotic Gamow width for $0 < \varepsilon_R \ll 1$ (`Q1_verify.py` §3.3):** Expanding $L_A(\varepsilon)$, $L_B(\varepsilon)$, and $\mathrm{Ai}(z_0)/\mathrm{Bi}(z_0)$ via the exact Airy asymptotic series (or Riccati ODE (3.7)) gives
+1. **Asymptotic Gamow width for $0 < \varepsilon_R \ll 1$ (`Q1_verify.py` §3.3) [Q1R: exact coefficients of an asymptotic, divergent series (coefficients 1.46, 1.12, 3.33, 13.7, ...), not an exact or convergent expansion; coefficients re-derived independently from the Riccati ODE in `q1r_checks.py` D2]:** Expanding $L_A(\varepsilon)$, $L_B(\varepsilon)$, and $\mathrm{Ai}(z_0)/\mathrm{Bi}(z_0)$ via the exact Airy asymptotic series (or Riccati ODE (3.7)) gives
    $$L_B(\varepsilon) = 1 - \frac{1}{4}\varepsilon - \frac{5}{32}\varepsilon^2 - \frac{15}{64}\varepsilon^3 - \frac{1105}{2048}\varepsilon^4 - \frac{1695}{1024}\varepsilon^5 + O(\varepsilon^6), \tag{3.11}$$
    $$\gamma_G(\varepsilon_R) = 4\,e^{-\frac{4}{3\varepsilon_R}}\!\left(1 - \frac{35}{24}\varepsilon_R - \frac{1295}{1152}\varepsilon_R^2 - \frac{276605}{82944}\varepsilon_R^3 - \frac{108918215}{7962624}\varepsilon_R^4 + O(\varepsilon_R^5)\right), \tag{3.12}$$
-   while the real-part shift $\operatorname{Re}\varepsilon_* - \varepsilon_R$ is exponentially suppressed, $O(e^{-8/(3\varepsilon_R)}) = O(\gamma_G^2)$. Every perturbative correction in (3.12) is negative, so `2611.32987`'s leading formula $4 e^{-4/(3\varepsilon_R)}$ systematically overestimates the exact width (by $16.4\%$ at $\varepsilon_R = 0.10$ and $51.9\%$ at $\varepsilon_R = 0.30$):
+   while the real-part shift $\operatorname{Re}\varepsilon_* - \varepsilon_R$ is exponentially suppressed, $O(e^{-8/(3\varepsilon_R)}) = O(\gamma_G^2)$ up to a polynomial prefactor in $1/\varepsilon_R$ (about $3.3\times10^{3}$ at $\varepsilon_R=0.02$, 132 at 0.1). Every perturbative correction in (3.12) is negative, so `2611.32987`'s leading formula $4 e^{-4/(3\varepsilon_R)}$ systematically overestimates the exact width (by $16.4\%$ at $\varepsilon_R = 0.10$ and $51.9\%$ at $\varepsilon_R = 0.30$):
 
    | $\varepsilon_R$ | $\beta = L_B(\varepsilon_R)$ | Exact $\operatorname{Im}\varepsilon_*$ | $\operatorname{Re}\varepsilon_* - \varepsilon_R$ | $\frac{\operatorname{Im}\varepsilon_*}{4e^{-4/(3\varepsilon_R)}}$ | $O(\varepsilon_R^4)$ eq. (3.12) | Abs. err. |
    |---:|---:|---:|---:|---:|---:|---:|
-   | $0.005$ | $0.998746$ | $6.12361\times 10^{-116}$ | $-2.10\times 10^{-151}$ | $0.99267980$ | $0.99267980$ | $2.21\times 10^{-10}$ |
+   | $0.005$ | $0.998746$ | $6.12361\times 10^{-116}$ | $\lesssim 10^{-150}$ (**[Q1R]** 150-digit precision floor; true value $\sim\gamma_G^2\times$poly $\sim 10^{-231}$) | $0.99267980$ | $0.99267980$ | $2.21\times 10^{-10}$ |
    | $0.010$ | $0.997484$ | $4.89438\times 10^{-58}$ | $-3.19\times 10^{-111}$ | $0.98530077$ | $0.98530078$ | $7.30\times 10^{-9}$ |
    | $0.020$ | $0.994936$ | $4.32539\times 10^{-29}$ | $-6.23\times 10^{-54}$ | $0.97035456$ | $0.97035481$ | $2.50\times 10^{-7}$ |
    | $0.050$ | $0.987076$ | $9.69222\times 10^{-12}$ | $-5.00\times 10^{-20}$ | $0.92373950$ | $0.92377066$ | $3.12\times 10^{-5}$ |
@@ -197,7 +211,7 @@ $$\varepsilon_*(-\beta) = -\overline{\varepsilon_*(\beta)}. \tag{3.10}$$
 2. **Global minimum of $L_B(\varepsilon)$ and anti-resonance upper branch (`Q1_verify.py` §3.4):** On $\varepsilon \in (0,\infty)$, $L_B(\varepsilon)$ attains a strict global minimum at
    $$\varepsilon_{\min} = 1.04675241563, \qquad \beta_{\min} = L_B(\varepsilon_{\min}) = 0.771985279579. \tag{3.13}$$
    Consequently:
-   - For **all** $\beta < \beta_{\min}$ (including Neumann $\beta = 0$ and Gielen's almost-HH $\beta = -1$), `2611.32987` eq. (544) ($\beta = L_B(\varepsilon_R)$) has **no real positive solution**.
+   - For **all** $\beta < \beta_{\min}$ (including Neumann $\beta = 0$ and Gielen's almost-HH $\beta = -1$), `2611.32987` eq. (544) ($\beta = L_B(\varepsilon_R)$) has **no real positive solution**. **[Q1R: this removes the *narrow* (real-centre) resonance only; a broad complex pole persists, e.g. $\varepsilon_*=0.538+0.272i$ at $\beta=0.70$ and $0.482+0.166i$ at $\beta_{\min}$. Im/Re $<0.1$ needs $\beta\gtrsim0.89$.]**
    - For $\beta \in (\beta_{\min}, 1)$, $L_B(\varepsilon) = \beta$ has **two** real roots $\varepsilon_{R,1} < \varepsilon_{\min} < \varepsilon_{R,2}$. Only the lower root has $L_B'(\varepsilon_{R,1}) < 0$ (positive Wigner delay $\tau_W = 2\delta'(\varepsilon) > 0$, genuine Gamow pole). The upper root has $L_B'(\varepsilon_{R,2}) > 0$ and $D_A/D_B' < 0$ (falling phase shift, anti-resonance, no Gamow pole; e.g. at $\beta = 0.90$, $\varepsilon_{R,1} = 0.300725$ has $D_A/D_B' = +0.026974$, whereas $\varepsilon_{R,2} = 2.811737$ has $D_A/D_B' = -6.772277$).
 3. **Complete pole anatomy across all $\beta \in \mathbb{R}\cup\{\infty\}$ (`Q1_verify.py` §3.5–3.6):**
    - **DeWitt ($\beta = \infty$, $\phi(0)=0$):** Infinite tower strictly on the **positive imaginary axis** ($\operatorname{Re}\varepsilon_n = 0$), at zeros $\mathrm{Ai}(-a_n) = 0$: $\varepsilon_n^{(\mathrm{DW})} = +i\,a_n^{-3/2}$ ($\operatorname{Im}\varepsilon_{1..4} = 0.27971,\; 0.12099,\; 0.07709,\; 0.05656$). No oscillatory de Sitter resonance.
@@ -207,10 +221,10 @@ $$\varepsilon_*(-\beta) = -\overline{\varepsilon_*(\beta)}. \tag{3.10}$$
      - $\beta \in (0, 1)$: unique narrow-able Gamow pole in the upper-right quadrant ($\varepsilon_* = 0.07589 + 8.26\times 10^{-8}i$ at $\beta=0.98$; $0.29227 + 0.02282i$ at $\beta=0.90$; $0.48225 + 0.16608i$ at $\beta=0.772$; $0.54422 + 0.57667i$ at $\beta=0.50$). Requiring $\operatorname{Im}\varepsilon_*/\operatorname{Re}\varepsilon_* < 0.1$ restricts $\beta \gtrsim 0.89$;
      - $\beta \in (-1, 0)$: moves into the **upper-left quadrant** ($\operatorname{Re}\varepsilon_* < 0$) by (3.10);
      - $\beta = -1$ (**Gielen's almost-HH**): the fundamental pole escapes to $\varepsilon_* = 0$ ($u \to \infty$); **zero** narrow poles exist anywhere in $\operatorname{Re}\varepsilon > 0$.
-   - **Higher branches ($n = 2, 3, 4,\dots$):** Start at Neumann $u = -i\sqrt{a'_n}$ ($\beta = 0$), arc modestly into $\operatorname{Re}\varepsilon > 0$ for $\beta > 0$, and terminate at DeWitt $u = -i\sqrt{a_{n-1}}$ as $\beta \to +\infty$, remaining strictly **overdamped** everywhere ($\min_{\beta\ge 0}(\operatorname{Im}\varepsilon_*/\operatorname{Re}\varepsilon_*) = 1.593,\; 2.831,\; 3.934$ for $n = 2, 3, 4$).
+   - **Higher branches ($n = 2, 3, 4,\dots$) [Q1R: verified for $n=2,3,4$ on a 19-point grid in `Q1_verify.py`, and re-tracked adaptively for $n=2,3$ to $\beta=1000$ with end points at the DeWitt poles in `q1r_checks.py` I; $n\ge5$ unchecked]:** Start at Neumann $u = -i\sqrt{a'_n}$ ($\beta = 0$), arc modestly into $\operatorname{Re}\varepsilon > 0$ for $\beta > 0$, and terminate at DeWitt $u = -i\sqrt{a_{n-1}}$ as $\beta \to +\infty$, remaining strictly **overdamped** everywhere ($\min_{\beta\ge 0}(\operatorname{Im}\varepsilon_*/\operatorname{Re}\varepsilon_*) = 1.593,\; 2.831,\; 3.934$ for $n = 2, 3, 4$).
    - **Gamow spatial catastrophe:** At $\beta = 0.90$, $|g_V(s;\varepsilon_*)|$ grows by $6.10\times 10^7$ between $s = 10$ and $s = 120$, matching the predicted $\exp(+\alpha s^{3/2})$ exponent ($\alpha_{\mathrm{num}} = 0.014131$ vs. $\alpha_{\mathrm{pred}} = \operatorname{Re}(-i\frac{2}{3}\sqrt{\varepsilon_*}) = 0.014059$), confirming $\Psi_G \notin L^2(\mathbb{R}_+, s\,ds)$.
 
-### 3.4 Unitary Wavepacket Evolution vs. Gamow Decay (Fulfilling `2611.32987` §IX's Open Test) **[DERIVED HERE]**
+### 3.4 Unitary Wavepacket Evolution vs. Gamow Decay (Addressing `2611.32987` §IX's Open Test) **[DERIVED HERE]** *(Q1R: wording softened from "Fulfilling"; the paper asks for a packet with non-zero residue at the pole, whereas this tests survival-probability decay of one under-barrier packet. An independent finite-element evolution gives $\Gamma=0.04569$ vs $2\,\mathrm{Im}\,\varepsilon_*=0.04564$, `q1r_checks.py` E1.)*
 
 To test whether the Gamow pole governs actual unitary dynamics — the explicit open test posed in `2611.32987` §IX — we evolve the unit-normalized under-barrier initial state $f(s) = 2 e^{-s}$ ($\|f\|_{L^2(s\,ds)}^2 = 1$) via the exact continuum spectral decomposition $\Psi(s,\tau) = \int_0^\infty d\varepsilon\,c(\varepsilon)\,e^{i\varepsilon\tau}\phi_\varepsilon(s)$ (`Q1_verify.py` §4):
 
@@ -230,7 +244,7 @@ To test whether the Gamow pole governs actual unitary dynamics — the explicit 
 
 ## 4. Question 3: Is $\Lambda$ Central or Superselected, and What Does That Imply for an "Origin of Time"?
 
-### 4.1 Three-Tier Algebraic Classification **[DERIVED HERE]**
+### 4.1 Three-Tier Algebraic Classification **[ESTABLISHED bracket $\{T,\Lambda\}=\kappa$ (Henneaux-Teitelboim 1989 / Unruh 1989 via `2611.32987` §III, `2606.17163`; the 1989 originals are pre-arXiv and were not checked by Q1R); centrality is a definitional corollary]** *(relabelled by Q1R)*
 
 Whether $\hat\Lambda$ is central (superselected) depends strictly on **which observable algebra** is admitted (`Q1_verify.py` §6):
 
@@ -251,7 +265,7 @@ Whether $\hat\Lambda$ is central (superselected) depends strictly on **which obs
    - In 4D $\mathrm{dS}_4$ static-patch gravity with global $d\Lambda = 0$, P4-T1 and P4-T2 showed (in their scoped implementations) that the global HT zero mode drops out of the 10 second-order $\mathrm{SO}_0(1,4)$ Taub charges, cancels between $P_R$ and $P_L$, and even with 2-form corner edge modes has symplectic rank 2 ($\ell = 0$ only), failing the $\dim\ge 6$ and $\ell \ge 1$ observer requirements of `2511.00622` and `2601.07910`. Within a single static patch dressed to an external localized observer, $\Lambda$ enters only as a central superselection parameter (`2308.03663` **[ESTABLISHED]**; full reduced algebra remains **[CONJECTURE]** per T1F).
    - In topology-summing BUFT/AH (§2.2), $[\hat Z(T), \hat Z(T')] = 0$ makes the entire closed-universe boundary algebra abelian, absorbing $\Lambda$ into classical $\alpha$-parameters.
 
-### 4.2 Implications for an "Origin of Time" Statement **[DERIVED HERE]** (with full-theory extension **[CONJECTURE]**)
+### 4.2 Implications for an "Origin of Time" Statement **[definitional corollary of 4.1; not a new theorem]** (with full-theory extension **[CONJECTURE]**) *(relabelled by Q1R: $\{F,\Lambda\}=\kappa\,\partial_T F$ is the bracket $\{T,\Lambda\}=\kappa$ applied to a general $F$, the same algebra as $\{F,E\}=\partial_t F$ for energy and time translation (`q1r_checks.py` F5); Tier 1's non-commutation $[\hat s,\hat h_\beta]\ne0$ only says $s$ is not conserved. What the section really shows is that coherence between different $\Lambda$, i.e. interference in $e^{i\Lambda T}$, is invisible to shift-invariant observables; relational evolution in $\Delta T$ between two physically specified hypersurfaces at fixed $\Lambda$ is not affected.)*
 
 Theorem (4.2)–(4.3) exposes a sharp **structural circularity** in claims that global unimodular 4-volume provides an "origin of time":
 1. To keep $\hat\Lambda$ **non-central** (so that $e^{i\Lambda T/\ell_{\mathrm{Pl}}^2}$ generates observable interference and dynamical evolution in $T$ rather than an unobservable global phase per superselection sector), one **must break** the zero-point shift symmetry $T \mapsto T + c$.
@@ -276,6 +290,8 @@ All 6 sections pass in ~15s (`Q1_verify_results.json`: `"status": "ALL_PASSED"`)
 ---
 
 ## Record updates (for manager to merge)
+
+> **[Q1R]** Do not merge the blocks below verbatim: the HANDOVER row and JOURNAL entry call the rank-1 result, the uniformization and the centrality result "[DERIVED HERE]", say "exact" width series, and (HANDOVER) say the resonance "vanishes" for DeWitt/Neumann/almost-HH. See the required-fix list in `audit/Q1R_review.md`.
 
 ### HANDOVER.md
 
