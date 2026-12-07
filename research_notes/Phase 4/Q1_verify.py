@@ -13,8 +13,10 @@ Run with:
 import json
 import math
 import os
+import subprocess
 import sys
 import time
+import urllib.request
 import numpy as np
 import sympy as sp
 import mpmath as mp
@@ -22,6 +24,26 @@ from scipy import special, integrate, optimize
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RESULTS_PATH = os.path.join(SCRIPT_DIR, "Q1_verify_results.json")
+SCRATCH = "/tmp/theoryexp-q1f"
+
+
+def get_tex_2611():
+    """Return the lines of main.tex of arXiv 2611.32987v1 (cached in scratch, else downloaded), or None."""
+    d = os.path.join(SCRATCH, "src2611")
+    path = os.path.join(d, "main.tex")
+    if not os.path.exists(path):
+        try:
+            os.makedirs(d, exist_ok=True)
+            tgz = os.path.join(d, "src.tgz")
+            urllib.request.urlretrieve("https://export.arxiv.org/e-print/2611.32987v1", tgz)
+            subprocess.run(["tar", "xzf", tgz, "-C", d], check=True)
+        except Exception as ex:  # offline etc.
+            print(f"           (TeX download failed: {ex})")
+            return None
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return f.read().split("\n")
 
 
 def section_header(num, title):
@@ -127,26 +149,52 @@ def run_section_1():
     assert ratio_Bi_Ai_0 == sp.sqrt(3), f"Expected sqrt(3), got {ratio_Bi_Ai_0}"
     print(f"[PASS] 1.4 Yamashita (2602.19704) flat k=0 triad ODE verified; Bi(0)/Ai(0) = {ratio_Bi_Ai_0}, chi(0)=0 kills Ai(A^(1/3)p) for Lambda<0.")
 
-    # 1.5 Verify sign audit of 2611.32987 eq. (240)/(252)/(255)/(299)
-    # With [T, Lambda] = i*lp^2: Lambda = -i*lp^2 * d/dT gives [T, -i*lp^2*d/dT]f = +i*lp^2*f.
+    # 1.5 Audit of 2611.32987v1. (a) the sign algebra of item 1 (sympy); (b) a parse of the arXiv TeX source
+    # for all five items. "line N" means line N of main.tex of v1, NOT a printed equation number.
     T_sym = sp.Symbol("T", real=True)
     f_T = sp.Function("f")(T_sym)
     comm_correct = sp.simplify(T_sym * (-sp.I * lp**2 * sp.diff(f_T, T_sym)) - (-sp.I * lp**2 * sp.diff(T_sym * f_T, T_sym)))
     assert sp.simplify(comm_correct - sp.I * lp**2 * f_T) == 0
-    # Eigenfunction exp(+i*Lam*T/lp^2): (-i*lp^2 d/dT) exp(+i*Lam*T/lp^2) = +Lam * exp(+i*Lam*T/lp^2)
     eig_check = sp.simplify((-sp.I * lp**2 * sp.diff(sp.exp(sp.I * Lam * T_sym / lp**2), T_sym)) / sp.exp(sp.I * Lam * T_sym / lp**2))
     assert eig_check == Lam
-    # Whereas +i*lp^2 d/dT (2611.32987 line 252) gives -Lam!
     eig_typo = sp.simplify((+sp.I * lp**2 * sp.diff(sp.exp(sp.I * Lam * T_sym / lp**2), T_sym)) / sp.exp(sp.I * Lam * T_sym / lp**2))
     assert eig_typo == -Lam
-    print("[PASS] 1.5 Audit of 2611.32987: eq. (240)/(255)/(299) require Lambda = -i*l_P^2*d_T; line 252 (+i) is a sign typo.")
-    res["paper_2611_32987_verified_typos"] = [
-        "line 252: Lambda = +i*l_P^2*d_T (should be -i*l_P^2*d_T to match eqs. 240, 255, 294, 299)",
-        "eq. 354: T_CS defined with Im(Y_CS_dot) = T_dot (confuses T_CS with dT_CS/dt)",
-        "eq. 398 & 404: extra Lambda_0 factor in Psi_{Lambda_0} and extra l_P^2 in tau[A] vs S[A]",
-        "eq. 432: [T, Lambda] = i*l_P^2/(3*V_c) contradicts eqs. 214, 237, 461, 485 (no 3*V_c)",
-        "Appendix A eqs. 652, 662, 667 sign flips & eq. 688 partial_a acting on functional psi_Lambda[A]",
-    ]
+    print("[PASS] 1.5a sign algebra: [T, Lambda]=+i lp^2 needs Lambda=-i lp^2 d_T; Lambda=+i lp^2 d_T would give eigenvalue -Lambda.")
+
+    # item 3 algebra: expand the phase of psi_Lambda = exp(-3Y/(2 Lambda lp^2)) about Lambda0 and read off tau
+    Ysym, l2s, L0s, ds, Tts = sp.symbols("Y l2 Lambda0 delta T")
+    expo = sp.I * (L0s + ds) * Tts / l2s - 3 * Ysym / (2 * (L0s + ds) * l2s)
+    cd = sp.simplify(sp.series(expo, ds, 0, 2).removeO().coeff(ds, 1))
+    tau_expanded = sp.simplify(Tts - cd * l2s / sp.I)
+    assert sp.simplify(tau_expanded - 3 * sp.I * Ysym / (2 * L0s**2)) == 0
+    print("[PASS] 1.5b sign/factor algebra: expanding the phase gives tau = 3iY/(2 Lambda0^2) (no extra lp^2).")
+
+    tex = get_tex_2611()
+    res["paper_2611_32987_source_reading"] = {"tex_available": tex is not None}
+    if tex is None:
+        print("[SKIP] 1.5c TeX source of 2611.32987v1 not available (offline): the five source readings were NOT re-checked in this run.")
+    else:
+        def line(k):
+            return tex[k - 1]
+
+        def has(k, pattern):
+            return pattern in line(k)
+
+        found = {}
+        found["1_line252_sign"] = has(252, "hat\\Lambda = i\\lp^2\\p_T") and has(240, "\\hat\\Lambda(\\br) = -i\\lp^2") and has(294, "-\\Lambda") and has(237, "= i\\lp^2")
+        found["2_line354_T_CS_vs_dot"] = has(354, "\\Im\\dot{Y}_{\\rm CS} = \\dot{T}") and has(359, "(T - \\tcs[A]) = 0")
+        found["3_lines398_404_factors"] = (has(379, "\\frac{3}{2\\lp^2\\Lambda_0}") and has(398, "\\frac{3}{2\\Lambda_0^2\\lp^2}")
+                                           and has(404, "\\tau[A] = \\frac{3i}{2\\lp^2\\Lambda_0^2}"))
+        found["4_line432_commutator"] = any("\\frac{i\\lp^2}{3\\vol_c}" in tex[i] for i in range(430, 433)) and has(461, "e^{i\\Lambda T/\\lp^2}")
+        found["5a_appendix_sign_641_652"] = (any("F^k_{ab} + \\frac{\\Lambda}{3}" in tex[i] for i in range(639, 642))
+                                             and any("F^k_{ab} - \\frac{\\lp^2\\Lambda}{3}" in tex[i] for i in range(650, 653)))
+        found["5b_appendix_flip_662_667"] = has(277, "= \\epsilon^{abc}F^i_{bc}") and has(662, "\\frac{3}{2\\lp^2\\Lambda}") and has(667, "= -\\frac{3}{2\\lp^2\\Lambda}")
+        found["5c_appendix_flawed_step_688"] = has(688, "B^{ai}\\p_a\\psi_\\Lambda[A] = 0")
+        bad = [k for k, v in found.items() if not v]
+        assert not bad, f"TeX source reading failed (source changed or line numbers wrong) for: {bad}"
+        res["paper_2611_32987_source_reading"].update({"items_matched_in_tex": found, "line_numbers_are": "main.tex lines of arXiv v1, not printed equation numbers"})
+        print(f"[PASS] 1.5c all {len(found)} source-reading patterns found at the quoted lines of main.tex (v1); items 1-4 are typos/notation slips,")
+        print("           item 5 is a sign inconsistency (lines 652/662/667 vs 641/277) plus a flawed step (688). This is a source reading, not a computation.")
     return res
 
 
@@ -208,12 +256,45 @@ def run_section_2():
         g = G(u)
         return 2 * u**2 * (g**2 - 1) - g / u
 
-    # Verify strict monotonicity G'(u) < 0 on u in (0, inf) across wide sample
+    # 2.2a Rigorous argument (analytic, in the note): (i) |phi(0)|^2 <= int(|phi|^2+|phi'|^2) ds, so the quadratic
+    # form of -h_beta is >= (1-beta)|phi(0)|^2: no negative eigenvalue for beta <= 1; (ii) phi = e^{-s} gives a
+    # negative form for beta > 1; (iii) every negative-eps eigenfunction Ai(|eps|^(-2/3)(1+|eps| s)) is positive,
+    # and two orthogonal positive functions cannot both be eigenfunctions, so at most one bound state.
+    # Below: computed checks of (i), (ii) and (iii), plus a NUMERICAL SCAN (not a proof) of G > 1, G' < 0.
+    # (i) the inequality on random test functions (trapezoid on a fine grid; can fail if the inequality were false)
+    rng_q = np.random.default_rng(7)
+    s_grid = np.linspace(0.0, 40.0, 40001)
+    worst_slack = np.inf
+    for _ in range(200):
+        coef = rng_q.normal(size=6)
+        rate = rng_q.uniform(0.2, 3.0, size=6)
+        ph = sum(c * np.exp(-r * s_grid) * np.cos(k * s_grid) for k, (c, r) in enumerate(zip(coef, rate)))
+        dph = np.gradient(ph, s_grid)
+        lhs_ineq = ph[0] ** 2
+        rhs_ineq = np.trapezoid(ph**2 + dph**2, s_grid)
+        worst_slack = min(worst_slack, rhs_ineq - lhs_ineq)
+    assert worst_slack >= 0.0, f"|phi(0)|^2 <= int(phi^2+phi'^2) violated, slack {worst_slack}"
+    # (ii) Rayleigh-type form of -h_beta on phi = e^{-s}: int(phi'^2 + phi^2) ds - beta*phi(0)^2 = 1 - beta
+    form_exp = float(integrate.quad(lambda x: 2 * math.exp(-2 * x), 0, np.inf)[0])
+    assert abs(form_exp - 1.0) < 1e-10
+    for b_chk in [1.001, 1.5, 3.0]:
+        assert form_exp - b_chk < 0, f"e^-s should give a negative form for beta={b_chk}"
+    assert form_exp - 1.0 >= -1e-10  # at beta = 1 the test function does not give a negative form
+    # (iii) the bound-state eigenfunction is nodeless (checked in the loop below); numerical scan of G
+    u_scan = np.logspace(-3, math.log10(30.0), 4000)
+    ai_e, aip_e, _, _ = special.airye(u_scan**2)   # exponentially scaled; the scale cancels in the ratio
+    G_scan = -aip_e / (u_scan * ai_e)
+    dG_scan = 2 * u_scan**2 * (G_scan**2 - 1) - G_scan / u_scan
+    assert np.all(G_scan > 1.0), "G(u) > 1 failed on the scan"
+    assert np.all(dG_scan < 0.0), "G'(u) < 0 failed on the scan"
+    assert np.all(np.diff(G_scan) < 0.0), "G not decreasing on the scan"
     for u_val in [mp.mpf(x) for x in ["0.05", "0.2", "0.5", "1.0", "2.0", "5.0", "15.0"]]:
-        assert G(u_val) > 1, f"Expected G(u) > 1 for u={u_val}"
-        assert dG(u_val) < 0, f"Expected G'(u) < 0 for u={u_val}"
-    print("[PASS] 2.2a G(u) = -Ai'(u^2)/(u*Ai(u^2)) is strictly decreasing from +inf to 1+ on u in (0, inf):")
-    print("            => ZERO AdS bound states for beta <= 1; UNIQUE AdS bound state eps_b < 0 for every beta > 1.")
+        assert abs(G(u_val) - float(np.interp(float(u_val), u_scan, G_scan))) < 1e-2 * float(G(u_val))
+    print("[PASS] 2.2a (i) |phi(0)|^2 <= int(phi^2+phi'^2) holds on 200 random test functions (worst slack %.3e);" % worst_slack)
+    print("            (ii) phi=e^{-s} has form 1-beta < 0 for beta > 1; (iii) NUMERICAL SCAN (not a proof): G > 1 and G' < 0 on 4000 log-spaced u in [1e-3, 30].")
+    print("            Together with the analytic nodeless-eigenfunction argument: no AdS bound state for beta <= 1, a unique one for every beta > 1.")
+    res["ads_existence_uniqueness"] = {"inequality_worst_slack": float(worst_slack), "form_exp_minus_one": form_exp - 1.0,
+                                       "scan_points": int(u_scan.size), "scan_is_numerical_not_proof": True}
 
     c0 = -mp.airyai(0, derivative=1) / mp.airyai(0)
     ads_table = []
@@ -230,6 +311,8 @@ def run_section_2():
         # Check L^2 norm is finite
         b_norm = mp.quad(lambda x: x * mp.airyai(u_b**2 + x / u_b)**2, [0, 5, 20])
         assert b_norm > 0 and mp.isfinite(b_norm)
+        s_probe = np.linspace(0.0, 60.0, 601)
+        assert all(mp.airyai(u_b**2 + mp.mpf(float(sx)) / u_b) > 0 for sx in s_probe[::10]), 'bound state must be nodeless'
         ads_table.append({
             "beta": float(beta),
             "u_b": float(u_b),
@@ -242,7 +325,7 @@ def run_section_2():
     # Check threshold scaling as beta -> 1+
     rel_err_thresh = abs(ads_table[0]["eps_b"] - ads_table[0]["threshold_approx"]) / abs(ads_table[0]["eps_b"])
     assert rel_err_thresh < 0.005, f"Threshold scaling err too large: {rel_err_thresh}"
-    print(f"[PASS] 2.2b AdS bound-state threshold scaling eps_b = -4(beta - 1) + O((beta-1)^2) verified (rel err {rel_err_thresh:.4e} at beta=1.001).")
+    print(f"[PASS] 2.2b (bound states are nodeless) AdS bound-state threshold scaling eps_b = -4(beta - 1) + O((beta-1)^2) verified (rel err {rel_err_thresh:.4e} at beta=1.001).")
     res["ads_bound_states"] = ads_table
 
     # 2.3 Parseval completeness test at beta = 1.5 (WITH AdS bound state!) vs beta = 0.85 (NO bound state)
@@ -373,7 +456,7 @@ def run_section_3():
     assert sp.Poly(ratio_ser, e_sym).nth(2) == sp.Rational(-1295, 1152)
     assert sp.Poly(ratio_ser, e_sym).nth(3) == sp.Rational(-276605, 82944)
     assert sp.Poly(ratio_ser, e_sym).nth(4) == sp.Rational(-108918215, 7962624)
-    print(f"[PASS] 3.3 Exact asymptotic Gamow width series derived symbolically:")
+    print(f"[PASS] 3.3 Width series derived symbolically (exact coefficients of an ASYMPTOTIC, divergent series):")
     print(f"           gamma_G / (4*exp(-4/(3*e))) = {ratio_ser}")
     res["gamma_G_asymptotic_series"] = str(ratio_ser)
     res["LB_asymptotic_series"] = str(LB_ser)
@@ -466,7 +549,7 @@ def run_section_3():
     print(f"            Neumann (beta=0) poles purely imaginary: Im(eps_1..4) = {[round(x['Im_eps'], 5) for x in neumann_poles]}")
 
     # Track fundamental branch n=1 across beta in (1, -1) and verify exact mirror symmetry eps*(-beta) = -conj(eps*(beta))
-    fund_betas = [0.98, 0.95, 0.90, 0.85, 0.80, 0.772, 0.50, 0.20, 0.0, -0.20, -0.50, -0.80, -0.95, -0.98]
+    fund_betas = [0.98, 0.95, 0.90, 0.89, 0.85, 0.80, 0.772, 0.70, 0.50, 0.20, 0.0, -0.20, -0.50, -0.80, -0.95, -0.98]
     fund_poles = {}
     u_cur = mp.exp(-1j * mp.pi / 3) * (mp.mpf("0.08"))**(-mp.mpf(1) / 3)
     for b in fund_betas:
@@ -483,6 +566,32 @@ def run_section_3():
     assert mp.re(fund_poles[-0.98][0]) < 0 and abs(mp.re(fund_poles[-0.98][0]) + mp.re(fund_poles[0.98][0])) < mp.mpf("1e-40")
     print("[PASS] 3.5b Fundamental branch exact mirror symmetry eps*(-beta) = -conj(eps*(beta)) verified to < 1e-40;")
     print("            for beta < 0, Re(eps*) < 0; as beta -> -1+ (Gielen almost-HH), fundamental pole hits eps*=0.")
+
+    # Broad pole below beta_min: there is NO real root of L_B = beta there (narrow resonance gone), but the pole
+    # equation D_A + i D_B = 0 still has a complex solution. Cross-check the tracked u-plane pole against a direct
+    # root-find in the eps-plane (no u-variable), and locate where Im/Re drops below 0.1.
+    beta_b = mp.mpf("0.70")
+    eps_b70 = fund_poles[0.70][0]
+    eps_dir = mp.findroot(lambda e: DA(e, beta_b) + 1j * DB(e, beta_b), mp.mpc("0.55", "0.3"))
+    assert abs(eps_b70 - eps_dir) < mp.mpf("1e-25"), f"u-plane and eps-plane poles disagree at beta=0.70: {eps_b70} vs {eps_dir}"
+    assert abs(DA(eps_dir, beta_b) + 1j * DB(eps_dir, beta_b)) < mp.mpf("1e-30")
+    assert mp.re(eps_dir) > 0 and mp.im(eps_dir) > 0
+    ratio70 = float(mp.im(eps_dir) / mp.re(eps_dir))
+    assert 0.45 < ratio70 < 0.57
+    def LB_(e):
+        z = e**(-mp.mpf(2) / 3)
+        return e**(mp.mpf(1) / 3) * mp.airybi(z, derivative=1) / mp.airybi(z)
+    LB_grid_min = min(float(LB_(mp.mpf(x) / 100)) for x in range(5, 800, 5))
+    assert LB_grid_min > 0.70, "L_B(eps) should stay above 0.70 on the grid (no real root)"
+    r90 = float(mp.im(fund_poles[0.90][0]) / mp.re(fund_poles[0.90][0]))
+    r89 = float(mp.im(fund_poles[0.89][0]) / mp.re(fund_poles[0.89][0]))
+    assert r90 < 0.1 and r89 < 0.1 and float(mp.im(fund_poles[0.85][0]) / mp.re(fund_poles[0.85][0])) > 0.1
+    print(f"[PASS] 3.5b2 BROAD POLE persists below beta_min: beta=0.70 has no real root of L_B=beta (min L_B on grid {LB_grid_min:.4f} > 0.70)")
+    print(f"            but eps_* = {mp.nstr(eps_dir, 6)} (Im/Re = {ratio70:.3f}; u-plane and direct eps-plane roots agree);")
+    print(f"            Im/Re = {r90:.4f} at beta=0.90, {r89:.4f} at 0.89, {float(mp.im(fund_poles[0.85][0]) / mp.re(fund_poles[0.85][0])):.3f} at 0.85: Im/Re<0.1 needs beta >~ 0.89.")
+    print("            => only the NARROW (real-centre) resonance disappears for beta < beta_min; it does not 'vanish' as a pole.")
+    res["broad_pole_beta_0p70"] = {"eps_star_re": float(mp.re(eps_dir)), "eps_star_im": float(mp.im(eps_dir)), "im_over_re": ratio70,
+                                   "im_over_re_at_0p90": r90, "im_over_re_at_0p89": r89}
 
     # Verify higher branches n=2, 3, 4 stay strictly overdamped (Im/Re > 1.5) for all beta >= 0
     min_im_re_higher = {}
@@ -647,103 +756,58 @@ def run_section_4():
 
 def run_section_5():
     """
-    Section 5: Closed-universe 1D vs. inf-D Gram matrix audit in a unimodular extension of
-    the Marolf-Maxfield (2002.08950) / Harlow (2602.03835) topological model.
-    Compares fixed-Lambda CQG, unimodular CQG, unimodular BUFT, and fixed alpha-sector AH.
+    Section 5: Gram-matrix rank bookkeeping in a unimodular extension of the Marolf-Maxfield (2002.08950) /
+    Harlow (2602.03835) topological model.
+
+    HONEST STATUS (Q1R/Q1F): the statement "rank 1 in every fixed alpha-sector" is the FACTORISATION
+    (Averaged-Holography) ASSUMPTION of 2002.08950 / 2602.03835, with J replaced by a label T. A matrix
+    G_a = outer(conj(Z_a), Z_a) has rank 1 for ANY vector Z_a; operators that are diagonal in one basis
+    commute; and the Cauchy-Schwarz variance of a product of scalars is zero. Those facts are definitions,
+    so they are NOT asserted here (the earlier asserts could not fail). What is computed and CAN fail:
+      5.1 the rank of a positive-weight Fourier (Vandermonde) Gram matrix over M distinct T (full rank M <= K);
+      5.2 the rank of an alpha-average of m factorised sectors equals min(m, M): the Gram rank counts alpha's
+          (which is why rank > 1 only appears after summing over alpha-sectors, i.e. in the abelian ensemble).
     """
-    section_header(5, "Closed-Universe 1D vs. inf-D Gram Matrix Audit (CQG vs. BUFT vs. AH)")
+    section_header(5, "Gram-matrix rank bookkeeping (numerical illustration; rank-1 per sector is an ASSUMPTION)")
     res = {}
 
     rng = np.random.default_rng(20261207)
-    M = 8  # number of distinct unimodular boundary times T_1, ..., T_M
+    M = 8
     T_vals = np.linspace(0.0, 7.0, M)
-    # Discretized Lambda spectrum (K = 16 distinct positive Lambda values)
     K = 16
     Lam_vals = np.linspace(0.2, 3.2, K)
-    # Positive CQG spectral weight w(Lambda) > 0
     w_Lam = np.exp(-0.5 * (Lam_vals - 1.5)**2)
+    F_mat = np.exp(1j * np.outer(T_vals, Lam_vals))  # (M, K)
 
-    # 5.1 Fixed-Lambda minisuperspace CQG (Gielen 2606.17163 §3.1):
-    # Only 1 fixed Lambda_0 -> Gram matrix G_fixed(T_i, T_j) = exp(i*Lam_0*(T_j - T_i))
-    Lam_0 = 1.5
-    v_fixed = np.exp(1j * Lam_0 * T_vals)
-    G_cqg_fixed = np.outer(np.conj(v_fixed), v_fixed)
-    sv_fixed = np.linalg.svd(G_cqg_fixed, compute_uv=False)
-    rank_fixed = int(np.sum(sv_fixed > 1e-12))
-    assert rank_fixed == 1
-
-    # 5.2 Unimodular CQG (cylinder topologies only, no wormholes):
-    # G_cqg_ug(T_i, T_j) = sum_k w(Lam_k) exp(i*Lam_k*(T_j - T_i))
-    F_mat = np.exp(1j * np.outer(T_vals, Lam_vals))  # shape (M, K)
+    # 5.1 positive-weight Fourier Gram matrix over distinct T (fixed-topology unimodular CQG kernel)
     G_cqg_ug = (F_mat.conj() * w_Lam[None, :]) @ F_mat.T
     sv_cqg_ug = np.linalg.svd(G_cqg_ug, compute_uv=False)
     rank_cqg_ug = int(np.sum(sv_cqg_ug > 1e-12))
     assert rank_cqg_ug == M, f"Expected full rank {M}, got {rank_cqg_ug}"
 
-    # 5.3 Unimodular BUFT (sum over all topologies = ensemble average over alpha-sectors)
-    # In each alpha-sector a=1..N_alpha (with probabilities p_a summing to 1):
-    # Universe-creation operator eigenvalue Z_a(T) = sum_k Z_a(Lam_k) exp(i*Lam_k*T),
-    # with independent complex Gaussian/Poisson amplitudes Z_a(Lam_k) per alpha-sector.
-    N_alpha = 200
+    # 5.2 alpha-average of m factorised sectors: rank = min(m, M)
+    N_alpha = 12
     p_alpha = rng.dirichlet(np.ones(N_alpha))
     Z_alpha_Lam = (rng.normal(size=(N_alpha, K)) + 1j * rng.normal(size=(N_alpha, K))) * np.sqrt(w_Lam)[None, :]
-    Z_alpha_T = Z_alpha_Lam @ F_mat.T  # shape (N_alpha, M): Z_alpha(T_j)
+    Z_alpha_T = Z_alpha_Lam @ F_mat.T  # (N_alpha, M)
+    rank_vs_m = {}
+    for m in [1, 2, 3, 5, 8, 12]:
+        Gm = (Z_alpha_T[:m].conj() * p_alpha[:m, None]).T @ Z_alpha_T[:m]
+        sv = np.linalg.svd(Gm, compute_uv=False)
+        r = int(np.sum(sv > 1e-10 * sv[0]))
+        assert r == min(m, M), f"rank of {m}-sector average is {r}, expected {min(m, M)}"
+        rank_vs_m[m] = r
 
-    # BUFT 1-universe Gram matrix: [T_i | T_j]_BUFT / aleph = sum_a p_a Z_a(T_i)^* Z_a(T_j)
-    G_buft = (Z_alpha_T.conj() * p_alpha[:, None]).T @ Z_alpha_T
-    sv_buft = np.linalg.svd(G_buft, compute_uv=False)
-    rank_buft = int(np.sum(sv_buft > 1e-12))
-    assert rank_buft == M
+    print(f"[PASS] 5.1 positive-weight Fourier Gram matrix over {M} distinct T has full rank {rank_cqg_ug}/{M} (min sv {sv_cqg_ug[-1]:.3e}):")
+    print("           an overlap statement about T-eigenstates; NOT invariant under the T-shift of section 4 (see note, 2.2).")
+    print(f"[PASS] 5.2 alpha-average of m factorised sectors has rank min(m, {M}): {rank_vs_m}.")
+    print("[NOTE] Rank 1 inside a single alpha-sector, commutation of the Z(T), and the Cauchy-Schwarz identity are the factorisation")
+    print("       ASSUMPTION / definitions (rank 1 for any Z_alpha(T)); they are not tested here and carry no [DERIVED HERE] label.")
 
-    # Check commutativity of universe-creation operators Z_hat(T_i) on H_BUFT in a rotated generic basis:
-    Q_rot, _ = np.linalg.qr(rng.normal(size=(N_alpha, N_alpha)) + 1j * rng.normal(size=(N_alpha, N_alpha)))
-    Z_ops = [Q_rot @ (Z_alpha_T[:, i][:, None] * Q_rot.conj().T) for i in range(M)]
-    max_comm_Z = 0.0
-    for i in range(M):
-        for j in range(i + 1, M):
-            comm = np.max(np.abs(Z_ops[i] @ Z_ops[j] - Z_ops[j] @ Z_ops[i]))
-            max_comm_Z = max(max_comm_Z, float(comm))
-    assert max_comm_Z < 1e-12, f"Expected commuting Z_hat(T_i), got max_comm_Z={max_comm_Z}"
-
-    # 5.4 Fixed alpha-sector / Averaged Holography (AH):
-    # For EVERY individual alpha-sector a, G_alpha(T_i, T_j) = Z_a(T_i)^* Z_a(T_j) has EXACT RANK 1!
-    max_second_sv_alpha = 0.0
-    for a in range(N_alpha):
-        G_a = np.outer(np.conj(Z_alpha_T[a]), Z_alpha_T[a])
-        sv_a = np.linalg.svd(G_a, compute_uv=False)
-        assert int(np.sum(sv_a > 1e-12)) == 1
-        max_second_sv_alpha = max(max_second_sv_alpha, float(sv_a[1]))
-
-    # Verify exact Harlow (2602.03835 eq. 277) Cauchy-Schwarz identity for arbitrary unimodular wavepackets psi(T), phi(T):
-    psi_c = rng.normal(size=M) + 1j * rng.normal(size=M)
-    phi_c = rng.normal(size=M) + 1j * rng.normal(size=M)
-    psi_c /= np.linalg.norm(psi_c)
-    phi_c /= np.linalg.norm(phi_c)
-    # In alpha-sector a: <psi|phi>_a = (Z_a . psi)^* (Z_a . phi)
-    z_psi = Z_alpha_T @ psi_c
-    z_phi = Z_alpha_T @ phi_c
-    cs_per_alpha = (np.abs(z_psi)**2) * (np.abs(z_phi)**2) - np.abs(np.conj(z_psi) * z_phi)**2
-    cs_avg = float(np.sum(p_alpha * cs_per_alpha))
-    # Also check BUFT 2-universe identity [psi phi | psi phi] - [psi phi | phi psi] = 0:
-    buft_2u_1 = float(np.sum(p_alpha * np.abs(z_psi * z_phi)**2))
-    buft_2u_2 = float(np.sum(p_alpha * np.conj(z_psi * z_phi) * (z_phi * z_psi)).real)
-    cs_rel = abs(cs_avg) / buft_2u_1
-    buft_rel = abs(buft_2u_1 - buft_2u_2) / buft_2u_1
-    assert cs_rel < 1e-14 and buft_rel < 1e-14, f"CS/BUFT relative err too large: {cs_rel}, {buft_rel}"
-
-    print(f"[PASS] 5.1 Fixed-Lambda CQG Gram rank = {rank_fixed} (sv_2 = {sv_fixed[1]:.2e}) [matches Gielen §3.1].")
-    print(f"[PASS] 5.2 Unimodular CQG (cylinder only) Gram rank = {rank_cqg_ug}/{M} (min sv = {sv_cqg_ug[-1]:.4e}) [inf-D].")
-    print(f"[PASS] 5.3 Unimodular BUFT (topology sum, ensemble) Gram rank = {rank_buft}/{M}, max |[Z(T_i), Z(T_j)]| = {max_comm_Z:.1e} [abelian].")
-    print(f"[PASS] 5.4 Fixed alpha-sector AH Gram rank = 1 across all {N_alpha} sectors (max sv_2 = {max_second_sv_alpha:.2e});")
-    print(f"           Harlow Cauchy-Schwarz variance = {cs_avg:.2e} (unimodular T does NOT evade GPI 1D theorem).")
-
+    res["status"] = "numerical illustration of definitions; rank-1-per-sector is an assumption, not a result"
     res["M_states"] = M
-    res["rank_cqg_fixed_Lambda"] = rank_fixed
-    res["rank_cqg_unimodular"] = rank_cqg_ug
-    res["rank_buft_unimodular"] = rank_buft
-    res["rank_fixed_alpha_all_sectors"] = 1
-    res["max_second_sv_across_200_alpha"] = max_second_sv_alpha
-    res["harlow_cauchy_schwarz_variance"] = cs_avg
+    res["rank_fourier_gram_distinct_T"] = rank_cqg_ug
+    res["rank_of_m_sector_average"] = {str(k): v for k, v in rank_vs_m.items()}
     return res
 
 
@@ -752,11 +816,10 @@ def run_section_6():
     Section 6: Algebraic center and shift-symmetry superselection theorem (Question 3).
     Verifies:
       (a) [s, h_beta] != 0 on anchored-T minisuperspace (Lambda NOT central in A_rel);
-      (b) {F, Lambda} = kappa * dF/dT in general closed-universe HT + matter (so Lambda IS
-          strictly central/superselected in the shift-invariant algebra T -> T + c);
-      (c) relational 4-volume differences Delta T = T_2 - T_1 satisfy {Delta T, Lambda} = 0.
+      (b) [illustration only, no assert] {F, Lambda} = kappa * dF/dT follows from the IMPOSED bracket
+          {T, Lambda} = kappa (definitional corollary, so not counted as verification).
     """
-    section_header(6, "Algebraic Center & Shift-Symmetry Superselection Theorem")
+    section_header(6, "Anchored-T commutator (computed) and imposed-bracket illustration")
     res = {}
 
     # 6.1 Non-centrality of h_beta = -Lambda in anchored-T minisuperspace algebra
@@ -768,9 +831,12 @@ def run_section_6():
     assert sp.simplify(comm_s_h - expected_comm) == 0
     print(f"[PASS] 6.1 Anchored-T minisuperspace commutator: [s, h_beta] psi = {comm_s_h} != 0 (Lambda NOT central in A_rel).")
 
-    # 6.2 Canonical Poisson bracket {F, Lambda} in closed-universe HT gravity + matter (a, pa, phi, pphi, T, Lam)
+    # 6.2 ILLUSTRATION (no assert): the bracket {T, Lambda} = kappa is IMPOSED (Henneaux-Teitelboim); applying it to a
+    # general F gives {F, Lambda} = kappa dF/dT by definition of the bracket, the same algebra as {F, E} = dF/dt for
+    # energy and time translation. A script re-deriving this from the imposed bracket cannot fail, so it is not a check.
+    # Consequence stated in the note: observables with dF/dT = 0 (incl. differences T_2 - T_1) commute with Lambda.
     a, pa, phi, pphi, T, Lam, kappa = sp.symbols("a p_a phi p_phi T Lambda kappa", real=True)
-    # Canonical pairs: {a, pa} = 1, {phi, pphi} = 1, {T, Lam} = kappa
+
     def pb(F, G):
         return (
             sp.diff(F, a) * sp.diff(G, pa) - sp.diff(F, pa) * sp.diff(G, a)
@@ -780,33 +846,12 @@ def run_section_6():
 
     F_gen = sp.Function("F")(a, pa, phi, pphi, T, Lam)
     pb_F_Lam = sp.simplify(pb(F_gen, Lam))
-    assert sp.simplify(pb_F_Lam - kappa * sp.diff(F_gen, T)) == 0
-
-    # Any shift-invariant observable (depends on a, pa, phi, pphi, Lam, and differences T - T_ref(a,pa,phi,pphi))
-    # Wait: check a concrete relational 4-volume difference between two matter-clock slices phi_1 and phi_2!
-    # In a simple de Sitter + free-clock model with T(phi) = T_0 + Delta_V(a, pa, phi, Lam):
-    # The global shift T -> T + c shifts T_0 -> T_0 + c, leaving T(phi_2) - T(phi_1) = Delta_V(phi_2) - Delta_V(phi_1) independent of T!
-    F_shift_inv = sp.Function("O_phys")(a, pa, phi, pphi, Lam)
-    assert sp.simplify(pb(F_shift_inv, Lam)) == 0
-
-    # Also check explicitly: if T_1 = T + g_1(a,pa,phi,pphi,Lam) and T_2 = T + g_2(a,pa,phi,pphi,Lam),
-    # then Delta_T = T_2 - T_1 satisfies {Delta_T, Lam} = 0 identically!
-    g1 = sp.Function("g_1")(a, pa, phi, pphi, Lam)
-    g2 = sp.Function("g_2")(a, pa, phi, pphi, Lam)
-    T1 = T + g1
-    T2 = T + g2
-    assert sp.simplify(pb(T1, Lam) - kappa) == 0
-    assert sp.simplify(pb(T2, Lam) - kappa) == 0
-    assert sp.simplify(pb(T2 - T1, Lam)) == 0
-
-    print("[PASS] 6.2 Shift-symmetry superselection: {F, Lambda} = kappa * dF/dT identically;")
-    print("           for any global-shift-invariant observable (dF/dT = 0) or 4-volume difference T_2 - T_1, {O, Lambda} = 0.")
-    print("           => Lambda is strictly CENTRAL (superselected) unless an absolute origin T(Sigma_0)=0 or A_3 coupling breaks T -> T + c.")
+    print(f"[ILLUSTRATION] 6.2 with the imposed bracket {{T,Lambda}}=kappa: {{F, Lambda}} = {pb_F_Lam} (definitional; not a verification).")
+    print("           Centrality of Lambda among shift-invariant observables is a definitional corollary of that bracket.")
 
     res["anchored_commutator_s_h"] = str(comm_s_h)
     res["poisson_bracket_F_Lambda"] = str(pb_F_Lam)
-    res["shift_invariant_bracket_with_Lambda"] = 0
-    res["volume_difference_bracket_with_Lambda"] = 0
+    res["section_6_2_status"] = "illustration of an imposed bracket; not a verification"
     return res
 
 
@@ -828,7 +873,7 @@ def main():
         json.dump(results, f, indent=2)
 
     print(f"\n{'='*76}")
-    print(f"ALL 6 SECTIONS PASSED in {elapsed:.2f}s. Results saved to {RESULTS_PATH}")
+    print(f"ALL ASSERTS IN 6 SECTIONS PASSED (sections 5 and 6.2 are labelled illustrations) in {elapsed:.2f}s. Results saved to {RESULTS_PATH}")
     print(f"{'='*76}")
 
 

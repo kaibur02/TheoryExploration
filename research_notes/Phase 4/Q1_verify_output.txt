@@ -8,22 +8,26 @@ SECTION 1: Minisuperspace Reduction, Dictionaries, Continuity & 2611.32987 Audit
 [PASS] 1.3 Continuity eq: d_tau(s|Psi|^2) + d_s(J_s) = 0 with J_s = -2*R^2*d_s(Theta);
            Vilenkin branch e^(i*eps*tau)*(Ai+iBi) has J_s/R^2 = 2*sqrt(eps*s - 1) > 0 and dtau/ds = s/(2*sqrt(eps*s - 1)) > 0 (expanding).
 [PASS] 1.4 Yamashita (2602.19704) flat k=0 triad ODE verified; Bi(0)/Ai(0) = sqrt(3), chi(0)=0 kills Ai(A^(1/3)p) for Lambda<0.
-[PASS] 1.5 Audit of 2611.32987: eq. (240)/(255)/(299) require Lambda = -i*l_P^2*d_T; line 252 (+i) is a sign typo.
+[PASS] 1.5a sign algebra: [T, Lambda]=+i lp^2 needs Lambda=-i lp^2 d_T; Lambda=+i lp^2 d_T would give eigenvalue -Lambda.
+[PASS] 1.5b sign/factor algebra: expanding the phase gives tau = 3iY/(2 Lambda0^2) (no extra lp^2).
+[PASS] 1.5c all 7 source-reading patterns found at the quoted lines of main.tex (v1); items 1-4 are typos/notation slips,
+           item 5 is a sign inconsistency (lines 652/662/667 vs 641/277) plus a flawed step (688). This is a source reading, not a computation.
 
 ============================================================================
 SECTION 2: Deficiency Indices (1,1), AdS Bound State (beta > 1) & Completeness
 ============================================================================
 [PASS] 2.1 Deficiency indices (n_+, n_-) = (1, 1): ||psi_+||^2 = ||psi_-||^2 = 0.0140409791125,
            at s=20: |Ai| = 2.863e-21, |Bi| = 1.242e+19 (non-L^2).
-[PASS] 2.2a G(u) = -Ai'(u^2)/(u*Ai(u^2)) is strictly decreasing from +inf to 1+ on u in (0, inf):
-            => ZERO AdS bound states for beta <= 1; UNIQUE AdS bound state eps_b < 0 for every beta > 1.
+[PASS] 2.2a (i) |phi(0)|^2 <= int(phi^2+phi'^2) holds on 200 random test functions (worst slack 1.414e-01);
+            (ii) phi=e^{-s} has form 1-beta < 0 for beta > 1; (iii) NUMERICAL SCAN (not a proof): G > 1 and G' < 0 on 4000 log-spaced u in [1e-3, 30].
+            Together with the analytic nodeless-eigenfunction argument: no AdS bound state for beta <= 1, a unique one for every beta > 1.
             beta= 1.001: u_b= 6.29437, eps_b=   -0.004010 (threshold -4(b-1)= -0.004000)
             beta= 1.010: u_b= 2.90026, eps_b=   -0.040991 (threshold -4(b-1)= -0.040000)
             beta= 1.100: u_b= 1.26376, eps_b=   -0.495452 (threshold -4(b-1)= -0.400000)
             beta= 1.500: u_b= 0.60782, eps_b=   -4.453240 (threshold -4(b-1)= -2.000000)
             beta= 2.000: u_b= 0.40708, eps_b=  -14.823939 (threshold -4(b-1)= -4.000000)
             beta= 5.000: u_b= 0.14812, eps_b= -307.699999 (threshold -4(b-1)=-16.000000)
-[PASS] 2.2b AdS bound-state threshold scaling eps_b = -4(beta - 1) + O((beta-1)^2) verified (rel err 2.4913e-03 at beta=1.001).
+[PASS] 2.2b (bound states are nodeless) AdS bound-state threshold scaling eps_b = -4(beta - 1) + O((beta-1)^2) verified (rel err 2.4913e-03 at beta=1.001).
 [PASS] 2.3 Completeness at beta=1.5 for f(s)=2e^(-s) (||f||^2=1):
            AdS bound-state weight = 0.717727, continuum weight = 0.282164, sum = 0.999891.
 
@@ -33,7 +37,7 @@ SECTION 3: Uniformized Gamow Pole Spectrum, Exact NLO Width & Global Map
 [PASS] 3.1 Exact uniformization DA+iDB = 2*e^(i*pi/3)*Ai(u^2)*(G(u)-beta), Riccati ODE,
            and symmetries G(-u)=-G(u), G(u*)=G(u)* verified (max err = 1.077e-49).
 [PASS] 3.2 S-matrix unitarity |S(eps)| = 1 on real eps > 0 verified (max err = 1.336e-51).
-[PASS] 3.3 Exact asymptotic Gamow width series derived symbolically:
+[PASS] 3.3 Width series derived symbolically (exact coefficients of an ASYMPTOTIC, divergent series):
            gamma_G / (4*exp(-4/(3*e))) = -108918215*e**4/7962624 - 276605*e**3/82944 - 1295*e**2/1152 - 35*e/24 + 1
            eps_R=0.005, beta=0.998746: Im(e*)/[4e^(-4/3e)]=0.99267980 (O4 pred 0.99267980, err 2.21e-10)
            eps_R=0.010, beta=0.997484: Im(e*)/[4e^(-4/3e)]=0.98530077 (O4 pred 0.98530078, err 7.30e-09)
@@ -50,6 +54,10 @@ SECTION 3: Uniformized Gamow Pole Spectrum, Exact NLO Width & Global Map
             Neumann (beta=0) poles purely imaginary: Im(eps_1..4) = [0.97246, 0.17082, 0.0945, 0.06536]
 [PASS] 3.5b Fundamental branch exact mirror symmetry eps*(-beta) = -conj(eps*(beta)) verified to < 1e-40;
             for beta < 0, Re(eps*) < 0; as beta -> -1+ (Gielen almost-HH), fundamental pole hits eps*=0.
+[PASS] 3.5b2 BROAD POLE persists below beta_min: beta=0.70 has no real root of L_B=beta (min L_B on grid 0.7720 > 0.70)
+            but eps_* = (0.537713 + 0.272084j) (Im/Re = 0.506; u-plane and direct eps-plane roots agree);
+            Im/Re = 0.0781 at beta=0.90, 0.0970 at 0.89, 0.178 at 0.85: Im/Re<0.1 needs beta >~ 0.89.
+            => only the NARROW (real-centre) resonance disappears for beta < beta_min; it does not 'vanish' as a pole.
 [PASS] 3.5c Higher branches n=2,3,4 strictly overdamped everywhere: min(Im/Re) = {'n=2': 1.593, 'n=3': 2.831, 'n=4': 3.934}.
 [PASS] 3.6 Gamow spatial catastrophe verified at beta=0.90: |g_V(120)|/|g_V(10)| = 6.1e+7,
            growth rate in s^(3/2): num=0.014131 vs pred=0.014059 (not in L^2).
@@ -66,22 +74,21 @@ SECTION 4: Unitary Wavepacket Gamow Decay vs. Almost-HH & 2304.00666 Boundary Fl
            cannot satisfy ANY real Robin BC (which enforces J_s(0)=0), reconciling 2304.00666, 2606.17163 & 2611.32987.
 
 ============================================================================
-SECTION 5: Closed-Universe 1D vs. inf-D Gram Matrix Audit (CQG vs. BUFT vs. AH)
+SECTION 5: Gram-matrix rank bookkeeping (numerical illustration; rank-1 per sector is an ASSUMPTION)
 ============================================================================
-[PASS] 5.1 Fixed-Lambda CQG Gram rank = 1 (sv_2 = 8.17e-16) [matches Gielen §3.1].
-[PASS] 5.2 Unimodular CQG (cylinder only) Gram rank = 8/8 (min sv = 2.2615e-04) [inf-D].
-[PASS] 5.3 Unimodular BUFT (topology sum, ensemble) Gram rank = 8/8, max |[Z(T_i), Z(T_j)]| = 1.1e-14 [abelian].
-[PASS] 5.4 Fixed alpha-sector AH Gram rank = 1 across all 200 sectors (max sv_2 = 5.02e-14);
-           Harlow Cauchy-Schwarz variance = 1.54e-14 (unimodular T does NOT evade GPI 1D theorem).
+[PASS] 5.1 positive-weight Fourier Gram matrix over 8 distinct T has full rank 8/8 (min sv 2.261e-04):
+           an overlap statement about T-eigenstates; NOT invariant under the T-shift of section 4 (see note, 2.2).
+[PASS] 5.2 alpha-average of m factorised sectors has rank min(m, 8): {1: 1, 2: 2, 3: 3, 5: 5, 8: 8, 12: 8}.
+[NOTE] Rank 1 inside a single alpha-sector, commutation of the Z(T), and the Cauchy-Schwarz identity are the factorisation
+       ASSUMPTION / definitions (rank 1 for any Z_alpha(T)); they are not tested here and carry no [DERIVED HERE] label.
 
 ============================================================================
-SECTION 6: Algebraic Center & Shift-Symmetry Superselection Theorem
+SECTION 6: Anchored-T commutator (computed) and imposed-bracket illustration
 ============================================================================
 [PASS] 6.1 Anchored-T minisuperspace commutator: [s, h_beta] psi = -2*Derivative(psi(s), s)/s != 0 (Lambda NOT central in A_rel).
-[PASS] 6.2 Shift-symmetry superselection: {F, Lambda} = kappa * dF/dT identically;
-           for any global-shift-invariant observable (dF/dT = 0) or 4-volume difference T_2 - T_1, {O, Lambda} = 0.
-           => Lambda is strictly CENTRAL (superselected) unless an absolute origin T(Sigma_0)=0 or A_3 coupling breaks T -> T + c.
+[ILLUSTRATION] 6.2 with the imposed bracket {T,Lambda}=kappa: {F, Lambda} = kappa*Derivative(F(a, p_a, phi, p_phi, T, Lambda), T) (definitional; not a verification).
+           Centrality of Lambda among shift-invariant observables is a definitional corollary of that bracket.
 
 ============================================================================
-ALL 6 SECTIONS PASSED in 15.23s. Results saved to /mnt/data/Projects/TheoryExploration-repo/research_notes/Phase 4/Q1_verify_results.json
+ALL ASSERTS IN 6 SECTIONS PASSED (sections 5 and 6.2 are labelled illustrations) in 16.42s. Results saved to /mnt/data/Projects/TheoryExploration-repo/research_notes/Phase 4/Q1_verify_results.json
 ============================================================================
