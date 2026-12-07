@@ -1,0 +1,64 @@
+========================================================================
+§1. EXACT FIELD EQUATIONS, GRAVITON LOOPS & S^4 CONSISTENCY
+========================================================================
+  [PASS] 1505.01492 Eq. (9) (direct variation): Delta_Lambda = -Phi_2*kappa_ren2*mu4*sigma_hat_p/(2*M_Pl2*Phi_1*sigma_p)
+  [PASS] 1606.04958 Eq. (9) (direct variation): rho_eff = -M**8*a_2/k2_pos**2 - M**6*a_1/(2*k2_pos) - Phi_2*k2_pos*mu4*sigma_hat_p/(2*M_Pl2*Phi_1*sigma_p) (a0 cancels; a1, a2 leak)
+  [PASS] Exact S^4 consistency identity: (sigma_hat'^2/sigma')*(Phi2^2/Phi1) = 96*pi**2*M_Pl2**2/mu4
+  [PASS] 1606.04958 GB on S^4: R_GB = 24/ell**4, int R_GB = 64*pi**2 = 32*pi^2*chi(S^4)
+         Delta_Lambda_GB^2(S^4) = 24*pi**2*M_Pl2**2*mu4/(Phi_1*sigma_p)
+
+========================================================================
+§2. QUANTISATION SCHEMES (A vs B) & SIMULTANEOUS OVERDETERMINATION
+========================================================================
+  [PASS] Dual potential derivatives: V1'(p1) = mu4/Derivative(sigma(x), x), V1''(p1) = -mu4*Derivative(sigma(x), (x, 2))/Derivative(sigma(x), x)**3
+  [PASS] Exact 2309.07223 mapping: Z_eff = |sigma'|^3/(mu^4|sigma''|),
+         c1_eff*M_UV^2 = 2*sqrt(mu4)*sqrt(sp_abs)/sqrt(spp_abs), Delta_rho_b = (1/2)*c1_eff*M_UV^2*Q_phys = mu4*q_1/sp_abs
+  [PASS] Dirac reciprocity q_tilde = 2*pi/q: shift p1 -> p1 + n1*q1 leaves exp(i*p1*Phi1) invariant
+  [PASS] Simultaneous Scheme A+B overdetermination on S^4 (generic V_vac):
+         m1 = 497.55239, m2 = -223.65022 (non-integer across all lattice points)
+
+========================================================================
+§3. SCHEME A (QUANTISED CONJUGATE MOMENTA) & WGC STEP-SIZE BOUNDS
+========================================================================
+  [PASS] Scheme A fixed-(n1,n2) sensitivity: d(Delta_Lambda)/d(V_vac) = 1 (zero sequestering)
+  [PASS] Power law a*x^p: sqrt(|sigma'/sigma''|) = sqrt(x)*sqrt(1/(p - 1)) (grows as sqrt(|x|)!)
+  [PASS] Exponential a*exp(al*x): sqrt(|sigma'/sigma''|) = 1/sqrt(alpha) (exp(-al*x) cancels in Delta_rho_b/Q_phys!)
+  [PASS] Sinh a*sinh(al*x): sqrt(|sigma'/sigma''|) = 1/sqrt(al*tanh(al*|x|)) >= 1/sqrt(al)
+  [PASS] Tanh a*tanh(al*x): sqrt(|sigma'/sigma''|) = 1/sqrt(2*al*tanh(al*|x|)) >= sqrt(2)/(2*sqrt(alpha))
+  [PASS] Arctan a*atan(al*x): sqrt(|sigma'/sigma''|) = sqrt((1+al^2 x^2)/(2 al^2|x|)) >= 1/sqrt(alpha) (at |x|=1/al)
+  [PASS] WGC gap (M_UV=mu=1_GeV): Delta_rho_b/rho_obs >= 10^28.22 (Eq.31), 10^27.52 (Eq.13); quad-breakdown Q^2 >= 10^9.83*rho_obs
+  [PASS] WGC gap (M_UV=mu=1_TeV): Delta_rho_b/rho_obs >= 10^43.22 (Eq.31), 10^42.52 (Eq.13); quad-breakdown Q^2 >= 10^27.83*rho_obs
+  [PASS] WGC gap (M_UV=mu=1e10_GeV): Delta_rho_b/rho_obs >= 10^78.22 (Eq.31), 10^77.52 (Eq.13); quad-breakdown Q^2 >= 10^69.83*rho_obs
+  [PASS] WGC gap (M_UV=mu=M_Pl): Delta_rho_b/rho_obs >= 10^120.15 (Eq.31), 10^119.45 (Eq.13); quad-breakdown Q^2 >= 10^120.15*rho_obs
+  [PASS] 2309.07223 Eq. (38) slope parameter: |q_KW| = 4*gamma_WGC**2*sqrt(mu4)*sqrt(r_sig)/(3*Q_phys)
+
+========================================================================
+§4. SCHEME B (QUANTISED FLUXES): EXACT SHIFTS, FOLDS & STABILITY
+========================================================================
+  [PASS] Regime B1 (1505.01492, fixed k2_ren): d(Delta_Lambda)/d(V_vac) = Delta_Lambda*sigma_pp/(Delta_Lambda*sigma_pp + mu4*sigma_p)
+  [PASS] Regime B3 (1606.04958 GB):           d(Delta_Lambda)/d(V_vac) = Delta_Lambda*sigma_pp/(Delta_Lambda*sigma_pp + 2*mu4*sigma_p)
+  [PASS] Scheme B exp(x) (c=1e-122): v=1 => z/c = 2.71828; v_crit = ln(1/c) = 280.92; v=300 => z = 16.2938 (>123 dex explosion!)
+  [PASS] Scheme B tanh(x) (c=1e-122): v=1 => z/c = 2.3811; v=200 => z = 56.8291; exact fold at v_fold = -140.30426 (no real root for v < v_fold!)
+  [PASS] Scheme B atan(x) (c=1e-122): exact disc = -4*c**2 + 4*c*v + 1, v_fold = c - 1/(4c); at v=1e60 => z = 0.01 (120 dex amplification!)
+  [PASS] Scheme B x^3 (c=1e-122): v=1 => z = 3.3333e-123; v=0 critical spike => z = 1.4938e-41 (+81.65 dex spike!)
+  [PASS] Global-stability class sigma(x)=x+0.5*tanh(x): sup|sigma''/sigma'| = 0.29193;
+         across v in [-1e100, +1e100], z(v)/z(0) in [1.0, 1.5] subset [1/1.5, 1.5]
+  [PASS] 1604.04000 Eq. (17) collision verified: global sigma'>=m1>0 forces sigma'/sigma < 0 for x < -sigma(0)/m1 (finite interval OK with offset)
+  [PASS] Regime B2 (coupled S^4): d(ln Lam_eff)/dV = (sigma''/(sigma'*mu^4)) / [2 + eps_sig*(1 - (M_Pl^2/K)*(sh'/sh''))]
+         Linear sigma_hat limit (sh'' -> 0): d(K_ren)/dV -> 1/Lam_eff = 1/Lam_eff (~10^122 G_N blow-up!)
+  [PASS] Observed-dS S^4 flux integers (q_i=1, mu=M_Pl): log10(m1) = 241.87, log10(|m2|) = 122.03
+
+========================================================================
+§5. PHASE-SPACE HOLONOMY (1505.01492 & 1606.04958, EXTENDING T1 THM 5)
+========================================================================
+  [PASS] 1505.01492 Killing holonomy (Stokes verified): H_KPSZ = -2*sqrt(2)*(-sqrt(K_1) + sqrt(K_2))*(-sqrt(S_1) + sqrt(S_2))
+         Small-plaquette leading term: -sqrt(2)*dK*dS/(2*sqrt(K_1)*sqrt(S_1))
+  [PASS] 1606.04958 exact Wald entropy from Riemann contraction: S_Wald = pi**2*(24*M_Pl2**2 + 64*rho_eff*theta)/rho_eff
+  [PASS] 1606.04958 Iyer-Wald first law: -beta*(dH1 + dH2) = dS_Wald [EXACT]
+  [PASS] 1606.04958 2D symplectomorphism: J^T Omega J = Omega, det(J) = 1, dot(s)=1/beta, dot(eta)=0
+  [PASS] 1606.04958 persistent Killing non-integrability: d(alpha_GB) = -(32*pi^2/(beta*S_EH)) dtheta ^ dX_GB
+         Exact holonomy (Stokes verified): H_GB = 64*sqrt(2)*pi**2*sqrt(M_Pl2)*(1/sqrt(S_2) - 1/sqrt(S_1))*(-theta_1 + theta_2)
+
+========================================================================
+ALL P4-G2 CHECKS PASSED in 2.698s.
+========================================================================
