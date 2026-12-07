@@ -4,9 +4,8 @@ P4-T2 Verification Script: Escape Routes Around the P4-T1 Global HT No-Go
   Route (a): 4D HT 2-form corner / worldtube edge modes (bulk dLambda = 0)
   Route (b): Charged (2+1)-d membranes (Brown-Teitelboim / Kaloper 2305.02349)
 
-Computes every symbolic and numerical identity cited as [DERIVED HERE] in
-research_notes/Phase 4/T2_escape_routes.md. All checks use explicit assertions;
-any failure exits nonzero.
+Checks the symbolic identities and numerical examples specified in the T2 note.
+The note supplies the continuum reductions and the assumptions of each model.
 """
 
 import json
@@ -45,11 +44,8 @@ def build_so14_generators():
 
 def section1_ht_corner_edge_modes_rank():
     """
-    §1. Route (a) Theorem A1: Exact rank-2 collapse of the extended 4D HT
-        corner presymplectic form Omega_Lambda^ext under bulk dLambda = 0,
-        Hodge exactness of all l >= 1 spherical harmonic 2-forms on S^2,
-        excised worldtube two-boundary check, gluing reduction, and S^4
-        2-gerbe obstruction (E-26).
+    Check the ranks for the specified extension, finite harmonic examples,
+    momentum matching, and the S^4 volume used in the Stokes obstruction.
     """
     print("=" * 72)
     print("§1. ROUTE (a): 4D HT CORNER & WORLDTUBE EDGE-MODE RANK (THEOREM A1)")
@@ -105,6 +101,8 @@ def section1_ht_corner_edge_modes_rank():
     rank_1bdy = Om_1bdy.rank()
     nullity_1bdy = dim_1bdy - rank_1bdy
     assert rank_1bdy == 2 and nullity_1bdy == 25
+    assert Om_1bdy[1:, 1:].rank() == 0  # Fixed Lambda.
+    assert Om_1bdy[:, 1:].rank() == 1  # Contractions with V Lambda = 0.
     # Verify explicitly that every l >= 1 basis vector lies in ker(Om_1bdy)
     for k in range(1, n_harm):
         e_vec = sp.zeros(dim_1bdy, 1)
@@ -134,6 +132,7 @@ def section1_ht_corner_edge_modes_rank():
     rank_2bdy = Om_2bdy.rank()
     nullity_2bdy = dim_2bdy - rank_2bdy
     assert rank_2bdy == 2 and nullity_2bdy == 50
+    assert Om_2bdy[1:, 1:].rank() == 0
     print(
         f"  [PASS] Two-boundary excised Sigma_r0 (dim={dim_2bdy}, l=0..4 on both spheres): "
         f"rank(Omega_ext) = {rank_2bdy}, nullity = {nullity_2bdy}."
@@ -141,14 +140,14 @@ def section1_ht_corner_edge_modes_rank():
 
     # 1d. Gluing Sigma_R U_B Sigma_L under continuity constraint Lambda_R = Lambda_L:
     #     Coordinates (Lambda_R, Ttilde_R, Lambda_L, Ttilde_L).
-    #     Pullback to constraint surface (Lambda, T_glob = Ttilde_R + Ttilde_L, T_diff = (Ttilde_R - Ttilde_L)/2):
+    #     Pullback to (Lambda, T_sum = Ttilde_R + Ttilde_L, T_diff).
     Om_LR = sp.Matrix([
         [0, pref, 0, 0],
         [-pref, 0, 0, 0],
         [0, 0, 0, pref],
         [0, 0, -pref, 0],
     ])
-    # Map (Lambda, T_glob, T_diff) -> (Lambda, T_glob/2 + T_diff, Lambda, T_glob/2 - T_diff)
+    # Map (Lambda, T_sum, T_diff) -> (Lambda, T_sum/2 + T_diff, Lambda, T_sum/2 - T_diff).
     P_glue = sp.Matrix([
         [1, 0, 0],
         [0, sp.Rational(1, 2), 1],
@@ -163,7 +162,7 @@ def section1_ht_corner_edge_modes_rank():
     ])
     assert Om_glued == expected_glued
     assert Om_glued.rank() == 2
-    print("  [PASS] Gluing Sigma_R U_B Sigma_L with Lambda_R = Lambda_L reduces strictly to dp_T ^ dT_glob (T_diff in ker).")
+    print("  [PASS] Fixed Lambda gives rank 0. Matching Lambda gives dp_T ^ d(Ttilde_R + Ttilde_L), with the relative shift null.")
 
     # 1e. Closed Euclidean S^4 global-primitive / exact-transition obstruction (E-26):
     #     Vol(S^4) = 24 pi^2 / Lambda^2 > 0, whereas int_{S^3} d alpha_2 = 0.
@@ -176,7 +175,7 @@ def section1_ht_corner_edge_modes_rank():
     assert sp.simplify(vol_S4 - sp.Rational(8, 3) * sp.pi**2 * ell_s4**4) == 0
     Lam0 = 3 / ell_s4**2
     assert sp.simplify(vol_S4 - 24 * sp.pi**2 / Lam0**2) == 0
-    print(f"  [PASS] Euclidean S^4 volume = {vol_S4} = 24 pi^2 / Lambda^2 != 0 (forbids smooth A_3 or exact d alpha_2 gluing).")
+    print(f"  [PASS] Euclidean S^4 volume = {vol_S4} = 24 pi^2 / Lambda^2, the nonzero flux in the Stokes obstruction.")
 
     return {
         "higher_harmonic_exact_modes_verified": higher_exact_checked,
@@ -187,53 +186,55 @@ def section1_ht_corner_edge_modes_rank():
         "two_boundary_rank": rank_2bdy,
         "two_boundary_nullity": nullity_2bdy,
         "glued_rank": int(Om_glued.rank()),
+        "fixed_lambda_rank": int(Om_1bdy[1:, 1:].rank()),
+        "contraction_rank_at_fixed_lambda_direction": int(Om_1bdy[:, 1:].rank()),
         "S4_volume": str(vol_S4),
     }
 
 
 def section2_mixed_bc_worldtube_and_unboundedness():
     """
-    §2. Route (a) Theorem A2: Exact Dirac-Bergmann Hamiltonian reduction of the
-        4D mixed-BC worldtube action on Gamma_3 = R_t x S^2_{r0} (topological
-        (2+1)-d 2-form gauge theory -> rank 2, l=0 only), shrinking-tube
-        vanishing as r0 -> 0, and unbounded-below Q(Lambda) / divergent trace.
+    Check elimination and the isolated wall Legendre transform with the same
+    sign, the shared bulk momentum coefficient, and the proposed Q weight.
     """
     print("\n" + "=" * 72)
     print("§2. ROUTE (a): 4D MIXED-BC WORLDTUBE REDUCTION & UNBOUNDED Q(Lambda) (THM A2)")
     print("=" * 72)
 
-    t, th, ph = sp.symbols("t theta phi", real=True)
-    N0, r0, kap_b, c0, G, Lam = sp.symbols("N_0 r_0 kappa_b c_0 G Lambda", positive=True)
+    th, ph = sp.symbols("theta phi", real=True)
+    N0, r0, G, Lam = sp.symbols("N_0 r_0 G Lambda", positive=True)
+    kap_b = sp.Symbol("kappa_b", real=True, nonzero=True)
+    a = 8 * sp.pi * G
     # 2a. Eliminate Lambda from mixed boundary action on Gamma_3:
-    #     L_bdy = -(1/(8 pi G)) Lambda * A_tthph + (kap_b/2) Lambda^2 sqrt(-gamma) + c0 Lambda sqrt(-gamma)
-    #     where sqrt(-gamma) = N0 r0^2 sin(th), A_tthph = F_tthph (from A_3 = d_Gamma alpha_2 + ...)
+    #     Time-first inner-wall orientation and c0 = 0 as in (2.4).
     sqrt_gam = N0 * r0**2 * sp.sin(th)
     F_comp = sp.Symbol("F_tthph", real=True)
-    L_bdy = -Lam * F_comp / (8 * sp.pi * G) + sp.Rational(1, 2) * kap_b * Lam**2 * sqrt_gam + c0 * Lam * sqrt_gam
-    dL_dLam = sp.diff(L_bdy, Lam)
-    Lam_sol = sp.solve(dL_dLam, Lam)[0]
+    L_bdy = -Lam * F_comp / a + kap_b * Lam**2 * sqrt_gam / 2
+    Lam_sol = sp.solve(sp.diff(L_bdy, Lam), Lam)[0]
     L_eff = sp.simplify(L_bdy.subs(Lam, Lam_sol))
-    # Set c0 = 0 (absorbed into shift of A_3^(0)):
-    L_eff_0 = sp.simplify(L_eff.subs(c0, 0))
-    # Note sign: Lorentzian action has S = int (+(1/(2 kap_eff)) F^2 / sqrt(-gamma))
-    kap_eff = (8 * sp.pi * G)**2 * kap_b
-    assert sp.simplify(L_eff_0 + F_comp**2 / (2 * kap_eff * sqrt_gam)) == 0
-    print(f"  [PASS] Eliminating Lambda on Gamma_3 yields (2+1)-d 2-form density L_eff = {L_eff_0} (at c0=0).")
+    kap_eff = a**2 * kap_b
+    assert sp.simplify(L_eff + F_comp**2 / (2 * kap_eff * sqrt_gam)) == 0
+    assert sp.simplify(sp.diff(L_eff, F_comp) + Lam_sol / a) == 0
+    print(f"  [PASS] Wall density after elimination (c0=0): L_eff = {L_eff}.")
 
-    # 2b. Dirac-Bergmann Hamiltonian analysis for L_2form = +(1/(2 kap_eff sqrt(-gamma))) F_tthph^2
-    #     (sign corresponding to positive kinetic energy in Lorentzian signature)
-    a_thph_dot, a_tth, a_tph = sp.symbols("adot_thph a_tth a_tph", real=True)
+    # 2b. Use the eliminated density unchanged in the component Legendre transform.
+    a_thph_dot = sp.Symbol("adot_thph", real=True)
     dth_atph, dph_atth = sp.symbols("dth_atph dph_atth", real=True)
     F_expr = a_thph_dot - dth_atph + dph_atth
-    L_2f = F_expr**2 / (2 * kap_eff * sqrt_gam)
+    L_2f = L_eff.subs(F_comp, F_expr)
     pi_thph = sp.simplify(sp.diff(L_2f, a_thph_dot))
-    assert sp.simplify(pi_thph - F_expr / (kap_eff * sqrt_gam)) == 0
+    assert sp.simplify(pi_thph + F_expr / (kap_eff * sqrt_gam)) == 0
     # Solve for a_thph_dot in terms of pi_thph:
     p_sym = sp.Symbol("pi_thph", real=True)
     adot_sol = sp.solve(pi_thph - p_sym, a_thph_dot)[0]
     H_dens = sp.simplify((p_sym * adot_sol - L_2f.subs(a_thph_dot, adot_sol)))
-    expected_H = sp.Rational(1, 2) * kap_eff * sqrt_gam * p_sym**2 + p_sym * (dth_atph - dph_atth)
+    expected_H = -kap_eff * sqrt_gam * p_sym**2 / 2 + p_sym * (dth_atph - dph_atth)
     assert sp.simplify(H_dens - expected_H) == 0
+    a_tth, a_tph = [sp.Function(name)(th, ph) for name in ("a_tth", "a_tph")]
+    pi = sp.Function("pi")(th, ph)
+    H_fields = H_dens.subs({p_sym: pi, dth_atph: sp.diff(a_tph, th), dph_atth: sp.diff(a_tth, ph)})
+    assert -sp.diff(H_fields.diff(sp.diff(a_tph, th)), th) == -sp.diff(pi, th)
+    assert -sp.diff(H_fields.diff(sp.diff(a_tth, ph)), ph) == sp.diff(pi, ph)
     # After integration by parts on closed S^2, the Lagrange multiplier terms are
     #   -a_tph * d_th(pi_thph) + a_tth * d_ph(pi_thph),
     # yielding secondary Gauss constraints d_th(pi_thph) = 0, d_ph(pi_thph) = 0 => pi_thph = pi_0(t).
@@ -254,13 +255,26 @@ def section2_mixed_bc_worldtube_and_unboundedness():
     for sym in l_syms:
         assert sp.diff(theta_1form, sym) == 0
     H_red = sp.simplify(
-        sp.integrate(sp.Rational(1, 2) * kap_eff * sqrt_gam * p0**2, (ph, 0, 2 * sp.pi), (th, 0, sp.pi))
+        sp.integrate(H_dens.subs({p_sym: p0, dth_atph: 0, dph_atth: 0}), (ph, 0, 2 * sp.pi), (th, 0, sp.pi))
     )
-    assert sp.simplify(H_red - 2 * sp.pi * kap_eff * N0 * r0**2 * p0**2) == 0
+    wall_volume = 4 * sp.pi * N0 * r0**2
+    assert sp.simplify(H_red + kap_eff * wall_volume * p0**2 / 2) == 0
     assert sp.limit(H_red, r0, 0) == 0
+    q0_dot = sp.Symbol("q0_dot", real=True)
+    flux_fixed_velocity = q0_dot * sqrt_gam / wall_volume
+    L_fixed_velocity = sp.integrate(
+        L_eff.subs(F_comp, flux_fixed_velocity), (ph, 0, 2 * sp.pi), (th, 0, sp.pi)
+    )
+    assert sp.simplify(L_fixed_velocity + q0_dot**2 / (2 * kap_eff * wall_volume)) == 0
+    # With d_Sigma Lambda = 0, the bulk velocity is dot T + dot q0 for zero outer trace.
+    # The wall term cancels the trace velocity exactly, leaving one canonical momentum.
+    p, T_dot, volume = sp.symbols("p T_dot V_bulk", real=True)
+    L_coupled = p * (T_dot + q0_dot - volume) - p * q0_dot + kap_eff * wall_volume * p**2 / 2
+    assert sp.diff(L_coupled, T_dot) == p and sp.diff(L_coupled, q0_dot) == 0
+    assert sp.simplify(p * T_dot - L_coupled - (p * volume + H_red.subs(p0, -p))) == 0
     print(
-        f"  [PASS] Dirac reduction on Gamma_3: Theta_red = {theta_1form} (all l=1,2 vanish); "
-        f"H_red = {H_red} -> 0 as r0 -> 0."
+        f"  [PASS] Isolated wall: Gauss constraints, monopole kinetic pairing and H_red = {H_red} "
+        "-> 0 at fixed momentum. The coupled trace velocity cancels and pi_0 = -p_T."
     )
 
     # 2c. Verify unbounded-below static-patch HT energy Q(Lambda) and Takesaki trace divergence
@@ -274,30 +288,31 @@ def section2_mixed_bc_worldtube_and_unboundedness():
     Q_min = Q_Lam.subs(Lam, Lam_min)
     tr_band = sp.simplify(sp.integrate(beta0 * sp.exp(-beta0 * q_var), (q_var, Q_min, Qs)))
     assert sp.simplify(tr_band - (sp.exp(-beta0 * Q_min) - sp.exp(-beta0 * Qs))) == 0
-    print("  [PASS] Q(Lambda) -> -oo as Lambda -> 0^+; Takesaki trace diverges on (-oo, Q_*] and is finite only with external Lambda_min > 0.")
+    print("  [PASS] For the proposed Q, the fixed-beta weight diverges on the full half-line and is finite on a band with Lambda_min > 0.")
 
     return {
         "worldtube_reduced_symplectic_1form": str(theta_1form),
         "worldtube_reduced_H": str(H_red),
         "worldtube_H_limit_r0_to_0": 0,
+        "worldtube_L_at_fixed_q0_velocity": str(L_fixed_velocity),
+        "coupled_wall_momentum_relation": "-p_T",
         "Q_limit_Lambda_to_0": "-oo",
-        "takesaki_trace_halfline": "oo",
+        "proposed_fixed_beta_weight_halfline": "oo",
     }
 
 
 def section3_membrane_symplectic_splitting():
     """
-    §3. Route (b) Theorem B1: Exact jump condition Lambda_+ - Lambda_- = 8 pi G q
-        and exact cancellation of gauge-variant delta A_3 ^ delta X cross-terms
-        in the total presymplectic 2-form Omega_{Lambda + q} on a non-spherical
-        deformed membrane R(theta, phi) in a non-constant 3-form background.
+    Check the oriented jump coefficient and moving-domain HT/charge cancellation
+    for an explicit nonspherical graph.
     """
     print("\n" + "=" * 72)
     print("§3. ROUTE (b): CHARGED MEMBRANE JUMP & SYMPLECTIC SPLITTING (THEOREM B1)")
     print("=" * 72)
 
     r, th, ph = sp.symbols("r theta phi", real=True)
-    G, q = sp.symbols("G q", positive=True)
+    G = sp.Symbol("G", positive=True)
+    q = sp.Symbol("q", real=True)
 
     # 3a. Consider a general 3-form on a 3D Cauchy slice Sigma = B_R U (Sigma \ B_R):
     #     A_3|_Sigma = f(r, th, ph) sin(th) dr ^ dth ^ dph,
@@ -305,7 +320,12 @@ def section3_membrane_symplectic_splitting():
     #     Parameterize f and R smoothly by two variation parameters (s1, s2):
     s1, s2 = sp.symbols("s1 s2", real=True)
     Lam_m = sp.Function("Lambda_m")(s1, s2)
-    Lam_p = Lam_m + 8 * sp.pi * G * q  # exact on-shell jump (delta q = 0 => dLam_p = dLam_m)
+    Lam_p_free = sp.Symbol("Lambda_p", real=True)
+    # Inner side contributes -Lambda_m and exterior side +Lambda_p in
+    # the time-first wall convention. The Wess-Zumino term contributes -q.
+    wall_variation_coefficient = (-Lam_m + Lam_p_free) / (8 * sp.pi * G) - q
+    Lam_p = sp.solve(wall_variation_coefficient, Lam_p_free)[0]
+    assert sp.expand(Lam_p - Lam_m) == 8 * sp.pi * G * q
 
     # Explicit non-constant 3-form density f(r, th, ph; s1, s2) and non-spherical R(th, ph; s1, s2):
     f0 = sp.Function("f0")(s1, s2)
@@ -324,18 +344,25 @@ def section3_membrane_symplectic_splitting():
     # On Sigma_+, int_{Sigma_+} delta A_3 = int_{S^2} dth dph int_{R(th,ph)}^{R_max} (d_s f_dens) dr
     # Charge-coupling canonical momentum contribution from S_q = -q int_W iota^* A_3
     # (matching Kaloper 2305.02349 Eq. 28 with orientation dt^dr^dth^dph on M and dt^dth^dph on W):
-    #   Induced boundary orientation of dM_- = +W has iota_{d_r}(dt^dr^dth^dph) = -dt^dth^dph,
-    #   so Stokes on int_{M_-} (Lam_-/8piG) d(delta A_3) + int_{M_+} (Lam_+/8piG) d(delta A_3) - q int_W delta A_3
-    #   gives ((Lam_+ - Lam_-)/(8 pi G) - q) = 0  ==>  Lam_+ - Lam_- = +8 pi G q!
-    #   Pullback to W: iota^* A_3 = (A_{t th ph} + Rdot A_{r th ph}) dt ^ dth ^ dph,
-    #   so S_q = -q int dt dth dph (A_{t th ph} + Rdot f_dens(R)) gives pi_R^{(q)} = -q f_dens(R),
-    #   contributing Theta_q(delta) = -q int_{S^2} f_dens(R) delta R dth dph.
+    # Pull back each component to (t, theta, phi). Angular graph derivatives
+    # enter only the temporal components and leave the radial momentum intact.
+    v, R_th, R_ph = sp.symbols("R_dot R_theta R_phi", real=True)
+    graph_tangents = sp.Matrix([[1, 0, 0], [v, R_th, R_ph], [0, 1, 0], [0, 0, 1]])
+    A_tthph, A_trph, A_tthr = sp.symbols("A_tthph A_trph A_tthr", real=True)
+    pullback = (
+        A_tthph * graph_tangents[[0, 2, 3], :].det()
+        + A_trph * graph_tangents[[0, 1, 3], :].det()
+        + A_tthr * graph_tangents[[0, 2, 1], :].det()
+        + f_dens.subs(r, R_surf) * graph_tangents[[1, 2, 3], :].det()
+    )
+    assert sp.simplify(pullback - (A_tthph + R_th * A_trph + R_ph * A_tthr + v * f_dens.subs(r, R_surf))) == 0
+    charge_momentum = sp.diff(-q * pullback, v)
     def theta_integrand_angle(s_var):
         df_ds = sp.diff(f_dens, s_var)
         dR_ds = sp.diff(R_surf, s_var)
         int_m = sp.integrate(df_ds, (r, 0, R_surf))
         int_p = sp.integrate(df_ds, (r, R_surf, R_outer))
-        q_term = -q * f_dens.subs(r, R_surf) * dR_ds
+        q_term = charge_momentum * dR_ds
         return (Lam_m / (8 * sp.pi * G)) * int_m + (Lam_p / (8 * sp.pi * G)) * int_p + q_term
 
     # Compute exact presymplectic 2-form density Omega_{Lambda+q}(d_s1, d_s2) = d_{s1} Theta(d_{s2}) - d_{s2} Theta(d_{s1})
@@ -356,26 +383,22 @@ def section3_membrane_symplectic_splitting():
     print("         Omega_{Lambda+q} = (1/(8 pi G)) dLambda ^ dT_glob (all delta f ^ delta R and delta R ^ delta R terms cancel identically).")
 
     return {
-        "jump_condition": "Lambda_+ - Lambda_- = 8*pi*G*q",
+        "oriented_lambda_jump": str(sp.expand(Lam_p - Lam_m)),
         "pointwise_symplectic_splitting_residual": 0,
-        "membrane_mode_decoupling_at_fixed_q": True,
     }
 
 
 def section4_israel_junction_and_no_static_membrane():
     """
-    §4. Route (b) Theorem B2: Exact Lorentzian Israel junction equations for a
-        spherical charged membrane separating dS4(H_-, M_-=0) and SdS4(H_+, M_+>=0),
-        exact proof that V_eff''(R_*) < 0 at every critical point (no stable static
-        spherical membrane for any T > 0, q in R, M_+ >= 0), and O(G) horizon
-        entropy interpolation vs Track A's 3 pi G m^2 split.
+    Check junction identities, critical-point curvature and sample roots,
+    plus entropy series for separately specified stationary geometries.
     """
     print("\n" + "=" * 72)
     print("§4. ROUTE (b): ISRAEL JUNCTION & NO STABLE STATIC MEMBRANE (THEOREM B2)")
     print("=" * 72)
 
-    G, T, Hp, Hm, Mp, R, Rdot, tau = sp.symbols("G T H_p H_m M_p R Rdot tau", positive=True)
-    q = sp.Symbol("q", real=True)
+    G, T, Hp, Hm, R = sp.symbols("G T H_p H_m R", positive=True)
+    q, Rdot, tau = sp.symbols("q Rdot tau", real=True)
     sig = 4 * sp.pi * G * T
     dH2 = Hp**2 - Hm**2
 
@@ -393,12 +416,15 @@ def section4_israel_junction_and_no_static_membrane():
     Heff = sp.Symbol("H_eff", positive=True)
     R_traj = sp.cosh(Heff * tau) / Heff
     assert sp.simplify(sp.diff(R_traj, tau)**2 + 1 - Heff**2 * R_traj**2) == 0
+    assert sp.diff(R_traj, tau, 2) == Heff**2 * R_traj
+    for H, beta in [(Hm, bm_0), (Hp, bp_0)]:
+        assert sp.simplify((1 - H**2 * R**2 + Heff2_in * R**2 - 1) - beta**2) == 0
     # Check G -> 0 probe limit with dH2 = 8 pi G q / 3:
     Heff2_q = Heff2_in.subs({dH2: 8 * sp.pi * G * q / 3, Hm: sp.Symbol("H_0", positive=True)})
     H0 = sp.Symbol("H_0", positive=True)
     Heff2_probe = sp.limit(Heff2_q, G, 0)
     assert sp.simplify(Heff2_probe - (H0**2 + q**2 / (9 * T**2))) == 0
-    print(f"  [PASS] Exact Israel junction: R(tau) = R_0 cosh(H_eff tau); probe limit H_eff^2 -> {Heff2_probe}.")
+    print(f"  [PASS] Cosh trajectory and junction identities with signed beta; probe limit H_eff^2 -> {Heff2_probe}.")
 
     # 4b. General regular-interior SdS exterior (M_- = 0, M_+ >= 0):
     #     beta_- = A/R^2 + B R, where A = G M_+ / sig >= 0, B = (sig + dH2/sig)/2 in R.
@@ -414,10 +440,27 @@ def section4_israel_junction_and_no_static_membrane():
     gpp = sp.diff(g_R, R, 2)
     assert sp.simplify(d2V - (-2 * Hm**2 - 2 * gp**2 - 2 * g_R * gpp)) == 0
     assert sp.simplify(gpp - 6 * A / R**4) == 0
-    # At any critical point dV = 0: g(R_*) g'(R_*) = -Hm^2 R_* <= 0.
-    # Case 1 (B >= 0): g(R) >= 0 and g''(R) >= 0 everywhere => d2V(R) <= -2 Hm^2 - 2 (g')^2 < 0 strictly!
-    # Case 2 (B < 0): g'(R) = -2A/R^3 + B < 0 strictly everywhere => dV = 0 forces g(R_*) = -Hm^2 R_*/g'(R_*) > 0!
-    #   Then g(R_*) > 0 and g''(R_*) = 6A/R_*^4 >= 0 => d2V(R_*) = -2 Hm^2 - 2 (g')^2 - 2 g g'' < 0 strictly!
+    C = Hm**2 + B**2
+    assert sp.simplify(d2V + 2 * dV / R + 12 * A**2 / R**6 + 6 * C) == 0
+    assert V_eff.subs({A: 0, B: 0, Hm: 0}) == 1
+    # General beta identities imply f_+-V=beta_+^2 and f_--V=beta_-^2.
+    fp = 1 - 2 * sig * A / R - Hp**2 * R**2
+    beta_p = g_R - sig * R
+    assert sp.factor((fp - V_eff - beta_p**2).subs(B, (sig + dH2 / sig) / 2)) == 0
+    # One exact static wall with B=0 on the (+,+) junction branch.
+    R_static = sp.sqrt(sp.Rational(2, 3))
+    A_static = R_static**3 / sp.sqrt(2)
+    V_static = {Hm: 1, R: R_static, A: A_static, B: 0}
+    sigma_static = sp.Rational(1, 2)
+    beta_m_static = g_R.subs(V_static)
+    beta_p_static = beta_m_static - sigma_static * R_static
+    f_m_static = (1 - Hm**2 * R**2).subs(V_static)
+    f_p_static = fp.subs(sig, sigma_static).subs({**V_static, Hp: sp.sqrt(1 - sigma_static**2)})
+    assert beta_m_static.is_positive and beta_p_static.is_positive
+    assert sp.simplify(beta_m_static - sp.sqrt(f_m_static)) == 0
+    assert sp.simplify(beta_p_static**2 - f_p_static) == 0
+    assert sp.simplify(V_eff.subs(V_static)) == sp.simplify(dV.subs(V_static)) == 0
+    assert sp.simplify(d2V.subs(V_static)) == -12
     # Also verify exact exterior mass formula M_+(R, Rdot) and its G -> 0 limit:
     #   From beta_- = G M_+/(sig R^2) + (1/2)(sig + dH2/sig) R = sqrt(1 - Hm^2 R^2 + Rdot^2):
     beta_rad = sp.sqrt(1 - Hm**2 * R**2 + Rdot**2)
@@ -428,7 +471,8 @@ def section4_israel_junction_and_no_static_membrane():
     assert sp.simplify(Mp_exact - Mp_expected) == 0
     assert sp.simplify(sp.limit(Mp_exact, G, 0) - (4 * sp.pi * T * R**2 * beta_rad - sp.Rational(4, 3) * sp.pi * q * R**3)) == 0
 
-    # Numerical sweep over 1200 parameter combinations (both signs of q, B < 0 and B > 0) confirming max V''(R_*) < 0
+    # Numerical sweep over a 3-by-4-by-7 grid in (H_-, A, B).
+    # The roots test V'=0. They need not satisfy V=0 or the junction branch.
     max_d2V_crit = -1e30
     crit_points_found = 0
     for Hm_v in [0.1, 0.5, 1.0]:
@@ -455,11 +499,12 @@ def section4_israel_junction_and_no_static_membrane():
                         crit_points_found += 1
     assert crit_points_found > 0 and max_d2V_crit < 0.0
     print(
-        f"  [PASS] Theorem B2: V_eff''(R_*) < 0 strictly for ALL M_-=0, M_+>=0, T>0, q in R "
-        f"(symbolic proof + {crit_points_found} numerical critical points, max V'' = {max_d2V_crit:.4f})."
+        f"  [PASS] V'' + 2 V'/R = -12 A^2/R^6 - 6 C and degenerate V = 1; "
+        f"{crit_points_found} sampled V'=0 roots (max V'' = {max_d2V_crit:.4f})."
     )
+    print("  [PASS] Exact (+,+) static wall with V=V'=0, f_±>0 and V''=-12.")
 
-    # 4c. Horizon entropy O(G) interpolation: localized SdS bubble vs completed Lambda jump
+    # 4c. O(G) entropy comparison between separate stationary geometries.
     ell_p, m = sp.symbols("ell_p m", positive=True)
     # SdS horizon equation: 1 - 2 G m / r_h - r_h^2 / ell_p^2 = 0
     g_eps = sp.Symbol("g_eps", positive=True)
@@ -489,7 +534,7 @@ def section4_israel_junction_and_no_static_membrane():
     quad_split_dLam = sp.simplify(S_dLam_ser - S_sds_ser)
     assert sp.simplify(quad_split_dLam - 6 * sp.pi * g_eps * m**2) == 0
     print(
-        f"  [PASS] O(G) entropy interpolation: S_Q - S_SdS = {quad_split_Q}, "
+        f"  [PASS] Stationary entropy comparisons with matched linear terms: S_Q - S_SdS = {quad_split_Q}, "
         f"S_(fixed dLambda) - S_SdS = {quad_split_dLam}."
     )
 
@@ -497,21 +542,19 @@ def section4_israel_junction_and_no_static_membrane():
         "probe_limit_Heff2": str(Heff2_probe),
         "critical_points_tested": crit_points_found,
         "max_d2V_at_critical_points": round(max_d2V_crit, 6),
+        "signed_static_example_d2V": int(d2V.subs(V_static)),
         "exact_quadratic_split_Q_vs_SdS": str(quad_split_Q),
         "exact_quadratic_split_dLambda_vs_SdS": str(quad_split_dLam),
     }
 
 
-def section5_probe_so14_charge_algebra_and_orbits():
+def section5_probe_so14_charge_algebra():
     """
-    §5. Route (b) Theorem B3: All 100 pairs (600 components) of the Komar
-        equivariance identity L_{xi_A} omega_{xi_B} = omega_{[xi_A, xi_B]},
-        exact background charge cancellation Q_{B1}^{(0)} = 0 on the dS3
-        charged membrane, exact canonical Poisson algebra on a non-spherical
-        membrane, and phase-space dimensions for rigid/dipole/full truncations.
+    Check Komar equivariance, the background B1 cancellation, the cotangent
+    term and the flux contribution to each bracket modulo a spatial exact form.
     """
     print("\n" + "=" * 72)
-    print("§5. ROUTE (b): PROBE so(1,4) CHARGE ALGEBRA & ORBITS (THEOREM B3)")
+    print("§5. ROUTE (b): CHARGED PROBE so(1,4) MOMENT MAP (THEOREM B3)")
     print("=" * 72)
 
     tau, chi, th, ph = sp.symbols("tau chi theta phi", real=True)
@@ -570,6 +613,7 @@ def section5_probe_so14_charge_algebra_and_orbits():
     basis_inv = sp.Matrix.hstack(*[mat_to_vec(M) for M in gens]).inv()
     pairs_checked = 0
     comps_checked = 0
+    flux_pairs_checked = 0
     for i in range(10):
         xi = KVs[i]
         for j in range(10):
@@ -587,7 +631,25 @@ def section5_probe_so14_charge_algebra_and_orbits():
                     )
                     res = sp.cancel((lie_ab - om_comm[a, b]).rewrite(sp.exp))
                     assert res == 0, f"Equivariance failed ({names[i]}, {names[j]}) ({a},{b}): {res}"
+                    if i < j:
+                        # The magnetic correction to {Q_i,Q_j}/q is
+                        # L_j omega_i - L_i omega_j + i_i i_j epsilon.
+                        # After using the reverse equivariance identity, the
+                        # residual must be -d(i_i omega_j), which integrates to
+                        # zero on a closed spatial membrane slice.
+                        flux_ab = sqrt_neg_g * sum(
+                            KVs[j][m] * xi[n] * levi_civita((m, n, a, b))
+                            for m in range(4) for n in range(4)
+                            if len({m, n, a, b}) == 4
+                        )
+                        primitive_a = sum(xi[c] * om_j[c, a] for c in range(4))
+                        primitive_b = sum(xi[c] * om_j[c, b] for c in range(4))
+                        d_primitive_ab = sp.diff(primitive_b, coords[a]) - sp.diff(primitive_a, coords[b])
+                        flux_res = sp.cancel((flux_ab - lie_ab + d_primitive_ab).rewrite(sp.exp))
+                        assert flux_res == 0, (names[i], names[j], a, b)
                     comps_checked += 1
+            if i < j:
+                flux_pairs_checked += 1
             pairs_checked += 1
     assert pairs_checked == 100 and comps_checked == 600
     print(f"  [PASS] Exact Komar equivariance L_{{xi_A}} omega_{{xi_B}} = omega_{{[xi_A,xi_B]}} verified across all {pairs_checked} pairs ({comps_checked} components).")
@@ -631,13 +693,8 @@ def section5_probe_so14_charge_algebra_and_orbits():
     assert Q_B1_tot == 0
     print(f"  [PASS] Background dS3 membrane: Q_B1^NG = {sp.simplify(Q_B1_NG)} cancels +q int omega_B1 exactly -> Q_B1^(0) = 0.")
 
-    # 5d. Verify exact canonical Poisson bracket {Q_xi, Q_eta} = Q_{[xi,eta]} on a deformed non-spherical
-    #     membrane discretized into K surface elements (X_k^A, Pi_{k,A}) constrained to X_k . X_k = ell^2:
-    #     In ambient R^{1,4} symplectic form sum_k dPi_{k,A} ^ dX_k^A, the NG part Q_xi^NG = sum_k Pi_{k,A} (M_xi X_k)^A
-    #     and the gauge-invariant Komar part Q_xi = Q_xi^NG - q int omega_xi obey the exact algebra because
-    #     {Q_xi^NG, Q_eta^NG} = Q_{[xi,eta]}^NG AND {Q_xi^NG, int omega_eta} - {Q_eta^NG, int omega_xi} = int (L_xi omega_eta - L_eta omega_xi)?
-    #     Wait: verify directly for 2D canonical coordinates (x^a, p_a) + magnetic-free Komar pullback!
-    #     Check explicitly on a single-element / N-element tangent phase space T*(dS4)^N for all 45 pairs!
+    # 5d. Cotangent contribution to the moment-map bracket. The separate
+    # flux check above completes the charged bracket on a closed slice.
     x_vars = sp.symbols("x0:5", real=True)
     p_vars = sp.symbols("p0:5", real=True)
     xv = sp.Matrix(x_vars)
@@ -658,12 +715,11 @@ def section5_probe_so14_charge_algebra_and_orbits():
             Q_comm = sum(coeffs[k] * Q_ng[k] for k in range(10) if coeffs[k] != 0)
             assert sp.simplify(pb_ij - Q_comm) == 0
             pb_checked += 1
-    assert pb_checked == 45
-
-    # Phase-space dimensions for spherical harmonic truncations L_max = 0, 1, 2:
-    dims = {f"L_max={L}": 2 * (L + 1) ** 2 for L in (0, 1, 2)}
-    assert dims == {"L_max=0": 2, "L_max=1": 8, "L_max=2": 18}
-    print(f"  [PASS] Canonical NG Poisson algebra verified for all {pb_checked} pairs; truncation dims = {dims}.")
+    assert pb_checked == flux_pairs_checked == 45
+    print(
+        f"  [PASS] {pb_checked} cotangent brackets and {flux_pairs_checked} flux contributions: "
+        "the charged bracket residual is an exact pulled-back form on the closed slice."
+    )
 
     return {
         "komar_exterior_deriv_components": komar_d_checked,
@@ -671,18 +727,14 @@ def section5_probe_so14_charge_algebra_and_orbits():
         "komar_equivariance_components": comps_checked,
         "background_Q_B1_total": 0,
         "canonical_PB_pairs_verified": pb_checked,
-        "truncation_phase_space_dims": dims,
+        "charged_flux_bracket_pairs_verified_mod_exact": flux_pairs_checked,
     }
 
 
 def section6_quadratic_modes_and_static_hamiltonian():
     """
-    §6. Route (b) Theorem B4: Exact quadratic perturbation action around the
-        charged dS3 membrane (m_eff^2 = -3 H_eff^2 < 0 for all q, T), exact
-        l = 0, 1, 2 mode pairs & Wronskians, conserved linear broken charges
-        Q_{B1}^{(1)} (l=0) and Q_{R1i}^{(1)} (l=1), and exact static-patch
-        Killing Hamiltonian H_static(R, P_R) with lower bound -q V_xi and
-        unstable barrier peak.
+    Check the quadratic probe action, sample modes and conserved linear
+    charges, and the static-patch Legendre transform and barrier identities.
     """
     print("\n" + "=" * 72)
     print("§6. ROUTE (b): TACHYONIC dS3 MODES & STATIC HAMILTONIAN (THEOREM B4)")
@@ -780,41 +832,41 @@ def section6_quadratic_modes_and_static_hamiltonian():
     A_st_coeff = -r_s**3 / 3
     assert sp.simplify(-sp.diff(A_st_coeff, r_s) - r_s**2) == 0
 
-    # Exact Legendre transform of L_static(R, Rdot) -> H_static(R, P_R)
-    R, Rdot, PR = sp.symbols("R Rdot P_R", positive=True)
+    # On the timelike patch f>0 and |Rdot|<f, both square-root energies are positive.
+    R = sp.Symbol("R", positive=True)
+    Rdot, charge = sp.symbols("Rdot charge", real=True)
     fR = 1 - R**2 / ell**2
-    L_st = -4 * sp.pi * T * R**2 * sp.sqrt(fR - Rdot**2 / fR) + sp.Rational(4, 3) * sp.pi * q * R**3
+    charge_energy = -sp.Rational(4, 3) * sp.pi * charge * R**3
+    L_st = -4 * sp.pi * T * R**2 * sp.sqrt(fR - Rdot**2 / fR) - charge_energy
     p_expr = sp.simplify(sp.diff(L_st, Rdot))
-    H_rad_from_L = sp.simplify(p_expr * Rdot + 4 * sp.pi * T * R**2 * sp.sqrt(fR - Rdot**2 / fR))
+    H_st = p_expr * Rdot - L_st
+    H_rad_from_L = sp.simplify(H_st - charge_energy)
     H_rad_from_H = sp.sqrt(fR * ((4 * sp.pi * T * R**2)**2 + fR * p_expr**2))
     assert sp.simplify(H_rad_from_L**2 - H_rad_from_H**2) == 0
 
     # Effective static potential U(R) = H_static(R, 0) = 4 pi T R^2 sqrt(1 - R^2/ell^2) - (4 pi q / 3) R^3
-    U_R = 4 * sp.pi * T * R**2 * sp.sqrt(1 - R**2 / ell**2) - sp.Rational(4, 3) * sp.pi * q * R**3
+    U_R = 4 * sp.pi * T * R**2 * sp.sqrt(1 - R**2 / ell**2) + charge_energy
     R0_nuc = 1 / sp.sqrt(1 / ell**2 + q**2 / (9 * T**2))
-    assert sp.simplify(U_R.subs(R, R0_nuc)) == 0
+    U_R0_plus = sp.simplify(U_R.subs({R: R0_nuc, charge: q}))
+    U_R0_minus = sp.simplify(U_R.subs({R: R0_nuc, charge: -q}))
+    assert U_R0_plus == 0
+    assert sp.simplify(U_R0_minus - 8 * sp.pi * q * R0_nuc**3 / 3) == 0
     U_hor = sp.simplify(U_R.subs(R, ell))
     V_xi = sp.Rational(4, 3) * sp.pi * ell**3
-    assert sp.simplify(U_hor + q * V_xi) == 0
+    assert sp.simplify(U_hor + charge * V_xi) == 0
+    assert sp.limit(U_R, R, 0, dir="+") == 0
 
-    # Verify numerically on representative (ell, T, q) that U(R) has a unique positive maximum in (0, R0)
-    # and no local minimum in (0, ell), achieving global minimum -q V_xi at R = ell.
-    ell_v, T_v, q_v = 1.0, 0.5, 1.0
-    R0_v = 1.0 / math.sqrt(1.0 / ell_v**2 + q_v**2 / (9.0 * T_v**2))
-    U_fn = sp.lambdify(R, U_R.subs({ell: ell_v, T: T_v, q: q_v}), "numpy")
-    dU_fn = sp.lambdify(R, sp.diff(U_R, R).subs({ell: ell_v, T: T_v, q: q_v}), "numpy")
-    d2U_fn = sp.lambdify(R, sp.diff(U_R, R, 2).subs({ell: ell_v, T: T_v, q: q_v}), "numpy")
-    grid = np.linspace(1e-4, ell_v - 1e-6, 50000)
-    dU_vals = dU_fn(grid)
-    sign_changes = np.where(np.diff(np.sign(dU_vals)) != 0)[0]
-    assert len(sign_changes) == 1
-    R_peak = float(0.5 * (grid[sign_changes[0]] + grid[sign_changes[0] + 1]))
-    assert 0.0 < R_peak < R0_v
-    assert float(U_fn(R_peak)) > 0.0 and float(d2U_fn(R_peak)) < 0.0
-    assert float(np.min(U_fn(grid))) >= -q_v * (4.0 * math.pi / 3.0) * ell_v**3 - 1e-9
+    # Factor U' into a positive multiplier and a strictly decreasing function.
+    x = sp.Symbol("x", positive=True)
+    barrier_fn = (2 - 3 * x**2) / (x * sp.sqrt(1 - x**2))
+    assert sp.simplify(U_R.diff(R).subs(R, ell * x) - 4 * sp.pi * T * ell * x**2 * (barrier_fn - charge * ell / T)) == 0
+    assert sp.simplify(barrier_fn.diff(x) - (x**2 - 2) / (x**2 * (1 - x**2)**sp.Rational(3, 2))) == 0
+    barrier_num, barrier_den = sp.fraction(barrier_fn)
+    assert (barrier_num.subs(x, 0), barrier_num.subs(x, 1)) == (2, -1)
+    assert barrier_den.subs(x, 0) == barrier_den.subs(x, 1) == 0
     print(
-        f"  [PASS] Static-patch H_static(R, P_R): smooth A_3 at r=0; U(R_0)=0 at R_0={R0_v:.4f}; "
-        f"unique barrier peak R_peak={R_peak:.4f} (U''<0); global min U(ell) = -q V_xi."
+        "  [PASS] Static-patch Legendre identity and sign-dependent endpoint energies. "
+        "The stationary-condition function decreases from +oo to -oo, giving one interior maximum for any charge."
     )
 
     return {
@@ -822,22 +874,20 @@ def section6_quadratic_modes_and_static_hamiltonian():
         "wronskians_l0_l1_l2": [int(W0), int(W1), int(W2)],
         "throat_omega_sq": throat_w2,
         "linear_broken_charges_conserved": True,
-        "static_potential_min_at_horizon": str(U_hor),
-        "benchmark_R0_nucleation": round(R0_v, 6),
-        "benchmark_R_peak": round(R_peak, 6),
-        "benchmark_U_peak": round(float(U_fn(R_peak)), 6),
+        "static_potential_horizon_limit": str(U_hor),
+        "static_potential_R0_positive_charge": str(U_R0_plus),
+        "static_potential_R0_negative_charge": str(U_R0_minus),
+        "barrier_function_derivative": str(sp.factor(barrier_fn.diff(x))),
     }
 
 
 def section7_bounce_action_detailed_balance_and_discretuum():
     """
-    §7. Route (b): Exact closed-form Kaloper (2305.02349 Eq. 37) bounce action,
-        exact all-orders detailed balance, Coleman-De Luccia Eq. (38) & small-Lambda
-        Eq. (44) limits, and numerical check of unbounded-below Q(Lambda_{n1,n2}) &
-        diverging Gibbons-Hawking weight on an incommensurate two-species discretuum.
+    Check the signed-cap shared-saddle exponent identity, four prescribed
+    limits and finite boxes of a two-species flux lattice.
     """
     print("\n" + "=" * 72)
-    print("§7. ROUTE (b): BOUNCE ACTION, DETAILED BALANCE & DISCRETUUM DIVERGENCE")
+    print("§7. ROUTE (b): SHARED-SADDLE EXPONENT, BOUNCE LIMITS & FLUX EXAMPLE")
     print("=" * 72)
 
     G, T, q, Hp, Hm = sp.symbols("G T q H_p H_m", positive=True)
@@ -857,7 +907,7 @@ def section7_bounce_action_detailed_balance_and_discretuum():
     S_GH_p = sp.pi / (G * Hp**2)
     S_GH_m = sp.pi / (G * Hm**2)
     assert sp.simplify((S_rev - S_fwd) - (S_GH_m - S_GH_p)) == 0
-    print("  [PASS] Exact all-orders detailed balance: S_bounce(Lambda_- -> Lambda_+) - S_bounce(Lambda_+ -> Lambda_-) = S_GH(Lambda_-) - S_GH(Lambda_+).")
+    print("  [PASS] Shared dS/dS saddle: B(- -> +) - B(+ -> -) = S_GH(-) - S_GH(+), at classical exponent order.")
 
     # Limit 1: Flat-space Coleman-De Luccia / Kaloper Eq. (38)
     eps = sp.Symbol("eps", positive=True)
@@ -865,12 +915,46 @@ def section7_bounce_action_detailed_balance_and_discretuum():
     assert sp.simplify(S_cdl - sp.Rational(27, 2) * sp.pi**2 * T**4 / q**3) == 0
     print(f"  [PASS] Flat-space CDL / Kaloper Eq. (38) limit: S_bounce -> {S_cdl}.")
 
-    # Limit 2: Small-Lambda_out |Q_K| < 1 Kaloper Eq. (44)
+    # Limit 2: small parent curvature with fixed fractional curvature drop.
     h, delta = sp.symbols("h delta", positive=True)
     S_small = sp.simplify(sp.series(S_fwd.subs({Hp: h, Hm: h * sp.sqrt(1 - delta)}), h, 0, 1).removeO())
     expected_kal44 = sp.pi / (G * h**2) - 1 / (8 * sp.pi * G**3 * T**2)
     assert sp.simplify(S_small - expected_kal44) == 0
-    print(f"  [PASS] Small-Lambda Kaloper Eq. (44) expansion: S_bounce = {S_small} + O(h^2).")
+    print(f"  [PASS] Small h at fixed fractional drop (q -> 0): B = {S_small} + O(h^2).")
+
+    # Limit 3: fixed positive step D, with the regular AdS daughter cap.
+    # Use the same cap expression with H_-^2 = h^2 - D. On 0<Q_K<1 the
+    # exterior sign is negative and the interior sign positive.
+    sigma, Q_K = sp.symbols("sigma Q_K", positive=True)
+    D = Q_K * sigma**2
+    b = sigma * (1 + Q_K) / 2
+    d = sigma * (1 - Q_K) / 2
+    # Use a positive d for the parent-cap limit before substituting its value.
+    d_pos = sp.Symbol("d", positive=True)
+    parent_cap = (1 + (d_pos / sp.sqrt(h**2 + d_pos**2))**3) / h**2
+    parent_constant = sp.limit(parent_cap - 2 / h**2, h, 0, dir="+").subs(d_pos, d)
+    daughter_constant = (1 - (b / d)**3) / (-D)
+    wall_constant = 2 * sp.pi**2 * (sigma / (4 * sp.pi * G)) / d**3
+    fixed_step_constant = sp.factor(wall_constant + sp.pi * (parent_constant - daughter_constant) / (2 * G))
+    assert sp.simplify(fixed_step_constant + sp.pi * (2 - Q_K) / (G * sigma**2 * (1 - Q_K)**2)) == 0
+    assert sp.simplify(sp.limit(fixed_step_constant, Q_K, 0) + 2 * sp.pi / (G * sigma**2)) == 0
+    print(f"  [PASS] Fixed positive step into AdS (0<Q_K<1): B - pi/(G h^2) -> {fixed_step_constant}.")
+
+    # Limit 4: fixed H, q and T at weak gravity. With b=q/(3T),
+    # H_-^2=H^2-2 sigma b and the two caps coincide at sigma=0.
+    H, b = sp.symbols("H b", positive=True)
+    probe_radius = 1 / sp.sqrt(H**2 + (b - sigma / 2)**2)
+    probe_bp = (b - sigma / 2) * probe_radius
+    probe_bm = (b + sigma / 2) * probe_radius
+    cap_difference = (1 - probe_bp**3) / H**2 - (1 - probe_bm**3) / (H**2 - 2 * sigma * b)
+    assert cap_difference.subs(sigma, 0) == 0
+    B_probe = 2 * sp.pi**2 * (
+        T * probe_radius.subs(sigma, 0)**3 + T * cap_difference.diff(sigma).subs(sigma, 0)
+    )
+    probe_example = sp.simplify(B_probe.subs({H: 1, b: 1, T: 1}))
+    assert sp.simplify(probe_example - sp.pi**2 * (3 * sp.sqrt(2) - 4)) == 0
+    assert probe_example.is_positive
+    print(f"  [PASS] Fixed-curvature weak-gravity example H=T=q/(3T)=1: B -> {probe_example} (finite).")
 
     # Numerical check of two-species incommensurate discretuum Lambda_{n1,n2} = Lambda_0 + n1*d1 + n2*d2 > 0
     # with d1 = 1.0, d2 = sqrt(2), Lambda_0 = 0.3, G = 1 (units where 3 pi / G = 3 pi):
@@ -892,7 +976,7 @@ def section7_bounce_action_detailed_balance_and_discretuum():
         min_Qs.append((Nmax, Q_min_N))
         max_log_weights.append((Nmax, log_w_max))
 
-    # Assert strictly decreasing min(Lambda), strictly diverging -Q -> -oo and S_GH -> +oo
+    # Check monotone extrema on these four finite boxes.
     for i in range(len(min_Lams) - 1):
         assert min_Lams[i + 1][1] < min_Lams[i][1]
         assert min_Qs[i + 1][1] < min_Qs[i][1]
@@ -901,15 +985,17 @@ def section7_bounce_action_detailed_balance_and_discretuum():
     assert min_Qs[-1][1] < -50.0
     assert max_log_weights[-1][1] > 1e4
     print(
-        f"  [PASS] Incommensurate discretuum (omega=sqrt(2)): at N_max=1000, "
+        f"  [PASS] Finite flux boxes (omega=sqrt(2)): at N_max=1000, "
         f"min(Lambda) = {min_Lams[-1][1]:.6f}, min(Q - Q_*) = {min_Qs[-1][1]:.2f}, "
-        f"max(S_GH) = {max_log_weights[-1][1]:.1f} (unbounded below, diverging trace sum)."
+        f"max(S_GH) = {max_log_weights[-1][1]:.1f}."
     )
 
     return {
-        "detailed_balance_exact": True,
+        "shared_de_sitter_saddle_exponent_identity": True,
         "cdl_limit": str(S_cdl),
-        "kaloper_eq44_expansion": str(S_small),
+        "small_parent_curvature_fixed_fraction_expansion": str(S_small),
+        "fixed_step_ads_daughter_constant": str(fixed_step_constant),
+        "fixed_curvature_probe_exponent_example": str(probe_example),
         "discretuum_scaling": [
             {
                 "N_max": nmax,
@@ -929,7 +1015,7 @@ def main():
     results["section2_worldtube_mixed_bc"] = section2_mixed_bc_worldtube_and_unboundedness()
     results["section3_membrane_symplectic"] = section3_membrane_symplectic_splitting()
     results["section4_israel_junction"] = section4_israel_junction_and_no_static_membrane()
-    results["section5_probe_so14_algebra"] = section5_probe_so14_charge_algebra_and_orbits()
+    results["section5_probe_so14_algebra"] = section5_probe_so14_charge_algebra()
     results["section6_tachyonic_modes_hamiltonian"] = section6_quadratic_modes_and_static_hamiltonian()
     results["section7_bounce_detailed_balance"] = section7_bounce_action_detailed_balance_and_discretuum()
 
@@ -944,7 +1030,7 @@ def main():
 
     print("\n" + "=" * 72)
     print(f"ALL 7 SECTIONS OF P4-T2 VERIFICATION PASSED ({elapsed:.2f}s).")
-    print(f"Saved JSON summary to: {json_path}")
+    print(f"Saved JSON summary beside the script: {os.path.basename(json_path)}")
     print("=" * 72)
 
 

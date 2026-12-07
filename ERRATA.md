@@ -196,6 +196,7 @@ Locations and audit rows refer to the pre-correction records. A status of **need
 - Correction: [DERIVED HERE] for the EH arithmetic. [CONJECTURE] for the HT ensemble argument pending a consistent action and flux treatment.
 - Resolution: P4-M1: the verifier now computes only I_EH=−S_dS and no longer asserts a canceling Legendre sum; the HT ensemble term is labelled [CONJECTURE] in the script. A consistent Euclidean action with flux patches or excision is still missing.
 - Status: **needs-new-work**. Date: 2026-12-07.
+- Status note (P4-T2F, 2026-12-07): **needs-new-work**. [DERIVED HERE] The nonzero S⁴ flux excludes a smooth global primitive and a single exact transition across S³. In the specified reduction the Lorentzian tube contributes −2π(8πG)²κ_b N₀ r₀² p_T² and adds no independent HT pair; its fixed-momentum contribution vanishes in the shrinking limit. The Euclidean patching action, ensemble and any Legendre term still need a derivation.
 
 ### E-27 — B.1 pure radiation apparent horizon causal character
 

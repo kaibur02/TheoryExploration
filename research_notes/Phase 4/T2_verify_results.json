@@ -8,24 +8,28 @@
     "two_boundary_rank": 2,
     "two_boundary_nullity": 50,
     "glued_rank": 2,
+    "fixed_lambda_rank": 0,
+    "contraction_rank_at_fixed_lambda_direction": 1,
     "S4_volume": "8*pi**2*ell**4/3"
   },
   "section2_worldtube_mixed_bc": {
     "worldtube_reduced_symplectic_1form": "2*sqrt(pi)*a00_dot*pi_0",
-    "worldtube_reduced_H": "128*pi**3*G**2*N_0*kappa_b*pi_0**2*r_0**2",
+    "worldtube_reduced_H": "-128*pi**3*G**2*N_0*kappa_b*pi_0**2*r_0**2",
     "worldtube_H_limit_r0_to_0": 0,
+    "worldtube_L_at_fixed_q0_velocity": "-q0_dot**2/(512*pi**3*G**2*N_0*kappa_b*r_0**2)",
+    "coupled_wall_momentum_relation": "-p_T",
     "Q_limit_Lambda_to_0": "-oo",
-    "takesaki_trace_halfline": "oo"
+    "proposed_fixed_beta_weight_halfline": "oo"
   },
   "section3_membrane_symplectic": {
-    "jump_condition": "Lambda_+ - Lambda_- = 8*pi*G*q",
-    "pointwise_symplectic_splitting_residual": 0,
-    "membrane_mode_decoupling_at_fixed_q": true
+    "oriented_lambda_jump": "8*pi*G*q",
+    "pointwise_symplectic_splitting_residual": 0
   },
   "section4_israel_junction": {
     "probe_limit_Heff2": "H_0**2 + q**2/(9*T**2)",
     "critical_points_tested": 63,
     "max_d2V_at_critical_points": -0.12,
+    "signed_static_example_d2V": -12,
     "exact_quadratic_split_Q_vs_SdS": "3*pi*g_eps*m**2",
     "exact_quadratic_split_dLambda_vs_SdS": "6*pi*g_eps*m**2"
   },
@@ -35,11 +39,7 @@
     "komar_equivariance_components": 600,
     "background_Q_B1_total": 0,
     "canonical_PB_pairs_verified": 45,
-    "truncation_phase_space_dims": {
-      "L_max=0": 2,
-      "L_max=1": 8,
-      "L_max=2": 18
-    }
+    "charged_flux_bracket_pairs_verified_mod_exact": 45
   },
   "section6_tachyonic_modes_hamiltonian": {
     "m_eff_squared": "-3 * H_eff^2",
@@ -55,15 +55,17 @@
       "l=3": 9
     },
     "linear_broken_charges_conserved": true,
-    "static_potential_min_at_horizon": "-4*pi*ell**3*q/3",
-    "benchmark_R0_nucleation": 0.83205,
-    "benchmark_R_peak": 0.590682,
-    "benchmark_U_peak": 0.905649
+    "static_potential_horizon_limit": "-4*pi*charge*ell**3/3",
+    "static_potential_R0_positive_charge": "0",
+    "static_potential_R0_negative_charge": "72*pi*T**3*ell**3*q/(9*T**2 + ell**2*q**2)**(3/2)",
+    "barrier_function_derivative": "(x**2 - 2)/(x**2*(1 - x)**(3/2)*(x + 1)**(3/2))"
   },
   "section7_bounce_detailed_balance": {
-    "detailed_balance_exact": true,
+    "shared_de_sitter_saddle_exponent_identity": true,
     "cdl_limit": "27*pi**2*T**4/(2*q**3)",
-    "kaloper_eq44_expansion": "-pi*(-3*delta/(16*pi**2*G**2*T**2) + 3/(8*pi**2*G**2*T**2))/(2*G*(1 - delta)) + pi/(G*h**2) + 3*delta/(32*pi*G**3*T**2*(1 - delta)) + 1/(16*pi*G**3*T**2)",
+    "small_parent_curvature_fixed_fraction_expansion": "pi/(G*h**2) - 1/(8*pi*G**3*T**2)",
+    "fixed_step_ads_daughter_constant": "pi*(Q_K - 2)/(G*sigma**2*(Q_K - 1)**2)",
+    "fixed_curvature_probe_exponent_example": "pi**2*(-4 + 3*sqrt(2))",
     "discretuum_scaling": [
       {
         "N_max": 10,
@@ -92,5 +94,5 @@
     ]
   },
   "all_checks_passed": true,
-  "elapsed_seconds": 715.55
+  "elapsed_seconds": 123.04
 }

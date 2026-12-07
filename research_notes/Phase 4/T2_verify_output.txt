@@ -4,15 +4,15 @@
   [PASS] Hodge exactness Y_lm dOmega_2 = d(eta_lm) and vanishing S^2 integral verified for all 24 modes (l = 1..4); l=0 integral = 2*sqrt(pi).
   [PASS] Single-boundary Sigma_R (dim=27, l=0..4): rank(Omega_ext) = 2, nullity = 25 (all 24 l>=1 modes + 1 gauge shift in ker).
   [PASS] Two-boundary excised Sigma_r0 (dim=52, l=0..4 on both spheres): rank(Omega_ext) = 2, nullity = 50.
-  [PASS] Gluing Sigma_R U_B Sigma_L with Lambda_R = Lambda_L reduces strictly to dp_T ^ dT_glob (T_diff in ker).
-  [PASS] Euclidean S^4 volume = 8*pi**2*ell**4/3 = 24 pi^2 / Lambda^2 != 0 (forbids smooth A_3 or exact d alpha_2 gluing).
+  [PASS] Fixed Lambda gives rank 0. Matching Lambda gives dp_T ^ d(Ttilde_R + Ttilde_L), with the relative shift null.
+  [PASS] Euclidean S^4 volume = 8*pi**2*ell**4/3 = 24 pi^2 / Lambda^2, the nonzero flux in the Stokes obstruction.
 
 ========================================================================
 §2. ROUTE (a): 4D MIXED-BC WORLDTUBE REDUCTION & UNBOUNDED Q(Lambda) (THM A2)
 ========================================================================
-  [PASS] Eliminating Lambda on Gamma_3 yields (2+1)-d 2-form density L_eff = -F_tthph**2/(128*pi**2*G**2*N_0*kappa_b*r_0**2*sin(theta)) (at c0=0).
-  [PASS] Dirac reduction on Gamma_3: Theta_red = 2*sqrt(pi)*a00_dot*pi_0 (all l=1,2 vanish); H_red = 128*pi**3*G**2*N_0*kappa_b*pi_0**2*r_0**2 -> 0 as r0 -> 0.
-  [PASS] Q(Lambda) -> -oo as Lambda -> 0^+; Takesaki trace diverges on (-oo, Q_*] and is finite only with external Lambda_min > 0.
+  [PASS] Wall density after elimination (c0=0): L_eff = -F_tthph**2/(128*pi**2*G**2*N_0*kappa_b*r_0**2*sin(theta)).
+  [PASS] Isolated wall: Gauss constraints, monopole kinetic pairing and H_red = -128*pi**3*G**2*N_0*kappa_b*pi_0**2*r_0**2 -> 0 at fixed momentum. The coupled trace velocity cancels and pi_0 = -p_T.
+  [PASS] For the proposed Q, the fixed-beta weight diverges on the full half-line and is finite on a band with Lambda_min > 0.
 
 ========================================================================
 §3. ROUTE (b): CHARGED MEMBRANE JUMP & SYMPLECTIC SPLITTING (THEOREM B1)
@@ -23,16 +23,17 @@
 ========================================================================
 §4. ROUTE (b): ISRAEL JUNCTION & NO STABLE STATIC MEMBRANE (THEOREM B2)
 ========================================================================
-  [PASS] Exact Israel junction: R(tau) = R_0 cosh(H_eff tau); probe limit H_eff^2 -> H_0**2 + q**2/(9*T**2).
-  [PASS] Theorem B2: V_eff''(R_*) < 0 strictly for ALL M_-=0, M_+>=0, T>0, q in R (symbolic proof + 63 numerical critical points, max V'' = -0.1200).
-  [PASS] O(G) entropy interpolation: S_Q - S_SdS = 3*pi*g_eps*m**2, S_(fixed dLambda) - S_SdS = 6*pi*g_eps*m**2.
+  [PASS] Cosh trajectory and junction identities with signed beta; probe limit H_eff^2 -> H_0**2 + q**2/(9*T**2).
+  [PASS] V'' + 2 V'/R = -12 A^2/R^6 - 6 C and degenerate V = 1; 63 sampled V'=0 roots (max V'' = -0.1200).
+  [PASS] Exact (+,+) static wall with V=V'=0, f_±>0 and V''=-12.
+  [PASS] Stationary entropy comparisons with matched linear terms: S_Q - S_SdS = 3*pi*g_eps*m**2, S_(fixed dLambda) - S_SdS = 6*pi*g_eps*m**2.
 
 ========================================================================
-§5. ROUTE (b): PROBE so(1,4) CHARGE ALGEBRA & ORBITS (THEOREM B3)
+§5. ROUTE (b): CHARGED PROBE so(1,4) MOMENT MAP (THEOREM B3)
 ========================================================================
   [PASS] Exact Komar equivariance L_{xi_A} omega_{xi_B} = omega_{[xi_A,xi_B]} verified across all 100 pairs (600 components).
-  [PASS] Background dS3 membrane: Q_B1^NG = -4*pi*T*ell**3*sin(chi0)**2*cos(chi0)*cosh(eta)**3 cancels q int omega_B1 exactly -> Q_B1^(0) = 0.
-  [PASS] Canonical NG Poisson algebra verified for all 45 pairs; truncation dims = {'L_max=0': 2, 'L_max=1': 8, 'L_max=2': 18}.
+  [PASS] Background dS3 membrane: Q_B1^NG = -4*pi*T*ell**3*sin(chi0)**2*cos(chi0)*cosh(eta)**3 cancels +q int omega_B1 exactly -> Q_B1^(0) = 0.
+  [PASS] 45 cotangent brackets and 45 flux contributions: the charged bracket residual is an exact pulled-back form on the closed slice.
 
 ========================================================================
 §6. ROUTE (b): TACHYONIC dS3 MODES & STATIC HAMILTONIAN (THEOREM B4)
@@ -40,17 +41,19 @@
   [PASS] Quadratic membrane action: L^(2) = (T/2)[-(nabla phi)^2 + 3 H_eff^2 phi^2] => m_eff^2 = -3 H_eff^2 < 0.
   [PASS] Exact l=0,1,2 modes & constant Wronskians (-1, 1, 1) verified; throat w_l^2(0) = {'l=0': -3, 'l=1': -1, 'l=2': 3, 'l=3': 9}.
   [PASS] Linear broken charges Q_B1^(1) (l=0) and Q_R1i^(1) (l=1) are exactly conserved on-shell.
-  [PASS] Static-patch H_static(R, P_R): smooth A_3 at r=0; U(R_0)=0 at R_0=0.8321; unique barrier peak R_peak=0.5907 (U''<0); global min U(ell) = -q V_xi.
+  [PASS] Static-patch Legendre identity and sign-dependent endpoint energies. The stationary-condition function decreases from +oo to -oo, giving one interior maximum for any charge.
 
 ========================================================================
-§7. ROUTE (b): BOUNCE ACTION, DETAILED BALANCE & DISCRETUUM DIVERGENCE
+§7. ROUTE (b): SHARED-SADDLE EXPONENT, BOUNCE LIMITS & FLUX EXAMPLE
 ========================================================================
-  [PASS] Exact all-orders detailed balance: S_bounce(Lambda_- -> Lambda_+) - S_bounce(Lambda_+ -> Lambda_-) = S_GH(Lambda_-) - S_GH(Lambda_+).
+  [PASS] Shared dS/dS saddle: B(- -> +) - B(+ -> -) = S_GH(-) - S_GH(+), at classical exponent order.
   [PASS] Flat-space CDL / Kaloper Eq. (38) limit: S_bounce -> 27*pi**2*T**4/(2*q**3).
-  [PASS] Small-Lambda Kaloper Eq. (44) expansion: S_bounce = -pi*(-3*delta/(16*pi**2*G**2*T**2) + 3/(8*pi**2*G**2*T**2))/(2*G*(1 - delta)) + pi/(G*h**2) + 3*delta/(32*pi*G**3*T**2*(1 - delta)) + 1/(16*pi*G**3*T**2) + O(h^2).
-  [PASS] Incommensurate discretuum (omega=sqrt(2)): at N_max=1000, min(Lambda) = 0.000577, min(Q - Q_*) = -72.12, max(S_GH) = 16338.3 (unbounded below, diverging trace sum).
+  [PASS] Small h at fixed fractional drop (q -> 0): B = pi/(G*h**2) - 1/(8*pi*G**3*T**2) + O(h^2).
+  [PASS] Fixed positive step into AdS (0<Q_K<1): B - pi/(G h^2) -> pi*(Q_K - 2)/(G*sigma**2*(Q_K - 1)**2).
+  [PASS] Fixed-curvature weak-gravity example H=T=q/(3T)=1: B -> pi**2*(-4 + 3*sqrt(2)) (finite).
+  [PASS] Finite flux boxes (omega=sqrt(2)): at N_max=1000, min(Lambda) = 0.000577, min(Q - Q_*) = -72.12, max(S_GH) = 16338.3.
 
 ========================================================================
-ALL 7 SECTIONS OF P4-T2 VERIFICATION PASSED (715.55s).
-Saved JSON summary to: /mnt/data/Projects/TheoryExploration-repo/research_notes/Phase 4/T2_verify_results.json
+ALL 7 SECTIONS OF P4-T2 VERIFICATION PASSED (123.04s).
+Saved JSON summary beside the script: T2_verify_results.json
 ========================================================================

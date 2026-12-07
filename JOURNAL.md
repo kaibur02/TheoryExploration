@@ -96,3 +96,8 @@ Three phases in one day of agent time means much of this has not been independen
 ## 2026-12-07 — P4-S1, Phase 4 synthesis report (Sonnet)
 - Wrote `reports/Phase 4 audit and pivot.md`. It covers the audit outcome, the L1 pivot, T1's scoped no-go, EV1 (B ≈ 10⁻¹⁰), E3 (Δχ² = −6.51/−4.63, a reproduction of IΛCDM) and B1a (negative), plus open items and the D1 directions. Updated README.md and marked the Phase 3 Track E numbers as superseded. Docs only.
 - Manager: retitled ERRATA's P4-C1 section so E-70–E-80 no longer read as "proposed" (they were already merged on 2026-12-07).
+
+## 2026-12-07 — P4-T2 / T2R / T2F, routes around the T1 no-go (Gemini; Codex review and fixes)
+- T2 (Gemini, base `8ae6b1a`) tested two routes: HT 2-form corner/worldtube edge modes, and charged Brown–Teitelboim membranes. Neither gave a 4D Λ-driven CLPW clock.
+- T2R (Codex referee). It confirmed the scoped corner rank, the fixed-charge cancellation and the spherical-wall instability. The probe tachyon and the detailed-balance exponent are published results. It also found two errors in the verifier, a wall kinetic sign flip and a missing flux term in the probe brackets, and a counterexample to "universal G→0 tunnelling suppression". `audit/T2R_review.md`.
+- T2F (Codex, base `447b086`) corrected the action and brackets. The universal suppression, automatic superselection and orbit claims are marked [RETRACTED]. All 7 verifier sections pass. Result: obstructions to the two specified implementations only; the general 4D no-go stays [CONJECTURE]. E-26 has a status note and stays open.
