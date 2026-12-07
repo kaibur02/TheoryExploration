@@ -1,0 +1,87 @@
+P4-Q1 Verification Suite — Unimodular Quantum Cosmology & Vilenkin Gamow Resonance
+
+============================================================================
+SECTION 1: Minisuperspace Reduction, Dictionaries, Continuity & 2611.32987 Audit
+============================================================================
+[PASS] 1.1 Exact operator identity: H_S(Gielen) = -18*pi^2 * h(s)(Alexander-Howard)
+[PASS] 1.2 Exact Robin map: beta = -1/(12*pi^2*gamma); Gielen almost-HH (gamma=+1/(12*pi^2)) <-> beta = -1
+[PASS] 1.3 Continuity eq: d_tau(s|Psi|^2) + d_s(J_s) = 0 with J_s = -2*R^2*d_s(Theta);
+           Vilenkin branch e^(i*eps*tau)*(Ai+iBi) has J_s/R^2 = 2*sqrt(eps*s - 1) > 0 and dtau/ds = s/(2*sqrt(eps*s - 1)) > 0 (expanding).
+[PASS] 1.4 Yamashita (2602.19704) flat k=0 triad ODE verified; Bi(0)/Ai(0) = sqrt(3), chi(0)=0 kills Ai(A^(1/3)p) for Lambda<0.
+[PASS] 1.5 Audit of 2611.32987: eq. (240)/(255)/(299) require Lambda = -i*l_P^2*d_T; line 252 (+i) is a sign typo.
+
+============================================================================
+SECTION 2: Deficiency Indices (1,1), AdS Bound State (beta > 1) & Completeness
+============================================================================
+[PASS] 2.1 Deficiency indices (n_+, n_-) = (1, 1): ||psi_+||^2 = ||psi_-||^2 = 0.0140409791125,
+           at s=20: |Ai| = 2.863e-21, |Bi| = 1.242e+19 (non-L^2).
+[PASS] 2.2a G(u) = -Ai'(u^2)/(u*Ai(u^2)) is strictly decreasing from +inf to 1+ on u in (0, inf):
+            => ZERO AdS bound states for beta <= 1; UNIQUE AdS bound state eps_b < 0 for every beta > 1.
+            beta= 1.001: u_b= 6.29437, eps_b=   -0.004010 (threshold -4(b-1)= -0.004000)
+            beta= 1.010: u_b= 2.90026, eps_b=   -0.040991 (threshold -4(b-1)= -0.040000)
+            beta= 1.100: u_b= 1.26376, eps_b=   -0.495452 (threshold -4(b-1)= -0.400000)
+            beta= 1.500: u_b= 0.60782, eps_b=   -4.453240 (threshold -4(b-1)= -2.000000)
+            beta= 2.000: u_b= 0.40708, eps_b=  -14.823939 (threshold -4(b-1)= -4.000000)
+            beta= 5.000: u_b= 0.14812, eps_b= -307.699999 (threshold -4(b-1)=-16.000000)
+[PASS] 2.2b AdS bound-state threshold scaling eps_b = -4(beta - 1) + O((beta-1)^2) verified (rel err 2.4913e-03 at beta=1.001).
+[PASS] 2.3 Completeness at beta=1.5 for f(s)=2e^(-s) (||f||^2=1):
+           AdS bound-state weight = 0.717727, continuum weight = 0.282164, sum = 0.999891.
+
+============================================================================
+SECTION 3: Uniformized Gamow Pole Spectrum, Exact NLO Width & Global Map
+============================================================================
+[PASS] 3.1 Exact uniformization DA+iDB = 2*e^(i*pi/3)*Ai(u^2)*(G(u)-beta), Riccati ODE,
+           and symmetries G(-u)=-G(u), G(u*)=G(u)* verified (max err = 1.077e-49).
+[PASS] 3.2 S-matrix unitarity |S(eps)| = 1 on real eps > 0 verified (max err = 1.336e-51).
+[PASS] 3.3 Exact asymptotic Gamow width series derived symbolically:
+           gamma_G / (4*exp(-4/(3*e))) = -108918215*e**4/7962624 - 276605*e**3/82944 - 1295*e**2/1152 - 35*e/24 + 1
+           eps_R=0.005, beta=0.998746: Im(e*)/[4e^(-4/3e)]=0.99267980 (O4 pred 0.99267980, err 2.21e-10)
+           eps_R=0.010, beta=0.997484: Im(e*)/[4e^(-4/3e)]=0.98530077 (O4 pred 0.98530078, err 7.30e-09)
+           eps_R=0.020, beta=0.994936: Im(e*)/[4e^(-4/3e)]=0.97035456 (O4 pred 0.97035481, err 2.50e-07)
+           eps_R=0.050, beta=0.987076: Im(e*)/[4e^(-4/3e)]=0.92373950 (O4 pred 0.92377066, err 3.12e-05)
+           eps_R=0.100, beta=0.973119: Im(e*)/[4e^(-4/3e)]=0.83631843 (O4 pred 0.83822264, err 1.90e-03)
+           eps_R=0.200, beta=0.939982: Im(e*)/[4e^(-4/3e)]=0.62586206 (O4 pred 0.61480344, err 1.11e-02)
+           eps_R=0.300, beta=0.900292: Im(e*)/[4e^(-4/3e)]=0.48139883 (O4 pred 0.26049010, err 2.21e-01)
+[PASS] 3.4 Global minimum of L_B(eps): eps_min = 1.04675241563, beta_min = 0.771985279579.
+           => For ALL beta < beta_min (incl. Neumann beta=0, Gielen almost-HH beta=-1), L_B(eps)=beta has NO real positive root!
+           At beta=0.90: lower root eps_R1=0.300725 (DA/DB'=+0.026974 > 0, resonance);
+                         upper root eps_R2=2.811737 (DA/DB'=-6.772277 < 0, anti-resonance).
+[PASS] 3.5a DeWitt (beta=inf) poles purely imaginary: Im(eps_1..4) = [0.27971, 0.12099, 0.07709, 0.05656]
+            Neumann (beta=0) poles purely imaginary: Im(eps_1..4) = [0.97246, 0.17082, 0.0945, 0.06536]
+[PASS] 3.5b Fundamental branch exact mirror symmetry eps*(-beta) = -conj(eps*(beta)) verified to < 1e-40;
+            for beta < 0, Re(eps*) < 0; as beta -> -1+ (Gielen almost-HH), fundamental pole hits eps*=0.
+[PASS] 3.5c Higher branches n=2,3,4 strictly overdamped everywhere: min(Im/Re) = {'n=2': 1.593, 'n=3': 2.831, 'n=4': 3.934}.
+[PASS] 3.6 Gamow spatial catastrophe verified at beta=0.90: |g_V(120)|/|g_V(10)| = 6.1e+7,
+           growth rate in s^(3/2): num=0.014131 vs pred=0.014059 (not in L^2).
+
+============================================================================
+SECTION 4: Unitary Wavepacket Gamow Decay vs. Almost-HH & 2304.00666 Boundary Flux
+============================================================================
+[PASS] 4.1 Unitary wavepacket evolution at beta=0.90: ||Psi(tau)||^2 = 0.999835 (strictly conserved);
+           resonance-band weight = 0.8887, peak at eps = 0.29417 (exact 0.29227);
+           survival decay rate Gamma_num = 0.0457526 vs exact 2*Im(eps*) = 0.0456370 (rel err 2.53e-03).
+[PASS] 4.2 Contrast at beta=-1.0 (Gielen almost-HH): resonance-band weight = 0.0490 (no resonance);
+           |A_HH(tau=10)|^2 = 4.4044e-04 (vs 6.2620e-01 at beta=0.90).
+[PASS] 4.3 Pure Vilenkin g_V = Ai + i*Bi has exact nonzero boundary current J_s(0) = J_s(inf) = 2*eps^(1/3)/pi > 0;
+           cannot satisfy ANY real Robin BC (which enforces J_s(0)=0), reconciling 2304.00666, 2606.17163 & 2611.32987.
+
+============================================================================
+SECTION 5: Closed-Universe 1D vs. inf-D Gram Matrix Audit (CQG vs. BUFT vs. AH)
+============================================================================
+[PASS] 5.1 Fixed-Lambda CQG Gram rank = 1 (sv_2 = 8.17e-16) [matches Gielen §3.1].
+[PASS] 5.2 Unimodular CQG (cylinder only) Gram rank = 8/8 (min sv = 2.2615e-04) [inf-D].
+[PASS] 5.3 Unimodular BUFT (topology sum, ensemble) Gram rank = 8/8, max |[Z(T_i), Z(T_j)]| = 1.1e-14 [abelian].
+[PASS] 5.4 Fixed alpha-sector AH Gram rank = 1 across all 200 sectors (max sv_2 = 5.02e-14);
+           Harlow Cauchy-Schwarz variance = 1.54e-14 (unimodular T does NOT evade GPI 1D theorem).
+
+============================================================================
+SECTION 6: Algebraic Center & Shift-Symmetry Superselection Theorem
+============================================================================
+[PASS] 6.1 Anchored-T minisuperspace commutator: [s, h_beta] psi = -2*Derivative(psi(s), s)/s != 0 (Lambda NOT central in A_rel).
+[PASS] 6.2 Shift-symmetry superselection: {F, Lambda} = kappa * dF/dT identically;
+           for any global-shift-invariant observable (dF/dT = 0) or 4-volume difference T_2 - T_1, {O, Lambda} = 0.
+           => Lambda is strictly CENTRAL (superselected) unless an absolute origin T(Sigma_0)=0 or A_3 coupling breaks T -> T + c.
+
+============================================================================
+ALL 6 SECTIONS PASSED in 15.23s. Results saved to /mnt/data/Projects/TheoryExploration-repo/research_notes/Phase 4/Q1_verify_results.json
+============================================================================
