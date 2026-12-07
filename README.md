@@ -6,6 +6,36 @@ Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to co
 
 **Audit status (2026-12-07).** The audit reproduced the classical calculations, the linear de Sitter first-law match, and fits or saved fit evaluations from the current code. The 4D observer algebra, its physical trace and positive Λ floor remain conjectural. The proposed finite nonlinear spreads on the audited unbounded Λ supports were withdrawn. The everpresent-Λ penalties are sampled results, Track D significances are synthetic Fisher scenarios, and Track E significance depends on the current likelihood approximation (since refit on the validated Phase 4 pipeline, see below). See [ERRATA.md](ERRATA.md) and the [audit reports](audit/).
 
+## In plain language: what we found, and does it matter?
+
+*Written 2026-12-07, when the project was paused after Phase 4. AI agents did all of this work. No human physicist has reviewed it.*
+
+**The question.** The project looked for connections between published ideas about where time, space and the universe come from, then tried to prove or test those connections. Most of the ideas involve the cosmological constant (Λ), the "dark energy" that makes the universe's expansion speed up.
+
+**What we found:**
+
+1. **Our own earlier work needed many corrections.** An independent audit of Phases 1–3 logged 80 corrections in [`ERRATA.md`](ERRATA.md). Of 503 citations checked, 35 did not match or overstated what the cited paper says; these were corrected in the text. No fabricated references were found, but 81 could not be checked automatically. The routine calculations held up. The more ambitious claims were downgraded to unproven conjectures, or withdrawn.
+2. **The project's central idea did not survive.** That idea was to use Λ as the "clock" for an observer in a de Sitter universe. We proved obstructions to the specific versions we built, and independent reviewers confirmed them. Whether *every* version fails is still unproven.
+3. **"Everpresent Λ" fits current data very poorly.** This is a proposal from causal-set theory in which Λ fluctuates randomly over cosmic history. We tested it against the latest data (DESI 2025 galaxy surveys, supernovae and a summary of CMB data), averaging over all the random histories the model allows. The data favour the standard model (ΛCDM) over it by odds of roughly 10 billion to 1. It is not strictly ruled out: a very rare lucky history can fit. An earlier study had already found this model disfavoured by CMB data. Ours is, as far as we could find, the first such test with DESI 2025 data that averages properly over the random histories.
+4. **The other models we tested do no better than the standard model:**
+   - **Bimodular gravity (2025).** To our knowledge, this is its first comparison with real data. No version beat ΛCDM.
+   - **A matter-to-Λ energy-transfer model.** It gives a small improvement in fit that is not statistically significant. It is also a known model that others have already published on.
+5. **The rest were theory checks:**
+   - **Vacuum-energy "sequestering".** Its quantised version cannot by itself guarantee the small observed Λ, under an assumption we state.
+   - **Unimodular quantum cosmology.** Most of what we derived was already known. We did confirm five typos in a recent paper (arXiv 2611.32987).
+
+**Impact.** Nothing here changes our understanding of the origin of time, space or the universe. Of the models tested, none fits the data better than the standard ΛCDM model. Two things have some value:
+- clearly documented negative results, so others need not repeat these routes;
+- reproducible, validated analysis code. The likelihood code reproduces DESI's published fits.
+
+**Is anything worth publishing?**
+- **Everpresent-Λ test (EV1): possibly, as a short paper.** It is modest and incremental: it confirms and sharpens an existing conclusion with newer data. First it would need two things:
+  - a full-CMB check of the best-fitting histories, plus tighter estimates for the rare cases;
+  - review by a human expert, who would take responsibility as an author.
+- **Bimodular-gravity fit: at most a brief note.** Its value is that it is the first data comparison for that model. It has been checked by the project manager but not yet by an independent referee.
+- **Typos in arXiv 2611.32987:** better sent to the paper's authors than published.
+- **Everything else: not significant enough to publish on its own.** It is either known, negative for constructions only we proposed, or a reproduction of published results.
+
 ## Project Status (2026-12-07)
 
 | Phase | Report | Research Notes & Scripts | State |
