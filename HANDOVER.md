@@ -4,6 +4,11 @@
 Find answers about the origin of time, space and the universe that can be **proved or heavily supported**. Use other researchers' findings and theories to look for patterns and connections between them, and work toward a solution. Save progress often (commit + push after every milestone) so another worker can continue at any point.
 
 ## Where things stand (2026-12-07)
+- **Project PAUSED (2026-12-07, about 09:00 AWST) at the owner's request.** No workers are running. The owner will choose the next phase:
+  - **(a) Harden and write up EV1.** First a full-CMB check of the best everpresent-Λ histories, then extra replicates or annealed importance sampling for the deep tail, then a paper-style write-up.
+  - **(b) Keep exploring new directions.**
+  
+  Do not start new work until the owner decides.
 - **Phase 4 (in progress):** see the Phase 4 section below.
 - **Phase 1 (done — audited; see ERRATA E-1–E-20):** Survey, linear entropy coefficient match and sampled DESI DR2 everpresent-Λ penalties.
   - Report: `reports/Bridging theories of cosmic origin.md`
