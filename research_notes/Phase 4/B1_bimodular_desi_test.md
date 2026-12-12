@@ -1,7 +1,7 @@
 # P4-B1a — Bimodular Gravity (Hallam–Magueijo, arXiv:2511.13562v2): Source Equations & Stage-1 Background Fit to DESI DR2 + DES-Dovekie SNe + CMB Prior
 
 **Date:** 2026-12-07 (Australia/Perth) | **Base commit:** `87f9fdb` | **Status:** **done** (Stage-1 background test; **NO-GO** for Stage 2 linear stability / CLASS)  
-**Verification & code:** [B1_verify.py](file:///mnt/data/Projects/TheoryExploration-repo/research_notes/Phase%204/B1_verify.py) ([output](file:///mnt/data/Projects/TheoryExploration-repo/research_notes/Phase%204/B1_verify_output.txt), [JSON](file:///mnt/data/Projects/TheoryExploration-repo/research_notes/Phase%204/B1_verify_results.json)); [fit_bimodular.py](file:///mnt/data/Projects/TheoryExploration-repo/tools/bimodular/fit_bimodular.py) ([output](file:///mnt/data/Projects/TheoryExploration-repo/tools/bimodular/fit_output.txt), [JSON](file:///mnt/data/Projects/TheoryExploration-repo/tools/bimodular/fit_results.json)).
+**Verification & code:** [B1_verify.py](B1_verify.py) ([output](B1_verify_output.txt), [JSON](B1_verify_results.json)); [fit_bimodular.py](../../tools/bimodular/fit_bimodular.py) ([output](../../tools/bimodular/fit_output.txt), [JSON](../../tools/bimodular/fit_results.json)).
 
 ---
 
@@ -78,7 +78,7 @@ The paper formulates four actions that collapse on shell to **two** classically 
 
 ## 2. Exact Action-Consistent Matter Coupling (`[DERIVED HERE]`)
 
-Because `2511.13562v2` sets $S_{\rm m} = 0$, testing the theory against cosmological data requires adding $S_{\rm m}[\tilde g_{\mu\nu}, \psi_{\rm m}]$ [eq. (2.12)] to the minisuperspace action [eq. (4.8)] and varying consistently. Every equation below is derived directly from the action and verified to identically zero symbolic residual in [B1_verify.py](file:///mnt/data/Projects/TheoryExploration-repo/research_notes/Phase%204/B1_verify.py).
+Because `2511.13562v2` sets $S_{\rm m} = 0$, testing the theory against cosmological data requires adding $S_{\rm m}[\tilde g_{\mu\nu}, \psi_{\rm m}]$ [eq. (2.12)] to the minisuperspace action [eq. (4.8)] and varying consistently. Every equation below is derived directly from the action and verified to identically zero symbolic residual in [B1_verify.py](B1_verify.py).
 
 For a perfect fluid (baryons + CDM + photons + massless & 0.06 eV massive neutrinos, matching `evlib.py`), define $B_{\rm m}(a) \coloneqq \rho_{\rm m}(a)/(3 H_{100}^2) = (\omega_\gamma + \omega_{\rm ur})a^{-4} + \omega_\nu(a) + \omega_{bc}a^{-3}$. Since $\hat a = a$, minimal coupling gives standard scale-factor conservation $\frac{d\rho_{\rm m}}{d\ln a} + 3(\rho_{\rm m} + p_{\rm m}) = 0$ in whichever metric matter couples to.
 
@@ -110,7 +110,7 @@ When $S_{\rm m} = S_{\rm m}[g_{\mu\nu}, \psi_{\rm m}]$, matter does not couple t
 
 ## 3. Implementation Verification & Pre-Recombination Audit (`[DERIVED HERE]`)
 
-All checks run via `OMP_NUM_THREADS=1 /tmp/cosmo_tools/venv/bin/python "research_notes/Phase 4/B1_verify.py"` (saved in [B1_verify_output.txt](file:///mnt/data/Projects/TheoryExploration-repo/research_notes/Phase%204/B1_verify_output.txt) and [B1_verify_results.json](file:///mnt/data/Projects/TheoryExploration-repo/research_notes/Phase%204/B1_verify_results.json), exit code 0, zero warnings):
+All checks run via `OMP_NUM_THREADS=1 /tmp/cosmo_tools/venv/bin/python "research_notes/Phase 4/B1_verify.py"` (saved in [B1_verify_output.txt](B1_verify_output.txt) and [B1_verify_results.json](B1_verify_results.json), exit code 0, zero warnings):
 
 1. **Symbolic verification:** Zero symbolic residuals for eqs. (2.6)–(2.8), (3.17), (3.36)–(3.37), (4.10)–(4.12), (4.18)–(4.23), (4.43)–(4.48) (with `A`$\to$`N` in eq. 4.48), plus all matter-coupled Friedmann, biscalar, Raychaudhuri, balance-law, and energy-conservation identities for `BUG-M`, `BUG-E`, `BHT-M`, and `BHT-E`.
 2. **Exact $\Lambda$CDM limits & quadrature accuracy:** Maximum relative error against flat $\Lambda$CDM across all 6301 grid nodes ($a \in [10^{-9}, 1]$) is $2.2\times 10^{-16}$ (`BUG-M`), $0.0$ (`BUG-E`), $4.4\times 10^{-16}$ (`BHT-M`), and $2.2\times 10^{-16}$ (`BHT-E`). Smoothness across $n = 6$: $5.3\times 10^{-11}$. `BUG-M` integration-by-parts quadrature agrees with adaptive `scipy.integrate.quad` to $3.3\times 10^{-8}$. Reproduces EV1's $\Lambda$CDM $\chi^2 = 1649.870859$ to $1.7\times 10^{-11}$.

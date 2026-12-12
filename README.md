@@ -1,6 +1,76 @@
 # TheoryExploration
 
-Deep research into gaps and solutions for scientific theories, with symbolically and numerically verified derivations and reproducible scripts.
+**Can a team of AI research agents do honest cosmology?** This repository is one long attempt to find out:
+four phases of research into where time, space and the universe come from, with every derivation checked by a
+script, every claim labelled, an independent audit of its own work, and its negative results kept in plain sight.
+
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Python](https://img.shields.io/badge/python-uv%20%2B%20numpy%20%2F%20scipy%20%2F%20sympy-3776ab)
+![Data](https://img.shields.io/badge/data-DESI%20DR2%20%C2%B7%20Planck%20%C2%B7%20DES-6a4ce2)
+![Status](https://img.shields.io/badge/status-paused%20after%20Phase%204-lightgrey)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/bayes-factor-dark.png">
+  <img src="docs/media/bayes-factor-light.png" alt="Bar chart on a log scale: everpresent Lambda model 1 has a Bayes factor against LCDM of about 4e-11 to 1.2e-10, model 2 about 1e-4, both inside the decisive-evidence region">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/citation-audit-dark.png">
+  <img src="docs/media/citation-audit-light.png" alt="Segmented bar of 503 citations: 387 match the source, 25 mismatch, 10 overstated, 81 could not be checked automatically">
+</picture>
+
+<sub>Both charts are drawn from numbers in the project's own notes by
+[`tools/readme-charts/make_charts.py`](tools/readme-charts/make_charts.py).</sub>
+
+### How the work was done
+
+```mermaid
+flowchart LR
+  lit[Read the literature<br/>arXiv IDs verified] --> derive[Derive a connection]
+  derive --> verify["*_verify.py<br/>sympy / numerics / real data"]
+  verify --> label{Label every claim}
+  label --> est[ESTABLISHED]
+  label --> der[DERIVED HERE]
+  label --> con[CONJECTURE]
+  der --> referee[Independent referee<br/>a different model]
+  referee -->|errors found| errata[ERRATA.md<br/>RETRACTED in place]
+  errata --> derive
+```
+
+## Why it matters
+
+Most of the conversation about AI and science is either hype or dismissal. This is a worked example with the
+receipts: what agents got right (routine derivations, a likelihood pipeline that reproduces DESI's published
+fits), what they got wrong (80 corrections, 35 citations that did not say what was claimed), and how much of the
+value came from the checking rather than the generating. For cosmology itself it leaves clearly documented
+negative results, including what appears to be the first test of everpresent Λ against DESI 2025 data that
+properly averages over its random histories, so nobody needs to walk these routes again blind.
+
+## Why open source
+
+Research by AI agents is only worth anything if someone else can check it. Every number here can be re-run with
+one `uv` command, every citation can be followed, and every retraction is left where it happened. Publishing
+the code, the audit and the errata together is the point: it lets physicists judge the results, and lets
+people building research agents see exactly where they fail.
+
+## What's next
+
+The project is paused at the end of Phase 4. These are the open follow-ups, from
+[`HANDOVER.md`](HANDOVER.md):
+
+- **Harden and write up EV1.** A full-CMB check of the best everpresent-Λ histories, then more replicates or
+  annealed importance sampling to tame the scatter in the deep tail, then a short paper-style write-up.
+- **Human expert review.** Find a cosmologist willing to referee EV1 and, if it holds, take responsibility as
+  an author. Nothing here has been reviewed by a human physicist yet.
+- **Track E.** Test δQ = 0 and Q ∝ ρ_de with massive neutrinos (Σm_ν).
+- **CLASS physics.** Independent nonzero evolution in a second gauge, early-time precision and BBN yields.
+- **Operator algebras (Tracks F and G).** Constraints, physical dressing, observables and the 4D trace.
+- **Send the arXiv 2611.32987 typos to its authors.**
+
+This repository is actively maintained: corrections are logged in [`ERRATA.md`](ERRATA.md) as they are found,
+and issues pointing out errors are especially welcome.
+
+---
 
 Read [`HANDOVER.md`](HANDOVER.md) first if you are picking up this project to continue the work.
 
@@ -84,3 +154,7 @@ The audit and literature check (L1) moved the project away from a 4D global zero
   done
   ```
   *(For Track E's live modified-`CLASS` + `CAMB` + Planck/PR4/DESI/Dovekie check, rebuild the patched Boltzmann environment via `bash tools/cosmo_boltzmann/setup_cosmo_tools.sh` — see [`tools/README.md`](tools/README.md) for the full tool catalog and exact pinned upstream commits.)*
+
+## License
+
+[MIT](LICENSE). Data products used by the scripts (DESI, Planck, DES, Pantheon+) remain under their own terms and are downloaded, not redistributed.

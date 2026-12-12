@@ -11,7 +11,7 @@ Status: done (with caveats below). Results: `tools/cosmo_boltzmann/trackE_refit_
 
 ## Commands
 ```bash
-cd /mnt/data/Projects/TheoryExploration-repo; p=/tmp/cosmo_tools; mkdir -p /tmp/theoryexp-E2
+cd TheoryExploration  # the repository root; p=/tmp/cosmo_tools; mkdir -p /tmp/theoryexp-E2
 nohup systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 timeout 14400 nice -n 10 \
   $p/venv/bin/python -B tools/cosmo_boltzmann/run_trackE_clean.py --profiles --workers 9 \
   --output /tmp/theoryexp-E2/profiles.json > /tmp/theoryexp-E2/run.log 2>&1 &

@@ -197,7 +197,7 @@ The Phase 1 number happens to be the right order of magnitude for the *best of a
 ## 11. Reproduction
 
 ```bash
-cd /mnt/data/Projects/TheoryExploration-repo
+cd TheoryExploration  # the repository root
 py=/tmp/cosmo_tools/venv/bin/python           # P4-E1 environment (numpy, scipy, classy, cobaya); data under /tmp/cosmo_tools
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cap=(systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0)
